@@ -1,0 +1,215 @@
+{
+  "type": "object",
+  "properties": {
+    "schema_version": {
+      "const": 1
+    },
+    "audio": {
+      "type": "object",
+      "properties": {
+        "fingerprint": {
+          "type": "string",
+          "pattern": "^sha256:[0-9a-f]{64}$"
+        },
+        "duration": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "sample_rate": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "channels": {
+          "enum": [
+            1,
+            2
+          ]
+        },
+        "frames": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "filename": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "fingerprint",
+        "duration",
+        "sample_rate",
+        "channels",
+        "frames",
+        "filename"
+      ],
+      "additionalProperties": false
+    },
+    "analysis": {
+      "type": "object",
+      "properties": {
+        "provider": {
+          "type": "string"
+        },
+        "provider_version": {
+          "type": "string"
+        },
+        "provider_commit": {
+          "type": "string"
+        },
+        "model_version": {
+          "type": "string"
+        },
+        "pipeline_version": {
+          "type": "string"
+        },
+        "analyzed_at": {
+          "type": "string"
+        },
+        "processing_time_seconds": {
+          "type": "number",
+          "minimum": 0
+        },
+        "corrections": {
+          "type": "array",
+          "items": {
+            "type": "object"
+          }
+        }
+      },
+      "required": [
+        "provider",
+        "provider_version",
+        "provider_commit",
+        "model_version",
+        "pipeline_version",
+        "analyzed_at",
+        "processing_time_seconds",
+        "corrections"
+      ],
+      "additionalProperties": false
+    },
+    "rhythm": {
+      "type": "object",
+      "properties": {
+        "bpm": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "exclusiveMinimum": 0
+        },
+        "beats": {
+          "type": [
+            "array",
+            "null"
+          ],
+          "items": {
+            "type": "number"
+          }
+        },
+        "downbeats": {
+          "type": [
+            "array",
+            "null"
+          ],
+          "items": {
+            "type": "number"
+          }
+        }
+      },
+      "required": [
+        "bpm",
+        "beats",
+        "downbeats"
+      ],
+      "additionalProperties": false
+    },
+    "sections": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "start": {
+            "type": "number",
+            "minimum": 0
+          },
+          "end": {
+            "type": "number",
+            "exclusiveMinimum": 0
+          },
+          "label": {
+            "enum": [
+              "intro",
+              "outro",
+              "break",
+              "bridge",
+              "instrumental",
+              "solo",
+              "verse",
+              "chorus",
+              "unknown"
+            ]
+          },
+          "raw_label": {
+            "type": "string"
+          },
+          "confidence": {
+            "type": "null"
+          }
+        },
+        "required": [
+          "start",
+          "end",
+          "label",
+          "raw_label",
+          "confidence"
+        ],
+        "additionalProperties": false
+      },
+      "minItems": 1
+    },
+    "artifacts": {
+      "type": "object",
+      "properties": {
+        "raw_result": {
+          "type": "string"
+        },
+        "embeddings": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "activations": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "metadata": {
+          "type": "string"
+        },
+        "metrics": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "raw_result",
+        "embeddings",
+        "activations",
+        "metadata",
+        "metrics"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "required": [
+    "schema_version",
+    "audio",
+    "analysis",
+    "rhythm",
+    "sections",
+    "artifacts"
+  ],
+  "additionalProperties": false,
+  "$schema": "https://json-schema.org/draft/2020-12/schema"
+}

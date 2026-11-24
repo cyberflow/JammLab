@@ -1,0 +1,31 @@
+[build-system]
+requires = ["hatchling==1.27.0"]
+build-backend = "hatchling.build"
+
+[project]
+name = "jammlab-music-structure"
+version = "0.1.0"
+description = "Isolated local music structure research worker"
+requires-python = ">=3.12,<3.13"
+dependencies = ["numpy>=1.26", "soundfile>=0.13", "jsonschema>=4.23", "mir-eval>=0.8"]
+
+[project.optional-dependencies]
+inference = ["all-in-one-mlx @ git+https://github.com/ssmall256/all-in-one-mlx@8f67ccd0f6460a1e02bc1c68d6d1c3572a16e368"]
+prepare = ["demucs-mlx[convert]==1.4.14"]
+
+[project.scripts]
+music-structure = "music_structure.cli:main"
+
+[dependency-groups]
+dev = ["pytest>=8"]
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/music_structure"]
+
+[tool.hatch.metadata]
+allow-direct-references = true
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+markers = ["integration: lightweight CLI integration", "inference: opt-in ML inference; requires prepared weights and MUSIC_STRUCTURE_AUDIO"]
+
