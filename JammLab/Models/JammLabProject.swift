@@ -17,6 +17,7 @@ struct ProjectTimelineVisibleRange: Codable, Equatable {
 struct JammLabProject: Codable {
     static let currentFormatVersion = 16
 
+    var musicStructureState: MusicStructureState?
     var formatVersion: Int
     var audioBookmarkData: Data
     var artifactRootBookmarkData: Data?
@@ -82,8 +83,10 @@ struct JammLabProject: Codable {
         isNotationTrackCollapsed: Bool? = nil,
         stemNotationTrackCollapsed: [StemType: Bool] = [:],
         stemNoteDisplayModes: [StemType: StemNoteDisplayMode] = [:],
-        visibleNotationPartIDs: Set<NotationPartID> = [.main]
+        visibleNotationPartIDs: Set<NotationPartID> = [.main],
+        musicStructureState: MusicStructureState? = nil
     ) {
+        self.musicStructureState = musicStructureState
         self.formatVersion = formatVersion
         self.audioBookmarkData = audioBookmarkData
         self.artifactRootBookmarkData = artifactRootBookmarkData
@@ -119,6 +122,7 @@ struct JammLabProject: Codable {
     }
 
     private enum CodingKeys: String, CodingKey {
+        case musicStructureState
         case formatVersion
         case audioBookmarkData
         case artifactRootBookmarkData
@@ -160,6 +164,8 @@ struct JammLabProject: Codable {
         artifactRootBookmarkData = try container.decodeIfPresent(Data.self, forKey: .artifactRootBookmarkData)
         audioDisplayName = try container.decode(String.self, forKey: .audioDisplayName)
         audioDuration = try container.decode(TimeInterval.self, forKey: .audioDuration)
+        musicStructureState = try container.decodeIfPresent(MusicStructureState.self, forKey: .musicStructureState)
+        if let musicStructureState { try MusicStructureValidation.validate(musicStructureState, duration: audioDuration) }
         mediaKind = try container.decodeIfPresent(ImportedMediaKind.self, forKey: .mediaKind)
         notes = try container.decode([TimecodedNote].self, forKey: .notes)
         harmonySymbols = try container.decodeIfPresent([HarmonySymbol].self, forKey: .harmonySymbols) ?? []
@@ -195,7 +201,9 @@ struct JammLabProject: Codable {
     }
 
     func encode(to encoder: Encoder) throws {
+        if let musicStructureState { try MusicStructureValidation.validate(musicStructureState, duration: audioDuration) }
         var container = encoder.container(keyedBy: CodingKeys.self)
+        try container.encodeIfPresent(musicStructureState, forKey: .musicStructureState)
         try container.encode(formatVersion, forKey: .formatVersion)
         try container.encode(audioBookmarkData, forKey: .audioBookmarkData)
         try container.encodeIfPresent(artifactRootBookmarkData, forKey: .artifactRootBookmarkData)

@@ -173,3 +173,19 @@ struct ProjectArtifactStore {
         }
     }
 }
+
+extension ProjectArtifactStore {
+    /// Optional research bundles are never loaded during document decoding.
+    /// Save As does not copy these bundles in Phase 2; unresolved references remain harmless.
+    func structureArtifactURL(named name: String, references: StructureArtifactReferences, projectURL: URL) -> URL? {
+        guard let directory = references.projectRelativeDirectory,
+              MusicStructureValidation.isSafeRelativePath(directory),
+              MusicStructureValidation.isSafeRelativePath(name) else { return nil }
+        let root = artifactRoot(for: projectURL).standardizedFileURL.resolvingSymlinksInPath()
+        let candidate = root.appendingPathComponent(directory).appendingPathComponent(name)
+            .standardizedFileURL.resolvingSymlinksInPath()
+        guard candidate.path.hasPrefix(root.path + "/"),
+              (try? candidate.resourceValues(forKeys: [.isRegularFileKey]).isRegularFile) == true else { return nil }
+        return candidate
+    }
+}

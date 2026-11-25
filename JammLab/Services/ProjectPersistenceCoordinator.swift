@@ -55,6 +55,7 @@ struct ProjectDocumentSnapshot {
     let stemNotationTrackCollapsed: [StemType: Bool]
     let stemNoteDisplayModes: [StemType: StemNoteDisplayMode]
     let visibleNotationPartIDs: Set<NotationPartID>
+    var musicStructureState: MusicStructureState? = nil
 }
 
 struct ProjectPersistenceCoordinator {
@@ -253,7 +254,8 @@ struct ProjectPersistenceCoordinator {
             isNotationTrackCollapsed: snapshot.isNotationTrackCollapsed,
             stemNotationTrackCollapsed: snapshot.stemNotationTrackCollapsed,
             stemNoteDisplayModes: StemNoteDisplayModes.normalized(snapshot.stemNoteDisplayModes),
-            visibleNotationPartIDs: snapshot.visibleNotationPartIDs
+            visibleNotationPartIDs: snapshot.visibleNotationPartIDs,
+            musicStructureState: snapshot.musicStructureState
         )
     }
 

@@ -117,6 +117,10 @@ final class AudioPlayerViewModel: ObservableObject {
     var waveformTask: Task<Void, Never>?
     var audioPreparationTask: Task<PreparedPlaybackAsset, Error>?
     var audioPreparationRunID: UUID?
+    @Published var musicStructureState: MusicStructureState?
+    @Published var structureIdentityVerification: StructureIdentityVerification?
+    var structureLifecycleID = UUID()
+    var structureImportRunID: UUID?
     var mediaLoadRunID: UUID?
     var preparedPlaybackAssets: [PlaybackMode: PreparedPlaybackAsset] = [:]
     var notationMeasureSelectionAnchor: NotationMeasureSelection?

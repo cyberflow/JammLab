@@ -38,6 +38,7 @@ extension AudioPlayerViewModel {
         let clampedLoop = loopRegion.clamped(to: duration, minimumLength: activeRangeMinimumLength)
 
         return ProjectPersistedEditableState(
+            musicStructureState: musicStructureState,
             notes: ProjectStateNormalizer.normalizedNotes(notes, duration: duration),
             harmonySymbols: ProjectStateNormalizer.normalizedHarmonySymbols(harmonySymbols, duration: duration),
             notationItems: ProjectStateNormalizer.normalizedNotationItems(

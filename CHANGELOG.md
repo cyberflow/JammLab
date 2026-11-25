@@ -8,6 +8,8 @@ development artifact builds use `vMAJOR.MINOR.PATCH-dev.N`.
 
 ## Unreleased
 
+- Added project persistence for automatic and edited music structure, including analysis provenance and audio compatibility checks.
+
 - Fixed development and beta release builds failing in CI with the macOS system Bash.
 - Made bundled Stem helper builds repeatable with pinned Python dependencies and added offline separation and release-artifact checks to CI.
 

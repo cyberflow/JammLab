@@ -3,6 +3,7 @@ import Foundation
 extension AudioPlayerViewModel {
     func importAudio() async {
         let operationID = UUID()
+        structureLifecycleID = UUID()
         mediaLoadRunID = operationID
         audioPreparationTask?.cancel()
         errorMessage = nil
@@ -44,6 +45,7 @@ extension AudioPlayerViewModel {
 
     func importAudio(from url: URL) async {
         let operationID = UUID()
+        structureLifecycleID = UUID()
         mediaLoadRunID = operationID
         audioPreparationTask?.cancel()
         errorMessage = nil
@@ -169,6 +171,9 @@ extension AudioPlayerViewModel {
         notationPartClefs = [:]
         stemNotationTrackCollapsed = [:]
         stemNoteDisplayModes = [:]
+        musicStructureState = nil
+        structureIdentityVerification = nil
+        structureLifecycleID = UUID()
         visibleNotationPartIDs = [.main]
         projectKeySelection = nil
         clearTransientEditingState()
@@ -301,6 +306,9 @@ extension AudioPlayerViewModel {
         notationPartClefs = [:]
         stemNotationTrackCollapsed = [:]
         stemNoteDisplayModes = [:]
+        musicStructureState = nil
+        structureIdentityVerification = nil
+        structureLifecycleID = UUID()
         visibleNotationPartIDs = [.main]
         projectKeySelection = nil
         clearTransientEditingState()
@@ -316,6 +324,7 @@ extension AudioPlayerViewModel {
 
     func openProject(at url: URL) async {
         let operationID = UUID()
+        structureLifecycleID = UUID()
         mediaLoadRunID = operationID
         audioPreparationTask?.cancel()
         errorMessage = nil
@@ -345,6 +354,13 @@ extension AudioPlayerViewModel {
             }
             let projectDuration = mediaResult.projectDuration
             let file = mediaResult.file
+            let structureVerification: StructureIdentityVerification?
+            if let state = project.musicStructureState {
+                structureVerification = try await StructureAudioIdentity.verify(state, url: file.url, duration: projectDuration)
+            } else {
+                structureVerification = nil
+            }
+            guard mediaLoadRunID == operationID else { return }
             let nextMainTrackVolume = clampedVolume(
                 project.mainTrackVolume ?? AppSliderDefaults.mainTrackVolume
             )
@@ -445,6 +461,8 @@ extension AudioPlayerViewModel {
             }
             currentProjectURL = url
             duration = resolvedProjectDuration
+            musicStructureState = project.musicStructureState
+            structureIdentityVerification = structureVerification
             let restoredPlaybackMarkerTime = ProjectStateNormalizer.normalizedTimelineTime(
                 project.playbackMarkerTime,
                 duration: resolvedProjectDuration
@@ -605,6 +623,11 @@ extension AudioPlayerViewModel {
             guard let currentImportedFile = importedFile else {
                 throw ProjectDocumentError.missingAudioFile
             }
+            let saveGeneration = structureLifecycleID
+            if let state = musicStructureState {
+                _ = try await StructureAudioIdentity.verify(state, url: currentImportedFile.url, duration: duration)
+                guard saveGeneration == structureLifecycleID else { throw StructureAnalysisImportError.staleOperation }
+            }
             let persistenceResult = try await projectPersistenceCoordinator.prepareSaveArtifacts(ProjectSaveArtifactsInput(
                 importedFile: currentImportedFile,
                 projectURL: url,
@@ -613,6 +636,7 @@ extension AudioPlayerViewModel {
                 stemFiles: stemFiles,
                 stemCacheMetadata: stemCacheMetadata
             ))
+            guard saveGeneration == structureLifecycleID else { throw StructureAnalysisImportError.staleOperation }
             let previousImportedFile = currentImportedFile
 
             if let persistedFile = persistenceResult.importedFile {
@@ -683,7 +707,8 @@ extension AudioPlayerViewModel {
             isNotationTrackCollapsed: isNotationTrackCollapsed,
             stemNotationTrackCollapsed: stemNotationTrackCollapsed,
             stemNoteDisplayModes: StemNoteDisplayModes.normalized(stemNoteDisplayModes),
-            visibleNotationPartIDs: normalizedVisibleNotationPartIDs()
+            visibleNotationPartIDs: normalizedVisibleNotationPartIDs(),
+            musicStructureState: musicStructureState
         )
     }
 
