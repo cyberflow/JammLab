@@ -3,6 +3,8 @@ import Foundation
 extension AudioPlayerViewModel {
     var editableState: ProjectEditableState {
         ProjectEditableState(
+            musicStructureState: musicStructureState,
+            structureIdentityVerification: structureIdentityVerification,
             notes: notes,
             harmonySymbols: harmonySymbols,
             notationItems: notationItems,
@@ -83,6 +85,9 @@ extension AudioPlayerViewModel {
             refreshUndoAvailability()
         }
 
+        structureImportRunID = nil
+        musicStructureState = state.musicStructureState
+        structureIdentityVerification = state.structureIdentityVerification
         let preservedTime = currentTime
 
         playbackRate = ProjectStateNormalizer.normalizedPlaybackRate(state.playbackRate)

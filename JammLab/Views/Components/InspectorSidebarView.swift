@@ -9,6 +9,7 @@ struct InspectorSidebarView: View {
     let onDelete: (TimecodedNote.ID) -> Void
     let onColorChanged: (TimecodedNote.ID, MarkerColor) -> Void
     let onCustomColorChanged: (TimecodedNote.ID, String) -> Void
+    var structureWarning: String? = nil
     @Environment(\.appColors) private var appColors
 
     private var filteredNotes: [TimecodedNote] {
@@ -43,6 +44,13 @@ struct InspectorSidebarView: View {
                 .pickerStyle(.segmented)
                 .labelsHidden()
                 .controlSize(.small)
+
+                if let structureWarning {
+                    Text(structureWarning)
+                        .font(AppTheme.Typography.badge)
+                        .foregroundStyle(appColors.secondaryText)
+                        .accessibilityLabel(structureWarning)
+                }
 
                 if filteredNotes.isEmpty {
                     Text(emptyText)

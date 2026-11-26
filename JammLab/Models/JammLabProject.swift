@@ -198,6 +198,7 @@ struct JammLabProject: Codable {
             try container.decodeIfPresent([StemType: StemNoteDisplayMode].self, forKey: .stemNoteDisplayModes) ?? [:]
         )
         visibleNotationPartIDs = try container.decodeIfPresent(Set<NotationPartID>.self, forKey: .visibleNotationPartIDs) ?? [.main]
+        notes = try MusicStructureRegions.projectedNotes(notes, state: musicStructureState, duration: audioDuration)
     }
 
     func encode(to encoder: Encoder) throws {
@@ -210,7 +211,8 @@ struct JammLabProject: Codable {
         try container.encode(audioDisplayName, forKey: .audioDisplayName)
         try container.encode(audioDuration, forKey: .audioDuration)
         try container.encodeIfPresent(mediaKind, forKey: .mediaKind)
-        try container.encode(notes, forKey: .notes)
+        let projectedNotes = try MusicStructureRegions.projectedNotes(notes, state: musicStructureState, duration: audioDuration)
+        try container.encode(projectedNotes, forKey: .notes)
         try container.encode(harmonySymbols, forKey: .harmonySymbols)
         try container.encode(notationItems, forKey: .notationItems)
         try container.encode(stemTranscriptionTracks, forKey: .stemTranscriptionTracks)

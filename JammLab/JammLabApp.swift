@@ -100,6 +100,13 @@ struct JammLabCommands: Commands {
                 }
             }
 
+            Button("Import Music Structure...") {
+                Task { await viewModel.chooseAndImportMusicStructure() }
+            }
+            .disabled(!viewModel.canImportMusicStructure)
+            .help("Import a result.json for the current audio as editable regions. Existing edited structure is protected.")
+            .accessibilityLabel("Import Music Structure")
+
             Divider()
 
             Text("Recently Opened")

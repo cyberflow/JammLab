@@ -120,7 +120,7 @@ final class AudioPlayerViewModel: ObservableObject {
     @Published var musicStructureState: MusicStructureState?
     @Published var structureIdentityVerification: StructureIdentityVerification?
     var structureLifecycleID = UUID()
-    var structureImportRunID: UUID?
+    @Published var structureImportRunID: UUID?
     var mediaLoadRunID: UUID?
     var preparedPlaybackAssets: [PlaybackMode: PreparedPlaybackAsset] = [:]
     var notationMeasureSelectionAnchor: NotationMeasureSelection?

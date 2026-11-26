@@ -4,6 +4,7 @@ extension AudioPlayerViewModel {
     func importAudio() async {
         let operationID = UUID()
         structureLifecycleID = UUID()
+        structureImportRunID = nil
         mediaLoadRunID = operationID
         audioPreparationTask?.cancel()
         errorMessage = nil
@@ -46,6 +47,7 @@ extension AudioPlayerViewModel {
     func importAudio(from url: URL) async {
         let operationID = UUID()
         structureLifecycleID = UUID()
+        structureImportRunID = nil
         mediaLoadRunID = operationID
         audioPreparationTask?.cancel()
         errorMessage = nil
@@ -174,6 +176,7 @@ extension AudioPlayerViewModel {
         musicStructureState = nil
         structureIdentityVerification = nil
         structureLifecycleID = UUID()
+        structureImportRunID = nil
         visibleNotationPartIDs = [.main]
         projectKeySelection = nil
         clearTransientEditingState()
@@ -309,6 +312,7 @@ extension AudioPlayerViewModel {
         musicStructureState = nil
         structureIdentityVerification = nil
         structureLifecycleID = UUID()
+        structureImportRunID = nil
         visibleNotationPartIDs = [.main]
         projectKeySelection = nil
         clearTransientEditingState()
@@ -325,6 +329,7 @@ extension AudioPlayerViewModel {
     func openProject(at url: URL) async {
         let operationID = UUID()
         structureLifecycleID = UUID()
+        structureImportRunID = nil
         mediaLoadRunID = operationID
         audioPreparationTask?.cancel()
         errorMessage = nil

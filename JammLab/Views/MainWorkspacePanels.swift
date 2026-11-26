@@ -498,7 +498,8 @@ extension ContentView {
             onEdit: { beginEditingMarker($0) },
             onDelete: { viewModel.deleteNote(id: $0) },
             onColorChanged: { viewModel.updateNoteColor(id: $0, color: $1) },
-            onCustomColorChanged: { viewModel.updateNoteCustomColor(id: $0, hex: $1) }
+            onCustomColorChanged: { viewModel.updateNoteCustomColor(id: $0, hex: $1) },
+            structureWarning: viewModel.structureWarning
         )
     }
 
