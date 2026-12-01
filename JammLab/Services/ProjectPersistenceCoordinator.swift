@@ -7,6 +7,8 @@ struct ProjectSaveArtifactsInput {
     let stemPeakforms: [StemType: PeakformData]
     let stemFiles: [StemFile]
     let stemCacheMetadata: StemCacheMetadata?
+    var musicStructureState: MusicStructureState? = nil
+    var structureArtifactSourceDirectory: URL? = nil
 }
 
 struct ProjectSaveArtifactsResult {
@@ -15,6 +17,8 @@ struct ProjectSaveArtifactsResult {
     var peakformURLsToRemove: [URL] = []
     var stemMetadata: StemCacheMetadata?
     var stemCacheKeyToRemove: String?
+    var musicStructureState: MusicStructureState?
+    var structureArtifactSourceDirectory: URL?
 }
 
 struct ProjectOpenMediaResult {
@@ -118,6 +122,11 @@ struct ProjectPersistenceCoordinator {
             result.stemCacheKeyToRemove = localMetadata.cacheKey
         }
 
+        let structure = try projectArtifactStore.persistStructureArtifacts(
+            input.musicStructureState, sourceDirectory: input.structureArtifactSourceDirectory, projectURL: input.projectURL
+        )
+        result.musicStructureState = structure.state
+        result.structureArtifactSourceDirectory = structure.directory
         return result
     }
 

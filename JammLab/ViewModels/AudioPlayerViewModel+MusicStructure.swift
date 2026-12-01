@@ -2,7 +2,7 @@ import Foundation
 
 extension AudioPlayerViewModel {
     var canImportMusicStructure: Bool {
-        importedFile != nil && !isImporting && structureImportRunID == nil
+        importedFile != nil && !isImporting && structureImportRunID == nil && !isAnalyzingStructure
     }
 
     var structureWarning: String? {
@@ -39,11 +39,13 @@ extension AudioPlayerViewModel {
     @discardableResult
     func importMusicStructure(
         from data: Data,
+        artifactDirectory: URL? = nil,
+        analysisRunID: UUID? = nil,
         fingerprint: (URL) async throws -> String = StructureAudioIdentity.fingerprint(of:)
     ) async throws -> StructureAnalysisImportResult {
-        let request = try beginStructureImport()
+        let request = try beginStructureImport(analysisRunID: analysisRunID)
         defer { finishStructureImport(request) }
-        return try await applyStructureImport(data, request: request, fingerprint: fingerprint)
+        return try await applyStructureImport(data, request: request, artifactDirectory: artifactDirectory, fingerprint: fingerprint)
     }
 
     private struct StructureImportRequest {
@@ -53,7 +55,12 @@ extension AudioPlayerViewModel {
         let duration: TimeInterval
     }
 
-    private func beginStructureImport() throws -> StructureImportRequest {
+    private func beginStructureImport(analysisRunID: UUID? = nil) throws -> StructureImportRequest {
+        if let analysisRunID {
+            guard analysisRunID == structureAnalysisRunID else { throw StructureAnalysisImportError.staleOperation }
+        } else {
+            cancelMusicStructureAnalysis()
+        }
         guard let file = importedFile, !isImporting else { throw StructureAnalysisImportError.noAudio }
         guard musicStructureState?.editedStructure == nil else { throw StructureAnalysisImportError.editedStructureExists }
         let request = StructureImportRequest(id: UUID(), lifecycle: structureLifecycleID, file: file, duration: duration)
@@ -74,7 +81,7 @@ extension AudioPlayerViewModel {
     }
 
     private func applyStructureImport(
-        _ data: Data, request: StructureImportRequest, fingerprint: (URL) async throws -> String
+        _ data: Data, request: StructureImportRequest, artifactDirectory: URL? = nil, fingerprint: (URL) async throws -> String
     ) async throws -> StructureAnalysisImportResult {
         try validateStructureImport(request)
         let digest = try await fingerprint(request.file.url)
@@ -85,6 +92,7 @@ extension AudioPlayerViewModel {
         )
         performUndoableEdit("Import Music Structure") {
             musicStructureState = result.state
+            structureArtifactSourceDirectory = artifactDirectory
             structureIdentityVerification = result.identityVerification
             notes = projected
             selectedRegionID = availableRegionID(selectedRegionID)

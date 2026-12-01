@@ -5,12 +5,17 @@ final class JammLabAppDelegate: NSObject, NSApplicationDelegate {
     weak var viewModel: AudioPlayerViewModel?
 
     func applicationShouldTerminate(_ sender: NSApplication) -> NSApplication.TerminateReply {
-        guard let viewModel, viewModel.isProjectModified else {
+        guard let viewModel, viewModel.isProjectModified || viewModel.isAnalyzingStructure else {
             return .terminateNow
         }
 
         Task { @MainActor in
-            let shouldTerminate = await Self.confirmClose(viewModel: viewModel)
+            let shouldTerminate = viewModel.isProjectModified ? await Self.confirmClose(viewModel: viewModel) : true
+            if shouldTerminate {
+                let pendingAnalysis = viewModel.structureAnalysisTask
+                viewModel.cancelMusicStructureAnalysis()
+                await pendingAnalysis?.value
+            }
             sender.reply(toApplicationShouldTerminate: shouldTerminate)
         }
 

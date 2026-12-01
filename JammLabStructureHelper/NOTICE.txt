@@ -1,0 +1,17 @@
+JammLab Music Structure Worker
+-----------------------------
+All-In-One MLX 1.0.14, commit 8f67ccd0f6460a1e02bc1c68d6d1c3572a16e368
+https://github.com/ssmall256/all-in-one-mlx (MIT)
+Original All-In-One: https://github.com/mir-aidj/all-in-one (MIT)
+Original weights: https://huggingface.co/taejunkim/allinone (declared MIT)
+Converted weight revision: da5f3474503fde41860b454a48bc9e7899cd5dfa
+Demucs: https://github.com/facebookresearch/demucs (MIT)
+Model: htdemucs; exact bundled file digests are in helper-manifest.json.
+
+Installed package license/notice files are retained under this directory,
+including mlx-audio-io codec notices and SoundFile/libsndfile notices.
+See installed-packages.json for the build environment inventory. Build-only
+packages can appear in the inventory without being included in the executable.
+This collected inventory does not replace the final redistribution obligation
+audit (including LGPL codec source/relinking obligations) before public release.
+No claim of notarization or distribution clearance is made.

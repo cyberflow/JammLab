@@ -18,6 +18,7 @@ music-structure = "music_structure.cli:main"
 
 [dependency-groups]
 dev = ["pytest>=8"]
+bundle = ["pyinstaller==6.22.3"]
 
 [tool.hatch.build.targets.wheel]
 packages = ["src/music_structure"]

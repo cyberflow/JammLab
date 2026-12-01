@@ -100,6 +100,20 @@ struct JammLabCommands: Commands {
                 }
             }
 
+            Button("Analyze Music Structure") {
+                viewModel.startMusicStructureAnalysis()
+            }
+            .disabled(!viewModel.canAnalyzeMusicStructure)
+            .help("Analyze the current audio locally and create musical section regions. Edited structure is protected.")
+            .accessibilityLabel("Analyze Music Structure")
+
+            Button("Cancel Music Structure Analysis") {
+                viewModel.cancelMusicStructureAnalysis()
+            }
+            .disabled(!viewModel.isAnalyzingStructure)
+            .help("Stop music structure analysis and keep the current regions.")
+            .accessibilityLabel("Cancel Music Structure Analysis")
+
             Button("Import Music Structure...") {
                 Task { await viewModel.chooseAndImportMusicStructure() }
             }

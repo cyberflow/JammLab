@@ -8,6 +8,8 @@ development artifact builds use `vMAJOR.MINOR.PATCH-dev.N`.
 
 ## Unreleased
 
+- Analyze music structure locally with a bundled offline worker, cancellable progress, existing-stem reuse, and analysis artifacts preserved with projects.
+
 - Block overlapping moves of music structure regions at their last valid position without showing an error dialog.
 
 - Fixed resizing imported structure regions snapping the untouched boundary and causing false overlap errors.

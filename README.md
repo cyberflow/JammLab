@@ -169,3 +169,21 @@ JammLab is released under the MIT License. See [LICENSE](LICENSE).
 
 Third-party runtime and build dependency notices are listed in
 [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
+
+
+### Bundled music structure analysis
+
+Build the separate Apple Silicon MLX worker before a full app build:
+
+```bash
+scripts/build_structure_helper.sh
+```
+
+The build uses uv 0.11.2, the locked Python 3.12 research environment and pinned
+weights. Build-time downloads may be needed; the installed app needs no Python,
+uv, model downloads or network access. Use **File > Analyze Music Structure**.
+Progress appears in the inspector; **File > Cancel Music Structure Analysis**
+cancels the job. Existing edited structure is protected from replacement.
+Lightweight tests can set `SKIP_BUNDLED_STRUCTURE_HELPER=1` independently of the
+separator helper flag. See [Phase 4 implementation](docs/research/music-structure/phase4-bundled-worker.md)
+for protocol, artifacts, tests and limitations.

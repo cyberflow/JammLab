@@ -3,6 +3,7 @@ import Foundation
 extension AudioPlayerViewModel {
     func importAudio() async {
         let operationID = UUID()
+        cancelMusicStructureAnalysis()
         structureLifecycleID = UUID()
         structureImportRunID = nil
         mediaLoadRunID = operationID
@@ -46,6 +47,7 @@ extension AudioPlayerViewModel {
 
     func importAudio(from url: URL) async {
         let operationID = UUID()
+        cancelMusicStructureAnalysis()
         structureLifecycleID = UUID()
         structureImportRunID = nil
         mediaLoadRunID = operationID
@@ -114,20 +116,15 @@ extension AudioPlayerViewModel {
     func saveProjectAs() async -> Bool {
         let defaultName = defaultProjectFilename()
         guard let destination = projectService.chooseProjectSaveDestination(defaultName: defaultName) else { return false }
-        guard beginProjectSecurityScopedAccess(for: destination.securityScopedAccessURL) || !isSandboxed() else {
-            let error: ProjectDocumentError = destination.createSubdirectory
-                ? .projectArtifactAccessDenied
-                : .projectArtifactAccessDeniedUseProjectFolder
-            errorMessage = "Project save failed: \(error.localizedDescription)"
-            return false
-        }
-        return await saveProject(to: destination.projectURL)
+        return await saveProject(to: destination.projectURL, destinationAccessURL: destination.securityScopedAccessURL)
     }
 
     @discardableResult
     func saveProjectForClose() async -> Bool {
         guard importedFile != nil else { return false }
-        return await saveProject()
+        let generation = structureLifecycleID
+        let saved = await saveProject()
+        return saved && generation == structureLifecycleID && !isProjectModified
     }
 
     func newProject() {
@@ -174,7 +171,9 @@ extension AudioPlayerViewModel {
         stemNotationTrackCollapsed = [:]
         stemNoteDisplayModes = [:]
         musicStructureState = nil
+        structureArtifactSourceDirectory = nil
         structureIdentityVerification = nil
+        cancelMusicStructureAnalysis()
         structureLifecycleID = UUID()
         structureImportRunID = nil
         visibleNotationPartIDs = [.main]
@@ -310,7 +309,9 @@ extension AudioPlayerViewModel {
         stemNotationTrackCollapsed = [:]
         stemNoteDisplayModes = [:]
         musicStructureState = nil
+        structureArtifactSourceDirectory = nil
         structureIdentityVerification = nil
+        cancelMusicStructureAnalysis()
         structureLifecycleID = UUID()
         structureImportRunID = nil
         visibleNotationPartIDs = [.main]
@@ -328,6 +329,7 @@ extension AudioPlayerViewModel {
 
     func openProject(at url: URL) async {
         let operationID = UUID()
+        cancelMusicStructureAnalysis()
         structureLifecycleID = UUID()
         structureImportRunID = nil
         mediaLoadRunID = operationID
@@ -467,6 +469,9 @@ extension AudioPlayerViewModel {
             currentProjectURL = url
             duration = resolvedProjectDuration
             musicStructureState = project.musicStructureState
+            structureArtifactSourceDirectory = project.musicStructureState?.artifacts.flatMap {
+                projectArtifactStore.structureArtifactDirectory(references: $0, projectURL: url)
+            }
             structureIdentityVerification = structureVerification
             let restoredPlaybackMarkerTime = ProjectStateNormalizer.normalizedTimelineTime(
                 project.playbackMarkerTime,
@@ -618,10 +623,27 @@ extension AudioPlayerViewModel {
         stemSeparationService.cancel()
     }
 
-    func saveProject(to url: URL) async -> Bool {
+    func saveProject(to url: URL, destinationAccessURL: URL? = nil) async -> Bool {
         errorMessage = nil
+        let scopeGeneration = structureLifecycleID
+        let previousScope = hasProjectSecurityScopedAccess ? projectSecurityScopedURL : nil
+        // Save As switches the VM's active folder; keep the source folder readable
+        // until its artifacts are copied, and restore it if document publication fails.
+        let retainedSourceScope = previousScope.flatMap { $0.startAccessingSecurityScopedResource() ? $0 : nil }
+        var documentSaved = false
+        defer {
+            if !documentSaved, scopeGeneration == structureLifecycleID, projectSecurityScopedURL != previousScope {
+                if let previousScope { _ = beginProjectSecurityScopedAccess(for: previousScope) }
+                else { endProjectSecurityScopedAccess() }
+            }
+            retainedSourceScope?.stopAccessingSecurityScopedResource()
+        }
 
         do {
+            if let destinationAccessURL, isSandboxed(),
+               !beginProjectSecurityScopedAccess(for: destinationAccessURL) {
+                throw ProjectDocumentError.projectArtifactAccessDenied
+            }
             guard ensureProjectArtifactAccess(for: url) else {
                 throw ProjectDocumentError.projectArtifactAccessDenied
             }
@@ -629,9 +651,12 @@ extension AudioPlayerViewModel {
                 throw ProjectDocumentError.missingAudioFile
             }
             let saveGeneration = structureLifecycleID
+            let savingStructure = musicStructureState
+            let savingStructureDirectory = structureArtifactSourceDirectory
             if let state = musicStructureState {
                 _ = try await StructureAudioIdentity.verify(state, url: currentImportedFile.url, duration: duration)
-                guard saveGeneration == structureLifecycleID else { throw StructureAnalysisImportError.staleOperation }
+                guard saveGeneration == structureLifecycleID, musicStructureState == savingStructure,
+                      structureArtifactSourceDirectory == savingStructureDirectory else { throw StructureAnalysisImportError.staleOperation }
             }
             let persistenceResult = try await projectPersistenceCoordinator.prepareSaveArtifacts(ProjectSaveArtifactsInput(
                 importedFile: currentImportedFile,
@@ -639,10 +664,17 @@ extension AudioPlayerViewModel {
                 peakformData: peakformData,
                 stemPeakforms: stemPeakforms,
                 stemFiles: stemFiles,
-                stemCacheMetadata: stemCacheMetadata
+                stemCacheMetadata: stemCacheMetadata,
+                musicStructureState: musicStructureState,
+                structureArtifactSourceDirectory: structureArtifactSourceDirectory
             ))
-            guard saveGeneration == structureLifecycleID else { throw StructureAnalysisImportError.staleOperation }
+            guard saveGeneration == structureLifecycleID, musicStructureState == savingStructure,
+                      structureArtifactSourceDirectory == savingStructureDirectory else { throw StructureAnalysisImportError.staleOperation }
             let previousImportedFile = currentImportedFile
+            let previousStructure = musicStructureState
+            let previousStructureDirectory = structureArtifactSourceDirectory
+            musicStructureState = persistenceResult.musicStructureState
+            structureArtifactSourceDirectory = persistenceResult.structureArtifactSourceDirectory
 
             if let persistedFile = persistenceResult.importedFile {
                 importedFile = persistedFile
@@ -657,11 +689,13 @@ extension AudioPlayerViewModel {
                 try projectService.save(project, to: url)
             } catch {
                 importedFile = previousImportedFile
+                musicStructureState = previousStructure
+                structureArtifactSourceDirectory = previousStructureDirectory
                 throw error
             }
 
+            documentSaved = true
             currentProjectURL = url
-            await projectPersistenceCoordinator.finalizeSavedArtifacts(persistenceResult)
             if let metadata = persistenceResult.stemMetadata {
                 stemCacheMetadata = metadata
                 stemFiles = metadata.stems
@@ -669,6 +703,9 @@ extension AudioPlayerViewModel {
             }
             addRecentProject(url: url)
             markProjectClean()
+            // The clean snapshot must describe the written document, before an
+            // await lets a new analysis/edit enter the current project.
+            await projectPersistenceCoordinator.finalizeSavedArtifacts(persistenceResult)
             return true
         } catch {
             errorMessage = "Project save failed: \(error.localizedDescription)"
@@ -758,8 +795,8 @@ extension AudioPlayerViewModel {
         guard isSandboxed() else { return true }
 
         let artifactRootURL = projectArtifactStore.artifactRoot(for: projectURL).standardizedFileURL
-        if hasProjectSecurityScopedAccess,
-           projectSecurityScopedURL?.standardizedFileURL == artifactRootURL {
+        if hasProjectSecurityScopedAccess, let activeRoot = projectSecurityScopedURL?.standardizedFileURL,
+           artifactRootURL == activeRoot || artifactRootURL.path.hasPrefix(activeRoot.path + "/") {
             return true
         }
 

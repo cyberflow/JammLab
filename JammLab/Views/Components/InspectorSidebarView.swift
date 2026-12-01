@@ -10,6 +10,7 @@ struct InspectorSidebarView: View {
     let onColorChanged: (TimecodedNote.ID, MarkerColor) -> Void
     let onCustomColorChanged: (TimecodedNote.ID, String) -> Void
     var structureWarning: String? = nil
+    var structureAnalysisStatus: String? = nil
     @Environment(\.appColors) private var appColors
 
     private var filteredNotes: [TimecodedNote] {
@@ -44,6 +45,15 @@ struct InspectorSidebarView: View {
                 .pickerStyle(.segmented)
                 .labelsHidden()
                 .controlSize(.small)
+
+                if let structureAnalysisStatus {
+                    HStack {
+                        ProgressView().controlSize(.small)
+                        Text(structureAnalysisStatus).font(AppTheme.Typography.badge)
+                    }
+                    .accessibilityElement(children: .combine)
+                    .accessibilityLabel("Music structure analysis: \(structureAnalysisStatus)")
+                }
 
                 if let structureWarning {
                     Text(structureWarning)

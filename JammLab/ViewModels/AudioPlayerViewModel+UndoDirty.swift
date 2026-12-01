@@ -5,6 +5,7 @@ extension AudioPlayerViewModel {
         ProjectEditableState(
             musicStructureState: musicStructureState,
             structureIdentityVerification: structureIdentityVerification,
+            structureArtifactSourceDirectory: structureArtifactSourceDirectory,
             notes: notes,
             harmonySymbols: harmonySymbols,
             notationItems: notationItems,
@@ -85,8 +86,17 @@ extension AudioPlayerViewModel {
             refreshUndoAvailability()
         }
 
+        cancelMusicStructureAnalysis()
         structureImportRunID = nil
         musicStructureState = state.musicStructureState
+        structureArtifactSourceDirectory = state.structureArtifactSourceDirectory
+        if let currentProjectURL, let analysisID = state.musicStructureState?.automaticStructure?.id,
+           var references = state.musicStructureState?.artifacts {
+            references.projectRelativeDirectory = ProjectArtifactStore.structureArtifactRelativeDirectory(for: analysisID)
+            if let local = projectArtifactStore.structureArtifactDirectory(references: references, projectURL: currentProjectURL) {
+                structureArtifactSourceDirectory = local
+            }
+        }
         structureIdentityVerification = state.structureIdentityVerification
         let preservedTime = currentTime
 

@@ -25,6 +25,7 @@ env:
   XCODE_DESTINATION: platform=macOS,arch=arm64
   DERIVED_DATA_PATH: build-ci
   SKIP_BUNDLED_SEPARATOR_HELPER: "1"
+  SKIP_BUNDLED_STRUCTURE_HELPER: "1"
 
 jobs:
   changes:
@@ -63,6 +64,9 @@ jobs:
 
       - name: Run Python helper tests
         run: python3 -m unittest JammLabSeparatorHelper/test_runner.py
+
+      - name: Run structure worker protocol tests
+        run: python3 -m unittest discover -s JammLabStructureHelper -p 'test_*.py'
 
       - name: Run separator helper embed tests
         run: bash scripts/test_embed_separator_helper.sh
@@ -152,6 +156,7 @@ jobs:
       is_prerelease: ${{ steps.release_metadata.outputs.IS_PRERELEASE }}
     env:
       SKIP_BUNDLED_SEPARATOR_HELPER: "0"
+      SKIP_BUNDLED_STRUCTURE_HELPER: "0"
       PIP_CACHE_DIR: ${{ github.workspace }}/build/JammLabSeparatorHelper/pip-cache
     steps:
       - name: Checkout
@@ -203,6 +208,30 @@ jobs:
         with:
           path: build/JammLabSeparatorHelper/model-cache
           key: separator-models-v1-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('JammLabSeparatorHelper/helper-manifest.json') }}
+
+      - name: Install pinned structure build tool
+        run: python3 -m pip install uv==0.11.2
+
+      - name: Build bundled structure helper
+        run: scripts/build_structure_helper.sh
+
+      - name: Validate structure helper offline
+        run: >
+          python3 scripts/smoke_structure_helper.py
+          build/JammLabStructureHelper/dist/JammLabStructureHelper/JammLabStructureHelper
+          --report-dir build/JammLabStructureHelper/reports/ci-offline
+
+      - name: Validate structure worker in signed app sandbox
+        env:
+          SKIP_BUNDLED_SEPARATOR_HELPER: "1"
+          TEST_RUNNER_MUSIC_STRUCTURE_BUNDLED_SMOKE: "1"
+        run: >
+          xcodebuild test -quiet
+          -project "$XCODE_PROJECT" -scheme "$XCODE_SCHEME"
+          -destination "$XCODE_DESTINATION" -derivedDataPath build-structure-smoke
+          CODE_SIGN_IDENTITY=- CODE_SIGN_STYLE=Manual DEVELOPMENT_TEAM=
+          PROVISIONING_PROFILE_SPECIFIER= ONLY_ACTIVE_ARCH=YES ARCHS=arm64
+          -only-testing:JammLabTests/StructureAnalysisWorkerTests/testBundledWorkerInSignedAppSandbox
 
       - name: Build bundled separator helper
         run: |

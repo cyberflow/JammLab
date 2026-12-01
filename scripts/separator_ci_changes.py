@@ -8,11 +8,11 @@ from pathlib import Path
 
 
 def affects_helper(path):
-    return (path.startswith(("JammLabSeparatorHelper/", "JammLabStemHelper/", ".github/workflows/", "Configurations/"))
+    return (path.startswith(("JammLabSeparatorHelper/", "JammLabStemHelper/", "JammLabStructureHelper/", "research/music_structure/", ".github/workflows/", "Configurations/"))
             or path in {"scripts/package_dmg.sh", "scripts/derive_release_metadata.sh",
                         "JammLab.xcodeproj/project.pbxproj", "JammLab/JammLab.entitlements",
                         "JammLab/JammLab.Release.entitlements"}
-            or (path.startswith("scripts/") and "separator" in path))
+            or (path.startswith("scripts/") and ("separator" in path or "structure" in path)))
 
 
 def needs_full_check(event_name, ref, paths):
