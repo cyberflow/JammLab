@@ -121,3 +121,31 @@ extension AudioPlayerViewModel {
         }
     }
 }
+
+extension AudioPlayerViewModel {
+    var canRefineMusicStructureBoundaries: Bool {
+        canImportMusicStructure
+            && musicStructureState?.effectiveStructure?.sections.contains { $0.origin == .automatic } == true
+            && tempoMap.segments.contains { ($0.settings.beatDuration ?? 0) > 0 }
+    }
+
+    func refineMusicStructureBoundaries() {
+        guard canRefineMusicStructureBoundaries, let current = musicStructureState else { return }
+        do {
+            let refined = try MusicStructureBoundaryRefinement.refine(current, tempoMap: tempoMap)
+            guard refined != current else { return }
+            let projected = try MusicStructureRegions.projectedNotes(notes, state: refined, duration: duration)
+            let activeBefore = notes.first { $0.id == activeLoopRegionID }
+            let activeAfter = projected.first { $0.id == activeLoopRegionID }
+            performUndoableEdit("Refine Structure Boundaries") {
+                musicStructureState = refined
+                notes = projected
+                if activeBefore?.time != activeAfter?.time || activeBefore?.duration != activeAfter?.duration {
+                    activeLoopRegionID = nil
+                }
+            }
+        } catch {
+            errorMessage = "Structure refinement failed: \(error.localizedDescription)"
+        }
+    }
+}

@@ -8,6 +8,8 @@ development artifact builds use `vMAJOR.MINOR.PATCH-dev.N`.
 
 ## Unreleased
 
+- Refine automatic music-section boundaries to nearby Beat Grid beats with Undo/Redo, preserving manual sections and the original analysis.
+
 - Analyze music structure locally with a bundled offline worker, cancellable progress, existing-stem reuse, and analysis artifacts preserved with projects.
 
 - Block overlapping moves of music structure regions at their last valid position without showing an error dialog.

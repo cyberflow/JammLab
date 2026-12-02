@@ -114,6 +114,13 @@ struct JammLabCommands: Commands {
             .help("Stop music structure analysis and keep the current regions.")
             .accessibilityLabel("Cancel Music Structure Analysis")
 
+            Button("Refine Structure Boundaries to Beats") {
+                viewModel.refineMusicStructureBoundaries()
+            }
+            .disabled(!viewModel.canRefineMusicStructureBoundaries)
+            .help("Align automatic section boundaries to nearby beats, preserving manual sections and the original analysis. Undo is available.")
+            .accessibilityLabel("Refine Structure Boundaries to Beats")
+
             Button("Import Music Structure...") {
                 Task { await viewModel.chooseAndImportMusicStructure() }
             }

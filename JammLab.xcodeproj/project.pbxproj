@@ -297,6 +297,8 @@
 		12A1793877824F84A1A8B319 /* StructureAnalysisService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8941F072A89642AABFD45D0D; };
 		00484A2329EE40D58D8F1003 /* AudioPlayerViewModel+StructureAnalysis.swift in Sources */ = {isa = PBXBuildFile; fileRef = D1C59DB231BD4AA2ACA661E3; };
 		EF6BDBB1498B4CE68CD3E7A9 /* StructureAnalysisWorkerTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = EC857AA50F7949FBB182BF48; };
+		338F473842474D0CBF2C7FA0 /* MusicStructureBoundaryRefinement.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1C31F82C72AC440BBD702E3C; };
+		D50FF2C200544B3591E4AD0A /* MusicStructureBoundaryRefinementTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = FBB1D64D43EB4170823B4A84; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -644,6 +646,8 @@
 		8941F072A89642AABFD45D0D /* StructureAnalysisService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "StructureAnalysisService.swift"; sourceTree = "<group>"; };
 		D1C59DB231BD4AA2ACA661E3 /* AudioPlayerViewModel+StructureAnalysis.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "AudioPlayerViewModel+StructureAnalysis.swift"; sourceTree = "<group>"; };
 		EC857AA50F7949FBB182BF48 /* StructureAnalysisWorkerTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "StructureAnalysisWorkerTests.swift"; sourceTree = "<group>"; };
+		1C31F82C72AC440BBD702E3C /* MusicStructureBoundaryRefinement.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "MusicStructureBoundaryRefinement.swift"; sourceTree = "<group>"; };
+		FBB1D64D43EB4170823B4A84 /* MusicStructureBoundaryRefinementTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "MusicStructureBoundaryRefinementTests.swift"; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -717,6 +721,7 @@
 		9F8A03032C00000100112233 /* Models */ = {
 			isa = PBXGroup;
 			children = (
+				1C31F82C72AC440BBD702E3C /* MusicStructureBoundaryRefinement.swift */,
 				813C8337653A893676283C91 /* MusicStructureRegions.swift */,
 				4AAB9583B09B4BA62C0C765D /* MusicStructureValidation.swift */,
 				DDAAF28B9EED9B755D6295CC /* MusicStructure.swift */,
@@ -940,6 +945,7 @@
 		9F8B03012C10000100112233 /* JammLabTests */ = {
 			isa = PBXGroup;
 			children = (
+				FBB1D64D43EB4170823B4A84 /* MusicStructureBoundaryRefinementTests.swift */,
 				EC857AA50F7949FBB182BF48 /* StructureAnalysisWorkerTests.swift */,
 				BDFC58B1618FC2E3BF38A5B2 /* ViewModelStructureRegionsTests.swift */,
 				3FD1E9CCB929C38A9221EB08 /* MusicStructureRegionsTests.swift */,
@@ -1331,6 +1337,7 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				338F473842474D0CBF2C7FA0 /* MusicStructureBoundaryRefinement.swift in Sources */,
 				00484A2329EE40D58D8F1003 /* AudioPlayerViewModel+StructureAnalysis.swift in Sources */,
 				12A1793877824F84A1A8B319 /* StructureAnalysisService.swift in Sources */,
 				B81702C2BDD03C4322E3872D /* StructureAnalysisDocumentService.swift in Sources */,
@@ -1493,6 +1500,7 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				D50FF2C200544B3591E4AD0A /* MusicStructureBoundaryRefinementTests.swift in Sources */,
 				EF6BDBB1498B4CE68CD3E7A9 /* StructureAnalysisWorkerTests.swift in Sources */,
 				5EA3853DDCAC0587DC7FE9B7 /* ViewModelStructureRegionsTests.swift in Sources */,
 				D2D807CCB503A15025CD4B98 /* MusicStructureRegionsTests.swift in Sources */,
