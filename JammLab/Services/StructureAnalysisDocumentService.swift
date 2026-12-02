@@ -15,6 +15,18 @@ struct StructureAnalysisDocumentService {
         return panel.runModal() == .OK ? panel.url : nil
     }
 
+    @MainActor
+    static func confirmRhythmReplacement(_ detail: String) -> Bool {
+        let alert = NSAlert()
+        alert.alertStyle = .warning
+        alert.messageText = "Replace the current Beat Grid with structure rhythm?"
+        alert.informativeText = detail
+        alert.addButton(withTitle: "Keep Current Grid")
+        alert.addButton(withTitle: "Apply Structure Rhythm")
+        alert.buttons[0].keyEquivalent = "\r"
+        return alert.runModal() == .alertSecondButtonReturn
+    }
+
     static func read(_ url: URL, requiresAccess: Bool) async throws -> Data {
         let task = Task.detached(priority: .userInitiated) {
             let lease = try SecurityScopedResourceLease(url: url, requiresAccess: requiresAccess)

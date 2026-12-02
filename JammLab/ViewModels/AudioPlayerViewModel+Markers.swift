@@ -49,6 +49,7 @@ extension AudioPlayerViewModel {
             notes.append(note)
             notes.sort { $0.time < $1.time }
             clearNotationMeasureSelection()
+            markBeatGridManual()
             applyNotationAffectingTempoMapChange()
         }
     }
@@ -201,6 +202,7 @@ extension AudioPlayerViewModel {
             ) else {
                 notes.remove(at: index)
                 clearNotationMeasureSelection()
+                markBeatGridManual()
                 applyNotationAffectingTempoMapChange()
                 return
             }
@@ -209,6 +211,7 @@ extension AudioPlayerViewModel {
             notes[index].title = payload.title
             notes.sort { $0.time < $1.time }
             clearNotationMeasureSelection()
+            markBeatGridManual()
             applyNotationAffectingTempoMapChange()
         }
     }
@@ -244,6 +247,7 @@ extension AudioPlayerViewModel {
             notes.sort { $0.time < $1.time }
             if notes.contains(where: { $0.id == id && $0.isTempoTimeSignatureMarker }) {
                 clearNotationMeasureSelection()
+                markBeatGridManual()
                 applyNotationAffectingTempoMapChange()
             }
         }
@@ -266,6 +270,7 @@ extension AudioPlayerViewModel {
 
             if deletesTempoMapMarker {
                 clearNotationMeasureSelection()
+                markBeatGridManual()
                 applyNotationAffectingTempoMapChange()
             } else {
                 applyTempoMapToPlaybackEngine()

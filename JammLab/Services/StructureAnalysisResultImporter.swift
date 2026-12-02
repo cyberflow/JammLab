@@ -19,6 +19,7 @@ enum StructureAnalysisImportError: LocalizedError, Equatable {
     case unsupportedConfidence
     case editedStructureExists
     case staleOperation
+    case rhythmDecisionStale
     case noAudio
 
     var errorDescription: String? {
@@ -30,12 +31,13 @@ enum StructureAnalysisImportError: LocalizedError, Equatable {
         case .unsupportedConfidence: return "Schema 1 does not supply calibrated confidence; confidence must be null."
         case .editedStructureExists: return "An edited structure exists. Import cannot replace or merge it."
         case .staleOperation: return "Audio changed while importing structure. Import again for the current audio."
+        case .rhythmDecisionStale: return "The structure or Beat Grid changed during confirmation. Apply the structure rhythm again."
         case .noAudio: return "Open audio before importing structure."
         }
     }
 }
 
-/// Pure boundary for the research normalized contract. Never applies rhythm to the Beat Grid.
+/// Pure decoding boundary. Rhythm is preserved; only the ViewModel may apply it to the Beat Grid.
 struct StructureAnalysisResultImporter {
     static let durationTolerance: TimeInterval = 0.01
 
@@ -96,9 +98,14 @@ struct StructureAnalysisResultImporter {
         let artifacts = dto.artifacts.map {
             StructureArtifactReferences(rawResult: $0.raw_result, embeddings: $0.embeddings, activations: $0.activations, metadata: $0.metadata, metrics: $0.metrics)
         }
+        let rhythm = dto.rhythm.map { StructureRhythm(bpm: $0.bpm, beats: $0.beats, downbeats: $0.downbeats) }
+        try rhythm?.validate(duration: dto.audio.duration)
+        if let rhythm, rhythm.bpm == nil || rhythm.downbeats?.isEmpty != false {
+            warnings.append("Detected rhythm has no complete BPM/downbeat pair; the current Beat Grid is preserved.")
+        }
         let state = MusicStructureState(
             audio: StructureAudioReference(duration: audioDuration, fingerprint: audioFingerprint ?? dto.audio.fingerprint),
-            automaticStructure: MusicStructure(sections: sections), analysisMetadata: metadata, artifacts: artifacts
+            automaticStructure: MusicStructure(sections: sections), analysisMetadata: metadata, artifacts: artifacts, detectedRhythm: rhythm
         )
         try MusicStructureValidation.validate(state, duration: audioDuration)
         return StructureAnalysisImportResult(state: state, identityVerification: verified ? .verified : .unverified, warnings: warnings)
@@ -117,10 +124,16 @@ struct StructureAnalysisResultImporter {
 
     private struct Header: Decodable { var schema_version: Int }
     private struct ResultDTO: Decodable {
+        var rhythm: RhythmDTO?
         var audio: AudioDTO
         var analysis: AnalysisDTO?
         var sections: [SectionDTO]
         var artifacts: ArtifactsDTO?
+    }
+    private struct RhythmDTO: Decodable {
+        var bpm: Double?
+        var beats: [Double]?
+        var downbeats: [Double]?
     }
     private struct AudioDTO: Decodable { var duration: Double; var fingerprint: String? }
     private struct SectionDTO: Decodable {

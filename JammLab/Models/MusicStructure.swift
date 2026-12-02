@@ -97,5 +97,43 @@ struct MusicStructureState: Codable, Equatable {
     var editedStructure: MusicStructure?
     var analysisMetadata: StructureAnalysisMetadata?
     var artifacts: StructureArtifactReferences?
+    var detectedRhythm: StructureRhythm? = nil
     var effectiveStructure: MusicStructure? { editedStructure ?? automaticStructure }
+}
+
+/// Provider-detected beat rate and events, always in the original audio timeline.
+/// This is provenance; it does not itself mutate the active Beat Grid.
+struct StructureRhythm: Codable, Equatable {
+    var bpm: Double?
+    var beats: [TimeInterval]?
+    var downbeats: [TimeInterval]?
+
+    func validate(duration: TimeInterval) throws {
+        if let bpm, !bpm.isFinite || bpm <= 0 {
+            try MusicStructureValidation.fail(.rhythm, "rhythm.bpm", "expected a positive finite BPM or null.")
+        }
+        for (name, events) in [("beats", beats), ("downbeats", downbeats)] {
+            var previous: TimeInterval = -1
+            for event in events ?? [] {
+                guard event.isFinite, event >= 0, event <= duration, event > previous else {
+                    try MusicStructureValidation.fail(.rhythm, "rhythm.\(name)", "events must increase strictly within the audio duration.")
+                }
+                previous = event
+            }
+        }
+    }
+
+    func gridSettings(replacing current: BeatGridSettings, duration: TimeInterval) -> BeatGridSettings? {
+        guard let bpm, let first = downbeats?.first, first < duration else { return nil }
+        // App BPM is quarter notes/minute; detector BPM counts its detected beats.
+        let quarterBPM = bpm * 4 / Double(current.timeSignature.beatUnit)
+        guard quarterBPM.isFinite, (0.1...999.9).contains(quarterBPM) else { return nil }
+        var result = current
+        result.bpm = ProjectStateNormalizer.normalizedTempo(quarterBPM)
+        result.firstBeatTime = first
+        result.automaticFirstBeatTime = first
+        result.alignmentSource = .automatic
+        result.rhythmSource = .structureAnalysis
+        return result
+    }
 }

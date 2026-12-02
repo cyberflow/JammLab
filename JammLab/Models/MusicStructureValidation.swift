@@ -1,7 +1,7 @@
 import Foundation
 
 struct MusicStructureValidationError: LocalizedError, Equatable {
-    enum Code: String { case schema, duration, interval, order, overlap, duplicateID, groupReference, confidence, variant, artifactPath, fingerprint }
+    enum Code: String { case rhythm, schema, duration, interval, order, overlap, duplicateID, groupReference, confidence, variant, artifactPath, fingerprint }
     var code: Code
     var location: String
     var reason: String
@@ -41,6 +41,7 @@ enum MusicStructureValidation {
         guard state.schemaVersion == 1 else { try fail(.schema, "schemaVersion", "unsupported version \(state.schemaVersion); use a compatible JammLab version.") }
         guard duration.isFinite, duration > 0, state.audio.duration.isFinite, state.audio.duration > 0,
               abs(state.audio.duration - duration) <= 0.01 else { try fail(.duration, "audio", "structure and audio durations differ.") }
+        try state.detectedRhythm?.validate(duration: state.audio.duration + 0.01)
         try validateFingerprint(state.audio.fingerprint)
         try validateFingerprint(state.analysisMetadata?.audioFingerprint)
         if let structure = state.automaticStructure { try validate(structure, duration: duration) }

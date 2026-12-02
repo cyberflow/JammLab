@@ -119,6 +119,7 @@ final class AudioPlayerViewModel: ObservableObject {
     var audioPreparationRunID: UUID?
     @Published var musicStructureState: MusicStructureState?
     @Published var structureIdentityVerification: StructureIdentityVerification?
+    let confirmStructureRhythmReplacement: @MainActor (String) -> Bool
     let structureAnalyzer: any StructureAnalyzing
     @Published var isAnalyzingStructure = false
     @Published var structureAnalysisStatus: String?
@@ -191,6 +192,7 @@ final class AudioPlayerViewModel: ObservableObject {
         importer: AudioFileImporter = AudioFileImporter(),
         analyzer: AudioAnalyzing = AudioAnalyzer(),
         structureAnalyzer: any StructureAnalyzing = StructureAnalysisService(),
+        confirmStructureRhythmReplacement: @escaping @MainActor (String) -> Bool = StructureAnalysisDocumentService.confirmRhythmReplacement,
         peakformProvider: PeakformProvider = CachedPeakformProvider(),
         playbackEngine: AudioPlaybackControlling? = nil,
         playbackPreparer: (any AudioPlaybackPreparing)? = nil,
@@ -214,6 +216,7 @@ final class AudioPlayerViewModel: ObservableObject {
         self.importer = importer
         self.analyzer = analyzer
         self.structureAnalyzer = structureAnalyzer
+        self.confirmStructureRhythmReplacement = confirmStructureRhythmReplacement
         self.peakformProvider = peakformProvider
         self.playbackEngine = resolvedPlaybackEngine
         self.playbackPreparer = playbackPreparer

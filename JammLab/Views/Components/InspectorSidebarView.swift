@@ -9,6 +9,7 @@ struct InspectorSidebarView: View {
     let onDelete: (TimecodedNote.ID) -> Void
     let onColorChanged: (TimecodedNote.ID, MarkerColor) -> Void
     let onCustomColorChanged: (TimecodedNote.ID, String) -> Void
+    var structureRhythmSummary: String? = nil
     var structureWarning: String? = nil
     var structureAnalysisStatus: String? = nil
     @Environment(\.appColors) private var appColors
@@ -53,6 +54,13 @@ struct InspectorSidebarView: View {
                     }
                     .accessibilityElement(children: .combine)
                     .accessibilityLabel("Music structure analysis: \(structureAnalysisStatus)")
+                }
+
+                if let structureRhythmSummary {
+                    Text(structureRhythmSummary)
+                        .font(AppTheme.Typography.badge)
+                        .foregroundStyle(appColors.secondaryText)
+                        .accessibilityLabel(structureRhythmSummary)
                 }
 
                 if let structureWarning {

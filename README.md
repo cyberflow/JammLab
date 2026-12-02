@@ -187,3 +187,10 @@ cancels the job. Existing edited structure is protected from replacement.
 Lightweight tests can set `SKIP_BUNDLED_STRUCTURE_HELPER=1` independently of the
 separator helper flag. See [Phase 4 implementation](docs/research/music-structure/phase4-bundled-worker.md)
 for protocol, artifacts, tests and limitations.
+
+Structure analysis also supplies the Beat Grid's constant tempo and first
+downbeat. Manual or existing structure-grid conflicts require confirmation;
+accepting replacement removes tempo-map markers as one undoable operation.
+The inspector shows detected and active values. Use **File > Apply Structure
+Rhythm to Beat Grid** to apply saved rhythm later.
+See [Phase 5.1](docs/research/music-structure/phase51-rhythm-grid.md).

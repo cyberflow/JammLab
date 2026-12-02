@@ -87,6 +87,8 @@ extension AudioPlayerViewModel {
         let digest = try await fingerprint(request.file.url)
         try validateStructureImport(request)
         let result = try StructureAnalysisResultImporter().importResult(data, audioDuration: request.duration, audioFingerprint: digest)
+        let rhythmSettings = try resolveStructureRhythm(result.state.detectedRhythm)
+        try validateStructureImport(request)
         let projected = try MusicStructureRegions.projectedNotes(
             notes.filter { $0.structureSectionID == nil }, state: result.state, duration: duration
         )
@@ -95,6 +97,10 @@ extension AudioPlayerViewModel {
             structureArtifactSourceDirectory = artifactDirectory
             structureIdentityVerification = result.identityVerification
             notes = projected
+            if result.state.detectedRhythm?.gridSettings(replacing: beatGridSettings, duration: duration) != nil {
+                shouldAcceptAnalyzedTempo = false
+            }
+            if let rhythmSettings { applyStructureRhythmSettings(rhythmSettings) }
             selectedRegionID = availableRegionID(selectedRegionID)
             activeLoopRegionID = availableRegionID(activeLoopRegionID)
         }

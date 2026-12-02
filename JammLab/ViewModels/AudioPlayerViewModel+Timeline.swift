@@ -19,11 +19,16 @@ extension AudioPlayerViewModel {
         sanitizeNotationTieRelationships()
     }
 
+    func markBeatGridManual() {
+        beatGridSettings.rhythmSource = .manual
+        shouldAcceptAnalyzedTempo = false
+    }
+
     func setTempoBPM(_ bpm: Double) {
         performUndoableEdit("Change Tempo") {
             synchronizeTempoBPM(bpm)
             beatGridSettings.lastChangedAt = Date()
-            shouldAcceptAnalyzedTempo = false
+            markBeatGridManual()
             clearNotationMeasureSelection()
             applyNotationAffectingTempoMapChange()
         }
@@ -39,7 +44,7 @@ extension AudioPlayerViewModel {
         performUndoableEdit("Change Time Signature") {
             beatGridSettings.timeSignature = TimeSignature(beatsPerBar: beatsPerBar, beatUnit: beatUnit)
             beatGridSettings.lastChangedAt = Date()
-            shouldAcceptAnalyzedTempo = false
+            markBeatGridManual()
             clearNotationMeasureSelection()
             applyNotationAffectingTempoMapChange()
         }
@@ -121,6 +126,7 @@ extension AudioPlayerViewModel {
         guard duration > 0 else { return }
 
         beatGridSettings.firstBeatTime = max(0, min(time, duration))
+        if source == .manual { markBeatGridManual() }
         beatGridSettings.alignmentSource = source
         beatGridSettings.lastChangedAt = Date()
         applyNotationAffectingTempoMapChange()

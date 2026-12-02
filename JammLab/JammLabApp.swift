@@ -114,6 +114,13 @@ struct JammLabCommands: Commands {
             .help("Stop music structure analysis and keep the current regions.")
             .accessibilityLabel("Cancel Music Structure Analysis")
 
+            Button("Apply Structure Rhythm to Beat Grid") {
+                viewModel.applyDetectedStructureRhythm()
+            }
+            .disabled(!viewModel.canApplyStructureRhythm)
+            .help("Apply the saved analysis BPM and first downbeat. Conflicting grid settings require confirmation; Undo is available.")
+            .accessibilityLabel("Apply Structure Rhythm to Beat Grid")
+
             Button("Refine Structure Boundaries to Beats") {
                 viewModel.refineMusicStructureBoundaries()
             }

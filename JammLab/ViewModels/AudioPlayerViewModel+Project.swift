@@ -162,6 +162,7 @@ extension AudioPlayerViewModel {
         pitchShiftSemitones = AppSliderDefaults.pitchShiftSemitones
         tempoBPM = AppDefaults.defaultTempoBPM
         beatGridSettings = BeatGridSettings(bpm: AppDefaults.defaultTempoBPM)
+        beatGridSettings.rhythmSource = .approximateAnalysis
         shouldAcceptAnalyzedTempo = true
         notes = []
         harmonySymbols = []
@@ -300,6 +301,7 @@ extension AudioPlayerViewModel {
         playbackMarkerTime = 0
         tempoBPM = AppDefaults.defaultTempoBPM
         beatGridSettings = BeatGridSettings(bpm: AppDefaults.defaultTempoBPM).clamped(to: file.duration)
+        beatGridSettings.rhythmSource = .approximateAnalysis
         shouldAcceptAnalyzedTempo = true
         notes = []
         harmonySymbols = []
@@ -443,6 +445,9 @@ extension AudioPlayerViewModel {
                 duration: projectDuration
             )
             if beatGridSettings.bpm == nil {
+                if beatGridSettings.rhythmSource == nil, beatGridSettings.alignmentSource == .automatic {
+                    beatGridSettings.rhythmSource = .approximateAnalysis
+                }
                 beatGridSettings.bpm = AppDefaults.defaultTempoBPM
             }
             synchronizeTempoBPM(beatGridSettings.bpm)

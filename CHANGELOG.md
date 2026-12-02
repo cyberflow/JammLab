@@ -8,6 +8,8 @@ development artifact builds use `vMAJOR.MINOR.PATCH-dev.N`.
 
 ## Unreleased
 
+- Use structure analysis tempo and first downbeat for the Beat Grid, with confirmation before replacing manual settings, rhythm provenance in the inspector, and Undo support.
+
 - Refine automatic music-section boundaries to nearby Beat Grid beats with Undo/Redo, preserving manual sections and the original analysis.
 
 - Analyze music structure locally with a bundled offline worker, cancellable progress, existing-stem reuse, and analysis artifacts preserved with projects.
