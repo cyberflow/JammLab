@@ -499,6 +499,7 @@ extension ContentView {
             onDelete: { viewModel.deleteNote(id: $0) },
             onColorChanged: { viewModel.updateNoteColor(id: $0, color: $1) },
             onCustomColorChanged: { viewModel.updateNoteCustomColor(id: $0, hex: $1) },
+            structureGroupLabels: viewModel.musicStructureState?.effectiveStructure?.sectionGroupLabels ?? [:],
             structureRhythmSummary: viewModel.structureRhythmSummary,
             structureWarning: viewModel.structureWarning,
             structureAnalysisStatus: viewModel.structureAnalysisStatus

@@ -66,6 +66,7 @@ struct StructureAnalysisMetadata: Codable, Equatable {
     var resultSchemaVersion: Int?
     var processingTimeSeconds: Double?
     var sectionLabels: [StructureSourceLabel] = []
+    var grouping: StructureGroupingMetadata? = nil
 }
 
 struct StructureSourceLabel: Codable, Equatable {
@@ -134,6 +135,42 @@ struct StructureRhythm: Codable, Equatable {
         result.automaticFirstBeatTime = first
         result.alignmentSource = .automatic
         result.rhythmSource = .structureAnalysis
+        return result
+    }
+}
+
+/// Algorithm provenance, not calibrated confidence or an editable grouping recipe.
+struct StructureGroupingMetadata: Codable, Equatable {
+    var algorithm: String
+    var resultSchemaVersion: Int
+    var threshold: Double
+    var temporalBins: Int
+    var minimumSectionSeconds: Double
+    var maximumDurationRatio: Double
+}
+
+extension MusicStructure {
+    /// Group labels are presentation only, never section titles or persistent identities.
+    var sectionGroupLabels: [UUID: String] {
+        let labels = Dictionary(structuralGroups.map { ($0.id, $0.label) }, uniquingKeysWith: { first, _ in first })
+        return sections.reduce(into: [:]) { result, section in
+            if let group = section.structuralGroupID { result[section.id] = labels[group] }
+        }
+    }
+
+    mutating func removeUnusedGroups() {
+        let used = Set(sections.compactMap(\.structuralGroupID))
+        structuralGroups.removeAll { !used.contains($0.id) }
+    }
+
+    static func groupLabel(index: Int) -> String {
+        var number = index + 1
+        var result = ""
+        while number > 0 {
+            number -= 1
+            result = String(UnicodeScalar(65 + number % 26)!) + result
+            number /= 26
+        }
         return result
     }
 }

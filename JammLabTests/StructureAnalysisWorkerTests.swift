@@ -20,7 +20,7 @@ final class StructureAnalysisWorkerTests: XCTestCase {
         let service = StructureAnalysisService(executableURL: URL(fileURLWithPath: "/bin/sh"), storageRoot: root, executableArguments: [helper.path])
         do { _ = try await service.analyze(audioURL: audio, stems: nil, progress: { _ in }); XCTFail("failed worker accepted") }
         catch { XCTAssertTrue(error.localizedDescription.contains("failure"), error.localizedDescription) }
-        XCTAssertEqual(try FileManager.default.contentsOfDirectory(atPath: root.appendingPathComponent("StructureJobs/v1").path), [])
+        XCTAssertEqual(try FileManager.default.contentsOfDirectory(atPath: root.appendingPathComponent("StructureJobs/v2").path), [])
         XCTAssertFalse(FileManager.default.fileExists(atPath: root.appendingPathComponent("StructureResults").path))
     }
 
@@ -28,7 +28,7 @@ final class StructureAnalysisWorkerTests: XCTestCase {
         let root = try makeDirectory(temporaryDirectory())
         defer { try? FileManager.default.removeItem(at: root) }
         // exec avoids a grandchild; cancellation must terminate exactly this owned worker.
-        let helper = try temporaryFile(in: root, name: "worker", contents: "#!/bin/sh\njob=\"$2\"\nid=\"${job##*/}\"\necho '{\"protocolVersion\":1,\"jobID\":\"'\"$id\"'\",\"phase\":\"processing\",\"message\":\"running\"}' > \"$job/status.json\"\nexec /bin/sleep 60\n")
+        let helper = try temporaryFile(in: root, name: "worker", contents: "#!/bin/sh\njob=\"$2\"\nid=\"${job##*/}\"\necho '{\"protocolVersion\":2,\"jobID\":\"'\"$id\"'\",\"phase\":\"processing\",\"message\":\"running\"}' > \"$job/status.json\"\nexec /bin/sleep 60\n")
         try FileManager.default.setAttributes([.posixPermissions: 0o755], ofItemAtPath: helper.path)
         let audio = root.appendingPathComponent("audio.wav")
         try Data("audio".utf8).write(to: audio)
@@ -39,7 +39,7 @@ final class StructureAnalysisWorkerTests: XCTestCase {
         task.cancel()
         do { _ = try await task.value; XCTFail("cancelled worker completed") }
         catch { XCTAssertTrue(error is CancellationError, error.localizedDescription) }
-        XCTAssertEqual(try FileManager.default.contentsOfDirectory(atPath: root.appendingPathComponent("StructureJobs/v1").path), [])
+        XCTAssertEqual(try FileManager.default.contentsOfDirectory(atPath: root.appendingPathComponent("StructureJobs/v2").path), [])
     }
 
     func testBundledWorkerInSignedAppSandbox() async throws {
@@ -63,6 +63,9 @@ final class StructureAnalysisWorkerTests: XCTestCase {
         let imported = try StructureAnalysisResultImporter().importResult(output.resultData, audioDuration: 20, audioFingerprint: digest)
         XCTAssertFalse(try XCTUnwrap(imported.state.automaticStructure).sections.isEmpty)
         XCTAssertEqual(imported.identityVerification, .verified)
+        XCTAssertNotNil(imported.state.analysisMetadata?.grouping)
+        XCTAssertFalse(try XCTUnwrap(imported.state.automaticStructure).structuralGroups.isEmpty)
+        XCTAssertTrue(FileManager.default.fileExists(atPath: output.artifactDirectory.appendingPathComponent("embeddings.npy").path))
         XCTAssertTrue(FileManager.default.fileExists(atPath: output.artifactDirectory.appendingPathComponent("metrics.json").path))
     }
 
@@ -255,18 +258,22 @@ final class StructureAnalysisWorkerTests: XCTestCase {
     }
 
     func testCompletionEnvelopeAndMandatoryArtifactValidation() async throws {
-        for variant in ["valid", "wrong-job", "wrong-protocol", "pending", "symlink"] {
+        for variant in ["valid", "wrong-job", "wrong-protocol", "legacy-protocol", "pending", "symlink", "missing-embeddings", "missing-grouping", "null-grouping"] {
             let root = try makeDirectory(temporaryDirectory())
             defer { try? FileManager.default.removeItem(at: root) }
+            let payload = variant == "missing-grouping" ? "{}" :
+                (variant == "null-grouping" ? "{\"structural_grouping\":null}" : "{\"structural_grouping\":{\"schema_version\":1}}")
             let script = """
             job="$2"
             id="\(variant == "wrong-job" ? "wrong" : "${job##*/}")"
             mkdir "$job/output"
-            for file in result.json raw_result.json artifacts.json metrics.json; do
+            for file in result.json raw_result.json artifacts.json metrics.json embeddings.npy; do
               echo '{}' > "$job/output/$file"
             done
-            echo '{"protocolVersion":\(variant == "wrong-protocol" ? 99 : 1),"jobID":"'"$id"'","phase":"\(variant == "pending" ? "processing" : "completed")","message":"done"}' > "$job/status.json"
-            echo '{"protocolVersion":1,"jobID":"'"$id"'","resultRelativePath":"output/result.json"}' > "$job/result.json"
+            echo '\(payload)' > "$job/output/result.json"
+            echo '{"protocolVersion":\(variant == "wrong-protocol" ? 99 : (variant == "legacy-protocol" ? 1 : 2)),"jobID":"'"$id"'","phase":"\(variant == "pending" ? "processing" : "completed")","message":"done"}' > "$job/status.json"
+            echo '{"protocolVersion":2,"jobID":"'"$id"'","resultRelativePath":"output/result.json"}' > "$job/result.json"
+            \(variant == "missing-embeddings" ? "rm \"$job/output/embeddings.npy\"" : "")
             \(variant == "symlink" ? "rm \"$job/output/metrics.json\"; ln -s /etc/hosts \"$job/output/metrics.json\"" : "")
             """
             let helper = try temporaryFile(in: root, name: "worker.sh", contents: script)
@@ -275,7 +282,7 @@ final class StructureAnalysisWorkerTests: XCTestCase {
             do {
                 let output = try await service.analyze(audioURL: audio, stems: nil, progress: { _ in })
                 XCTAssertEqual(variant, "valid")
-                XCTAssertEqual(String(data: output.resultData, encoding: .utf8)?.trimmingCharacters(in: .whitespacesAndNewlines), "{}")
+                XCTAssertEqual(String(data: output.resultData, encoding: .utf8)?.trimmingCharacters(in: .whitespacesAndNewlines), payload)
             } catch {
                 XCTAssertNotEqual(variant, "valid", error.localizedDescription)
                 XCTAssertTrue(error is StructureWorkerError, error.localizedDescription)

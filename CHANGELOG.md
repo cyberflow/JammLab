@@ -8,6 +8,8 @@ development artifact builds use `vMAJOR.MINOR.PATCH-dev.N`.
 
 ## Unreleased
 
+- Automatically identify similar music sections as A/B/C groups during structure analysis and show group labels beside regions in the inspector, with project persistence and Undo support.
+
 - Use structure analysis tempo and first downbeat for the Beat Grid, with confirmation before replacing manual settings, rhythm provenance in the inspector, and Undo support.
 
 - Refine automatic music-section boundaries to nearby Beat Grid beats with Undo/Redo, preserving manual sections and the original analysis.

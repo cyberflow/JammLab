@@ -28,7 +28,7 @@ enum StructureWorkerError: LocalizedError {
 
 /// Separate MLX runtime; follows the existing staged-file job convention without changing StemJobs.
 actor StructureAnalysisService: StructureAnalyzing {
-    static let protocolVersion = 1
+    static let protocolVersion = 2
     private let executableURL: URL
     private let storageRoot: URL
     private let executableArguments: [String]
@@ -48,7 +48,7 @@ actor StructureAnalysisService: StructureAnalyzing {
         running = true
         defer { running = false }
         let id = UUID().uuidString
-        let job = storageRoot.appendingPathComponent("StructureJobs/v1/\(id)", isDirectory: true)
+        let job = storageRoot.appendingPathComponent("StructureJobs/v2/\(id)", isDirectory: true)
         let published = storageRoot.appendingPathComponent("StructureResults/\(id)", isDirectory: true)
         try FileManager.default.createDirectory(at: job, withIntermediateDirectories: true)
         defer { try? FileManager.default.removeItem(at: job) }
@@ -108,15 +108,19 @@ actor StructureAnalysisService: StructureAnalyzing {
                   status.jobID == id, result.jobID == id, status.phase == "completed",
                   result.resultRelativePath == "output/result.json" else { throw StructureWorkerError.invalidCompletion }
             let output = job.appendingPathComponent("output", isDirectory: true)
-            for name in ["result.json", "raw_result.json", "artifacts.json", "metrics.json"] {
+            for name in ["result.json", "raw_result.json", "artifacts.json", "metrics.json", "embeddings.npy"] {
                 let file = output.appendingPathComponent(name)
-                let values = try file.resourceValues(forKeys: [.isRegularFileKey, .isSymbolicLinkKey])
-                guard values.isRegularFile == true, values.isSymbolicLink != true,
+                guard let values = try? file.resourceValues(forKeys: [.isRegularFileKey, .isSymbolicLinkKey]),
+                      values.isRegularFile == true, values.isSymbolicLink != true,
                       file.resolvingSymlinksInPath().path.hasPrefix(job.resolvingSymlinksInPath().path + "/") else {
                     throw StructureWorkerError.invalidCompletion
                 }
             }
             let data = try Data(contentsOf: output.appendingPathComponent("result.json"))
+            // Worker v2 promises grouping; standalone legacy import permits its absence.
+            guard (try? JSONDecoder().decode(GroupedResultHeader.self, from: data)) != nil else {
+                throw StructureWorkerError.invalidCompletion
+            }
             try Task.checkCancellation()
             try FileManager.default.createDirectory(at: published.deletingLastPathComponent(), withIntermediateDirectories: true)
             try FileManager.default.moveItem(at: output, to: published)
@@ -128,6 +132,11 @@ actor StructureAnalysisService: StructureAnalyzing {
             if outputPublished { try? FileManager.default.removeItem(at: published) }
             throw error
         }
+    }
+
+    private struct GroupedResultHeader: Decodable {
+        struct Grouping: Decodable { var schema_version: Int }
+        var structural_grouping: Grouping
     }
 
     /// Legacy stems are reused only when the original source path/size/mtime all agree.

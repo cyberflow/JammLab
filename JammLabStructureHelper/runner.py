@@ -7,8 +7,8 @@ import os
 from pathlib import Path
 import sys
 
-PROTOCOL_VERSION = 1
-HELPER_VERSION = '1'
+PROTOCOL_VERSION = 2
+HELPER_VERSION = '2'
 
 
 def bundle_root():
@@ -48,7 +48,7 @@ def owned_path(job, relative):
     return path
 
 
-def execute_job(job, *, root=None, backend_factory=None, analyze_fn=None):
+def execute_job(job, *, root=None, backend_factory=None, analyze_fn=None, group_fn=None):
     job = Path(job).resolve()
     root = Path(root) if root is not None else bundle_root()
     request = json.loads((job / 'request.json').read_text())
@@ -79,7 +79,12 @@ def execute_job(job, *, root=None, backend_factory=None, analyze_fn=None):
             from music_structure.pipeline import analyze
             analyze_fn = analyze
         status('processing', 'Analyzing music structure')
-        analyze_fn(audio, job / 'output', backend_factory(root / 'models'), stems_dir=stems)
+        analyze_fn(audio, job / 'output', backend_factory(root / 'models'), embeddings=True, stems_dir=stems)
+        status('grouping', 'Finding repeated sections')
+        if group_fn is None:
+            from music_structure.grouping import enrich_analysis
+            group_fn = enrich_analysis
+        group_fn(job / 'output')
         atomic_json(job / 'result.json', dict(protocolVersion=PROTOCOL_VERSION, jobID=job_id,
                                               resultRelativePath='output/result.json'))
         status('completed', 'Music structure analysis complete')

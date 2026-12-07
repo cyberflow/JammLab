@@ -57,6 +57,8 @@ struct StructureAnalysisResultImporter {
         if let source = dto.audio.fingerprint, let target = audioFingerprint, source != target { throw StructureAnalysisImportError.fingerprintMismatch }
         let verified = dto.audio.fingerprint != nil && audioFingerprint != nil
         var warnings = verified ? [] : ["Audio identity is unverified: comparable source and target fingerprints are not both available."]
+        try dto.structural_grouping?.validate(sectionCount: dto.sections.count)
+        var groups: [StructuralGroup] = []
         var sections: [MusicSection] = []
         var labels: [StructureSourceLabel] = []
         for (index, item) in dto.sections.enumerated() {
@@ -64,6 +66,9 @@ struct StructureAnalysisResultImporter {
             // Only zero-width endpoint sentinels; positive unknown spans are musical sections.
             if item.start == item.end,
                (item.raw_label == "start" && item.start == 0 || item.raw_label == "end" && item.end == dto.audio.duration) {
+                guard dto.structural_grouping?.assignments[index] == nil else {
+                    throw StructureAnalysisImportError.malformed("Endpoint sentinel cannot have a structural group.")
+                }
                 warnings.append("Excluded endpoint sentinel at source section \(index).")
                 continue
             }
@@ -75,7 +80,14 @@ struct StructureAnalysisResultImporter {
                 end = audioDuration
                 warnings.append("Normalized section \(index) end to decoded audio duration (<= 10 ms).")
             }
-            let section = MusicSection(startTime: item.start, endTime: end, function: Self.function(for: item.label))
+            var section = MusicSection(startTime: item.start, endTime: end, function: Self.function(for: item.label))
+            if let grouping = dto.structural_grouping, let group = grouping.assignments[index] {
+                guard item.end - item.start >= grouping.minimum_section_seconds else {
+                    throw StructureAnalysisImportError.malformed("Short section cannot have a structural group.")
+                }
+                if group == groups.count { groups.append(StructuralGroup(label: MusicStructure.groupLabel(index: group))) }
+                section.structuralGroupID = groups[group].id
+            }
             sections.append(section)
             labels.append(StructureSourceLabel(sectionID: section.id, label: item.label, rawLabel: item.raw_label))
         }
@@ -86,6 +98,13 @@ struct StructureAnalysisResultImporter {
             resultSchemaVersion: header.schema_version, processingTimeSeconds: dto.analysis?.processing_time_seconds,
             sectionLabels: labels
         )
+        if let grouping = dto.structural_grouping {
+            metadata.grouping = StructureGroupingMetadata(
+                algorithm: grouping.algorithm, resultSchemaVersion: grouping.schema_version,
+                threshold: grouping.threshold, temporalBins: grouping.temporal_bins,
+                minimumSectionSeconds: grouping.minimum_section_seconds, maximumDurationRatio: grouping.maximum_duration_ratio
+            )
+        }
         if let timestamp = dto.analysis?.analyzed_at {
             let formatter = ISO8601DateFormatter()
             formatter.formatOptions = [.withInternetDateTime, .withFractionalSeconds]
@@ -105,7 +124,7 @@ struct StructureAnalysisResultImporter {
         }
         let state = MusicStructureState(
             audio: StructureAudioReference(duration: audioDuration, fingerprint: audioFingerprint ?? dto.audio.fingerprint),
-            automaticStructure: MusicStructure(sections: sections), analysisMetadata: metadata, artifacts: artifacts, detectedRhythm: rhythm
+            automaticStructure: MusicStructure(sections: sections, structuralGroups: groups), analysisMetadata: metadata, artifacts: artifacts, detectedRhythm: rhythm
         )
         try MusicStructureValidation.validate(state, duration: audioDuration)
         return StructureAnalysisImportResult(state: state, identityVerification: verified ? .verified : .unverified, warnings: warnings)
@@ -124,11 +143,44 @@ struct StructureAnalysisResultImporter {
 
     private struct Header: Decodable { var schema_version: Int }
     private struct ResultDTO: Decodable {
+        var structural_grouping: GroupingDTO?
         var rhythm: RhythmDTO?
         var audio: AudioDTO
         var analysis: AnalysisDTO?
         var sections: [SectionDTO]
         var artifacts: ArtifactsDTO?
+    }
+    private struct GroupingDTO: Decodable {
+        var schema_version: Int
+        var algorithm: String
+        var threshold: Double
+        var temporal_bins: Int
+        var minimum_section_seconds: Double
+        var maximum_duration_ratio: Double
+        var assignments: [Int?]
+        var unassigned_reasons: [String?]
+
+        func validate(sectionCount: Int) throws {
+            guard schema_version == 1, algorithm == "temporal-cosine-complete-link-v1",
+                  threshold == 0.9, temporal_bins == 4, minimum_section_seconds == 2,
+                  maximum_duration_ratio == 2, sectionCount <= 512,
+                  assignments.count == sectionCount, unassigned_reasons.count == sectionCount else {
+                throw StructureAnalysisImportError.malformed("Unsupported or incomplete structural grouping; update JammLab or rerun analysis.")
+            }
+            var seen = Set<Int>()
+            for (group, reason) in zip(assignments, unassigned_reasons) {
+                guard (group == nil) == (reason != nil),
+                      reason == nil || reason == "short_section" || reason == "degenerate_embedding" else {
+                    throw StructureAnalysisImportError.malformed("Invalid unassigned-group reason.")
+                }
+                if let group {
+                    guard group >= 0, group < 512, seen.contains(group) || group == seen.count else {
+                        throw StructureAnalysisImportError.malformed("Groups must be numbered by first occurrence.")
+                    }
+                    seen.insert(group)
+                }
+            }
+        }
     }
     private struct RhythmDTO: Decodable {
         var bpm: Double?

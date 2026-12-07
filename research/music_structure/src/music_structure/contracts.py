@@ -68,6 +68,21 @@ def validate_schema(value: dict, name: str) -> None:
 
 def validate_result(result: dict) -> None:
     validate_schema(result, 'result')
+    grouping = result.get('structural_grouping')
+    if grouping is not None:
+        assignments, reasons = grouping['assignments'], grouping['unassigned_reasons']
+        if len(assignments) != len(result['sections']) or len(reasons) != len(assignments):
+            raise AnalysisError('Grouping must cover every source section')
+        seen = set()
+        for group, reason, section in zip(assignments, reasons, result['sections']):
+            if (group is None) != (reason is not None):
+                raise AnalysisError('Unassigned grouping requires an explicit reason')
+            if group is not None:
+                if section['end'] - section['start'] < grouping['minimum_section_seconds']:
+                    raise AnalysisError('Short section cannot have a structural group')
+                if group not in seen and group != len(seen):
+                    raise AnalysisError('Groups must be numbered by first occurrence')
+                seen.add(group)
     duration = result['audio']['duration']
     validate_sections(result['sections'], duration)
     for key in ('beats', 'downbeats'):

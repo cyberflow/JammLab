@@ -26,7 +26,7 @@ def smoke(executable, report_dir, audio=None):
             with wave.open(str(target), 'wb') as stream:
                 stream.setparams((1, 2, 44100, 0, 'NONE', 'not compressed'))
                 stream.writeframes(samples.tobytes())
-        request = dict(protocolVersion=1, jobID=job.name, audioRelativePath=target.name)
+        request = dict(protocolVersion=2, jobID=job.name, audioRelativePath=target.name)
         (job / 'request.json').write_text(json.dumps(request))
         env = dict(PATH='/usr/bin:/bin', HOME=str(job), TMPDIR=str(job), PYTHONNOUSERSITE='1')
         started = time.monotonic()
@@ -40,6 +40,9 @@ def smoke(executable, report_dir, audio=None):
         normalized = json.loads((job / 'output/result.json').read_text())
         assert status['phase'] == 'completed' and completion['jobID'] == job.name
         assert normalized['schema_version'] == 1 and normalized['sections']
+        assert normalized['structural_grouping']['schema_version'] == 1
+        assert len(normalized['structural_grouping']['assignments']) == len(normalized['sections'])
+        assert (job / 'output/embeddings.npy').stat().st_size > 0
         duration = normalized['audio']['duration']
         previous = 0
         for section in normalized['sections']:
@@ -48,7 +51,7 @@ def smoke(executable, report_dir, audio=None):
         for name in ('result.json', 'raw_result.json', 'artifacts.json', 'metrics.json'):
             shutil.copyfile(job / 'output' / name, report_dir / name)
         report = dict(status='passed', network='denied', seconds=time.monotonic() - started,
-                      duration=duration, sections=len(normalized['sections']))
+                      duration=duration, sections=len(normalized['sections']), grouping=normalized['structural_grouping']['assignments'])
         (report_dir / 'smoke.json').write_text(json.dumps(report, indent=2))
         print(json.dumps(report))
 

@@ -40,7 +40,7 @@ def prepare(source, destination):
         if file.is_file():
             with file.open('rb') as stream:
                 hashes[str(file.relative_to(models))] = hashlib.file_digest(stream, 'sha256').hexdigest()
-    manifest = dict(protocolVersion=1, helperVersion='1', model=MODEL, providerCommit=COMMIT, modelFiles=hashes)
+    manifest = dict(protocolVersion=2, helperVersion='2', model=MODEL, providerCommit=COMMIT, modelFiles=hashes)
     (destination / 'helper-manifest.json').write_text(json.dumps(manifest, indent=2) + '\n')
 
 

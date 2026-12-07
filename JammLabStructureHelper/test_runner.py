@@ -19,12 +19,12 @@ class WorkerTests(unittest.TestCase):
         (self.root / 'models').mkdir()
         (self.root / 'models/model.bin').write_bytes(b'model')
         (self.root / 'helper-manifest.json').write_text(json.dumps(dict(
-            protocolVersion=1, helperVersion='1', model='test',
+            protocolVersion=2, helperVersion='2', model='test',
             modelFiles={'model.bin': hashlib.sha256(b'model').hexdigest()})))
         self.job = self.root / str(uuid.uuid4())
         self.job.mkdir()
         ((self.job / 'audio.wav').resolve()).write_bytes(b'audio')
-        self.request = dict(protocolVersion=1, jobID=self.job.name, audioRelativePath='audio.wav')
+        self.request = dict(protocolVersion=2, jobID=self.job.name, audioRelativePath='audio.wav')
         self.write_request()
 
     def write_request(self):
@@ -32,12 +32,13 @@ class WorkerTests(unittest.TestCase):
 
     def test_complete_transaction_and_writable_cache(self):
         def analyze(audio, output, backend, **kwargs):
+            self.assertTrue(kwargs['embeddings'])
             self.assertEqual(audio, (self.job / 'audio.wav').resolve())
             self.assertEqual(backend, self.root / 'models')
             self.assertTrue(Path(runner.os.environ['NUMBA_CACHE_DIR']).is_relative_to(self.job.resolve()))
             output.mkdir()
             (output / 'result.json').write_text('{}')
-        runner.execute_job(self.job, root=self.root, backend_factory=lambda path: path, analyze_fn=analyze)
+        runner.execute_job(self.job, root=self.root, backend_factory=lambda path: path, analyze_fn=analyze, group_fn=lambda output: self.assertTrue((output / 'result.json').exists()))
         self.assertEqual(json.loads((self.job / 'status.json').read_text())['phase'], 'completed')
         self.assertEqual(json.loads((self.job / 'result.json').read_text())['jobID'], self.job.name)
 
@@ -46,6 +47,18 @@ class WorkerTests(unittest.TestCase):
             raise ValueError('inference failed')
         with self.assertRaises(ValueError):
             runner.execute_job(self.job, root=self.root, backend_factory=lambda path: path, analyze_fn=fail)
+        self.assertEqual(json.loads((self.job / 'status.json').read_text())['phase'], 'failed')
+        self.assertFalse((self.job / 'result.json').exists())
+
+    def test_grouping_failure_does_not_publish_success(self):
+        def analyze(audio, output, backend, **kwargs):
+            output.mkdir()
+            (output / 'result.json').write_text('{}')
+        def fail(output):
+            raise ValueError('incompatible embeddings')
+        with self.assertRaisesRegex(ValueError, 'incompatible embeddings'):
+            runner.execute_job(self.job, root=self.root, backend_factory=lambda path: path,
+                               analyze_fn=analyze, group_fn=fail)
         self.assertEqual(json.loads((self.job / 'status.json').read_text())['phase'], 'failed')
         self.assertFalse((self.job / 'result.json').exists())
 

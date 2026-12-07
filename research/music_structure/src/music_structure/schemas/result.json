@@ -200,6 +200,63 @@
         "metrics"
       ],
       "additionalProperties": false
+    },
+    "structural_grouping": {
+      "type": "object",
+      "properties": {
+        "schema_version": {
+          "const": 1
+        },
+        "algorithm": {
+          "const": "temporal-cosine-complete-link-v1"
+        },
+        "threshold": {
+          "const": 0.9
+        },
+        "temporal_bins": {
+          "const": 4
+        },
+        "minimum_section_seconds": {
+          "const": 2.0
+        },
+        "maximum_duration_ratio": {
+          "const": 2.0
+        },
+        "assignments": {
+          "type": "array",
+          "maxItems": 512,
+          "items": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "minimum": 0,
+            "maximum": 511
+          }
+        },
+        "unassigned_reasons": {
+          "type": "array",
+          "maxItems": 512,
+          "items": {
+            "enum": [
+              null,
+              "short_section",
+              "degenerate_embedding"
+            ]
+          }
+        }
+      },
+      "required": [
+        "schema_version",
+        "algorithm",
+        "threshold",
+        "temporal_bins",
+        "minimum_section_seconds",
+        "maximum_duration_ratio",
+        "assignments",
+        "unassigned_reasons"
+      ],
+      "additionalProperties": false
     }
   },
   "required": [

@@ -58,6 +58,10 @@ enum MusicStructureRegions {
         switch edit {
         case .rename(let title): structure.sections[index].customName = title
         case .range(let start, let end):
+            if start != structure.sections[index].startTime || end != structure.sections[index].endTime {
+                structure.sections[index].structuralGroupID = nil
+                structure.sections[index].structuralVariant = nil
+            }
             structure.sections[index].startTime = start
             structure.sections[index].endTime = end
         case .delete: structure.sections.remove(at: index)
@@ -70,6 +74,7 @@ enum MusicStructureRegions {
             structure.sections[index].confidence = nil
         case .delete, .appearance: break
         }
+        structure.removeUnusedGroups()
         structure.sections.sort { $0.startTime < $1.startTime }
         var result = state
         result.editedStructure = structure

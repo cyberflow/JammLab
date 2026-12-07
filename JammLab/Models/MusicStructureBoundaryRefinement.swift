@@ -54,10 +54,13 @@ enum MusicStructureBoundaryRefinement {
                 structure.sections[index].startTime = start
                 structure.sections[index].endTime = end
                 structure.sections[index].confidence = nil
+                structure.sections[index].structuralGroupID = nil
+                structure.sections[index].structuralVariant = nil
                 changed = true
             }
         }
         guard changed else { return state }
+        structure.removeUnusedGroups()
         var result = state
         result.editedStructure = structure
         try MusicStructureValidation.validate(result, duration: tempoMap.duration)

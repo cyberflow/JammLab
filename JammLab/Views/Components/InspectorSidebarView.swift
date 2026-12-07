@@ -9,6 +9,7 @@ struct InspectorSidebarView: View {
     let onDelete: (TimecodedNote.ID) -> Void
     let onColorChanged: (TimecodedNote.ID, MarkerColor) -> Void
     let onCustomColorChanged: (TimecodedNote.ID, String) -> Void
+    var structureGroupLabels: [UUID: String] = [:]
     var structureRhythmSummary: String? = nil
     var structureWarning: String? = nil
     var structureAnalysisStatus: String? = nil
@@ -88,7 +89,8 @@ struct InspectorSidebarView: View {
                                     NoteRowView(
                                         note: note,
                                         isSelected: note.id == selectedRegionID,
-                                        timeText: noteTimeText(note)
+                                        timeText: noteTimeText(note),
+                                        structureGroupLabel: note.structureSectionID.flatMap { structureGroupLabels[$0] }
                                     )
                                 }
                                 .buttonStyle(.plain)

@@ -2,6 +2,23 @@ import XCTest
 @testable import JammLab
 
 final class MusicStructureBoundaryRefinementTests: XCTestCase {
+    func testRefinementClearsOnlyMovedGroupMemberships() throws {
+        var input = state([(0, 2.1), (2.1, 4), (4, 10)])
+        let a = StructuralGroup(label: "A")
+        let b = StructuralGroup(label: "B")
+        input.automaticStructure?.structuralGroups = [a, b]
+        input.automaticStructure?.sections[0].structuralGroupID = a.id
+        input.automaticStructure?.sections[1].structuralGroupID = a.id
+        input.automaticStructure?.sections[2].structuralGroupID = b.id
+        let result = try refine(input)
+        let edited = try XCTUnwrap(result.editedStructure)
+        XCTAssertNil(edited.sections[0].structuralGroupID)
+        XCTAssertNil(edited.sections[1].structuralGroupID)
+        XCTAssertEqual(edited.sections[2].structuralGroupID, b.id)
+        XCTAssertEqual(edited.structuralGroups, [b])
+        XCTAssertEqual(result.automaticStructure, input.automaticStructure)
+    }
+
     func testSharedBoundaryMovesOncePreservingOriginalAndIdentity() throws {
         var input = state([(0, 2.1), (2.1, 10)])
         input.automaticStructure?.sections[0].confidence = 0.8
