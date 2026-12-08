@@ -14,6 +14,9 @@ final class ViewModelBackgroundWorkCancellationTests: XCTestCase {
         let secondFile = importedFile(named: "second.wav")
         let firstResult = AnalysisResult(bpm: 90, keyName: "C major", keyConfidence: 0.8)
         let secondResult = AnalysisResult(bpm: 132, keyName: "G major", keyConfidence: 0.9)
+        // This test calls analyze directly; real audio import marks its initial
+        // grid as approximate so the latest automatic tempo may replace it.
+        viewModel.beatGridSettings.rhythmSource = .approximateAnalysis
 
         viewModel.analyze(file: firstFile)
         let firstTask = try XCTUnwrap(viewModel.analysisTask)
@@ -24,6 +27,8 @@ final class ViewModelBackgroundWorkCancellationTests: XCTestCase {
 
         await analyzer.succeed(secondRequest, with: secondResult)
         await secondTask.value
+        XCTAssertEqual(viewModel.analysisResult, secondResult)
+        XCTAssertEqual(viewModel.tempoBPM, Double(secondResult.bpm ?? 0))
 
         await analyzer.succeed(firstRequest, with: firstResult)
         await firstTask.value
@@ -33,6 +38,39 @@ final class ViewModelBackgroundWorkCancellationTests: XCTestCase {
         XCTAssertEqual(viewModel.projectKeySelection?.canonicalKeyName, secondResult.keyName)
         XCTAssertFalse(viewModel.isAnalyzing)
         XCTAssertNil(viewModel.errorMessage)
+    }
+
+    @MainActor
+    func testLatestAnalysisPublishesWithoutReplacingProtectedRhythmSources() async throws {
+        let sources: [BeatGridRhythmSource?] = [.manual, .structureAnalysis, nil]
+        for source in sources {
+            let analyzer = ControlledAnalyzer()
+            let viewModel = AudioPlayerViewModel(
+                analyzer: analyzer,
+                peakformProvider: MockPeakformProvider(),
+                playbackEngine: MockPlaybackEngine()
+            )
+            viewModel.beatGridSettings.rhythmSource = source
+            viewModel.beatGridSettings.firstBeatTime = 0.25
+            // Exercise rhythm provenance, not the manual-alignment or acceptance guards.
+            XCTAssertTrue(viewModel.shouldAcceptAnalyzedTempo)
+            XCTAssertEqual(viewModel.beatGridSettings.alignmentSource, .automatic)
+            let grid = viewModel.beatGridSettings
+            let tempo = viewModel.tempoBPM
+            let result = AnalysisResult(bpm: 132, keyName: "G major", keyConfidence: 0.9)
+
+            viewModel.analyze(file: importedFile(named: "protected.wav"))
+            let task = try XCTUnwrap(viewModel.analysisTask)
+            let request = await analyzer.nextRequest()
+            await analyzer.succeed(request, with: result)
+            await task.value
+
+            XCTAssertEqual(viewModel.analysisResult, result)
+            XCTAssertEqual(viewModel.beatGridSettings, grid)
+            XCTAssertEqual(viewModel.tempoBPM, tempo)
+            XCTAssertFalse(viewModel.isAnalyzing)
+            XCTAssertNil(viewModel.errorMessage)
+        }
     }
 
     @MainActor
