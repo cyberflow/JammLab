@@ -141,6 +141,7 @@ final class ViewModelStructureRegionsTests: XCTestCase {
         vm.markProjectClean()
         let undo = UndoManager()
         vm.undoManager = undo
+        await vm.analysisTask?.value
         let before = vm.editableState
         vm.updateRegionRange(id: region.id, start: 0, end: 5)
         XCTAssertEqual(vm.editableState, before)
@@ -304,7 +305,7 @@ final class ViewModelStructureRegionsTests: XCTestCase {
     @MainActor
     private func makeViewModel() throws -> (AudioPlayerViewModel, URL) {
         let url = try temporaryAudioFile(duration: 10)
-        let vm = AudioPlayerViewModel(playbackEngine: MockPlaybackEngine(), recentProjectsStore: RecentProjectsStore(defaults: try temporaryUserDefaults()), isSandboxed: { false })
+        let vm = AudioPlayerViewModel(analyzer: MockAnalyzer(), playbackEngine: MockPlaybackEngine(), recentProjectsStore: RecentProjectsStore(defaults: try temporaryUserDefaults()), isSandboxed: { false })
         try vm.loadImportedAudio(ImportedAudioFile(url: url, displayName: "test", duration: 10))
         return (vm, url)
     }

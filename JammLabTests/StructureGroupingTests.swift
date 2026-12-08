@@ -90,7 +90,7 @@ final class StructureGroupingTests: XCTestCase {
     func testGroupedImportIsOneUndoAndMalformedImportIsAtomic() async throws {
         let audio = try temporaryAudioFile()
         defer { try? FileManager.default.removeItem(at: audio) }
-        let vm = AudioPlayerViewModel(playbackEngine: MockPlaybackEngine(),
+        let vm = AudioPlayerViewModel(analyzer: MockAnalyzer(), playbackEngine: MockPlaybackEngine(),
                                       recentProjectsStore: RecentProjectsStore(defaults: try temporaryUserDefaults()), isSandboxed: { false })
         try vm.loadImportedAudio(ImportedAudioFile(url: audio, displayName: "test.wav", duration: 12))
         let undo = UndoManager()

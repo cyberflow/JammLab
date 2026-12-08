@@ -83,7 +83,7 @@ final class StructureAnalysisWorkerTests: XCTestCase {
             try data.write(to: bundle.appendingPathComponent(name))
         }
         let worker = ImmediateStructureWorker(output: StructureAnalysisOutput(resultData: data, artifactDirectory: bundle))
-        let vm = AudioPlayerViewModel(structureAnalyzer: worker, playbackEngine: MockPlaybackEngine(),
+        let vm = AudioPlayerViewModel(analyzer: MockAnalyzer(), structureAnalyzer: worker, playbackEngine: MockPlaybackEngine(),
                                       recentProjectsStore: RecentProjectsStore(defaults: try temporaryUserDefaults()), isSandboxed: { false })
         try vm.loadImportedAudio(ImportedAudioFile(url: audio, displayName: "test.wav", duration: 0.5))
         let grid = vm.beatGridSettings
@@ -144,7 +144,7 @@ final class StructureAnalysisWorkerTests: XCTestCase {
         defer { try? FileManager.default.removeItem(at: audio); try? FileManager.default.removeItem(at: root) }
         let started = expectation(description: "worker started")
         let worker = SuspendedStructureWorker(started: { started.fulfill() })
-        let vm = AudioPlayerViewModel(structureAnalyzer: worker, playbackEngine: MockPlaybackEngine(),
+        let vm = AudioPlayerViewModel(analyzer: MockAnalyzer(), structureAnalyzer: worker, playbackEngine: MockPlaybackEngine(),
                                       recentProjectsStore: RecentProjectsStore(defaults: try temporaryUserDefaults()), isSandboxed: { false })
         let file = ImportedAudioFile(url: audio, displayName: "test.wav", duration: 0.5)
         try vm.loadImportedAudio(file)
@@ -158,6 +158,7 @@ final class StructureAnalysisWorkerTests: XCTestCase {
         vm.startMusicStructureAnalysis()
         XCTAssertTrue(vm.structureAnalysisTask?.isCancelled == true)
         try vm.loadImportedAudio(file)
+        await vm.analysisTask?.value
         await worker.finish(StructureAnalysisOutput(resultData: try structureResultData(duration: 0.5), artifactDirectory: root))
         await pending?.value
         XCTAssertNil(vm.musicStructureState)
@@ -195,7 +196,7 @@ final class StructureAnalysisWorkerTests: XCTestCase {
         let audio = try temporaryAudioFile()
         defer { try? FileManager.default.removeItem(at: audio) }
         let worker = SuspendedStructureWorker(started: { XCTFail("worker started for edited structure") })
-        let vm = AudioPlayerViewModel(structureAnalyzer: worker, playbackEngine: MockPlaybackEngine(),
+        let vm = AudioPlayerViewModel(analyzer: MockAnalyzer(), structureAnalyzer: worker, playbackEngine: MockPlaybackEngine(),
                                       recentProjectsStore: RecentProjectsStore(defaults: try temporaryUserDefaults()), isSandboxed: { false })
         try vm.loadImportedAudio(ImportedAudioFile(url: audio, displayName: "test.wav", duration: 0.5))
         _ = try await vm.importMusicStructure(from: structureResultData(duration: 0.5))
@@ -300,7 +301,7 @@ final class StructureAnalysisWorkerTests: XCTestCase {
         let cleanupStarted = expectation(description: "save cleanup started")
         let worker = SuspendedStructureWorker(started: { workerStarted.fulfill() })
         let peaks = SuspendedCleanupPeakformProvider(started: { cleanupStarted.fulfill() })
-        let vm = AudioPlayerViewModel(structureAnalyzer: worker, peakformProvider: peaks, playbackEngine: MockPlaybackEngine(),
+        let vm = AudioPlayerViewModel(analyzer: MockAnalyzer(), structureAnalyzer: worker, peakformProvider: peaks, playbackEngine: MockPlaybackEngine(),
                                       recentProjectsStore: RecentProjectsStore(defaults: try temporaryUserDefaults()), isSandboxed: { false })
         try vm.loadImportedAudio(ImportedAudioFile(url: audio, displayName: "test.wav", duration: 0.5))
         await vm.waveformTask?.value

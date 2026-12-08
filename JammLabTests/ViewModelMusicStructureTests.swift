@@ -6,7 +6,7 @@ final class ViewModelMusicStructureTests: XCTestCase {
     func testImportKeepsRhythmAndMarksDirtyThenReplacementClears() async throws {
         let url = try temporaryAudioFile()
         defer { try? FileManager.default.removeItem(at: url) }
-        let vm = AudioPlayerViewModel(playbackEngine: MockPlaybackEngine(), recentProjectsStore: RecentProjectsStore(defaults: try temporaryUserDefaults()), isSandboxed: { false })
+        let vm = AudioPlayerViewModel(analyzer: MockAnalyzer(), playbackEngine: MockPlaybackEngine(), recentProjectsStore: RecentProjectsStore(defaults: try temporaryUserDefaults()), isSandboxed: { false })
         try vm.loadImportedAudio(ImportedAudioFile(url: url, displayName: "test.wav", duration: 0.5))
         vm.markProjectClean()
         let grid = vm.beatGridSettings
@@ -26,7 +26,7 @@ final class ViewModelMusicStructureTests: XCTestCase {
     func testSameFileReplacementInvalidatesSuspendedImport() async throws {
         let url = try temporaryAudioFile()
         defer { try? FileManager.default.removeItem(at: url) }
-        let vm = AudioPlayerViewModel(playbackEngine: MockPlaybackEngine(), recentProjectsStore: RecentProjectsStore(defaults: try temporaryUserDefaults()), isSandboxed: { false })
+        let vm = AudioPlayerViewModel(analyzer: MockAnalyzer(), playbackEngine: MockPlaybackEngine(), recentProjectsStore: RecentProjectsStore(defaults: try temporaryUserDefaults()), isSandboxed: { false })
         let file = ImportedAudioFile(url: url, displayName: "test.wav", duration: 0.5)
         try vm.loadImportedAudio(file)
         let started = expectation(description: "hash started")
@@ -51,7 +51,7 @@ final class ViewModelMusicStructureTests: XCTestCase {
         let directory = temporaryDirectory()
         defer { try? FileManager.default.removeItem(at: url); try? FileManager.default.removeItem(at: directory) }
         let service = ProjectDocumentService()
-        let vm = AudioPlayerViewModel(playbackEngine: MockPlaybackEngine(), projectService: service, recentProjectsStore: RecentProjectsStore(defaults: try temporaryUserDefaults()), isSandboxed: { false })
+        let vm = AudioPlayerViewModel(analyzer: MockAnalyzer(), playbackEngine: MockPlaybackEngine(), projectService: service, recentProjectsStore: RecentProjectsStore(defaults: try temporaryUserDefaults()), isSandboxed: { false })
         let digest = try await StructureAudioIdentity.fingerprint(of: url)
         let state = try StructureAnalysisResultImporter().importResult(structureResultData(duration: 0.5, fingerprint: digest), audioDuration: 0.5, audioFingerprint: digest).state
         var project = JammLabProject(audioBookmarkData: try service.bookmarkData(for: url), audioDisplayName: "test.wav", audioDuration: 0.5, notes: [], loopStart: 0, loopEnd: 0.5, playbackRate: 1, pitchShiftSemitones: 0, tempoBPM: 120, musicStructureState: state)
@@ -75,7 +75,7 @@ final class ViewModelMusicStructureTests: XCTestCase {
         let directory = temporaryDirectory()
         defer { try? FileManager.default.removeItem(at: url); try? FileManager.default.removeItem(at: directory) }
         let service = ProjectDocumentService()
-        let vm = AudioPlayerViewModel(playbackEngine: MockPlaybackEngine(), projectService: service, recentProjectsStore: RecentProjectsStore(defaults: try temporaryUserDefaults()), isSandboxed: { false })
+        let vm = AudioPlayerViewModel(analyzer: MockAnalyzer(), playbackEngine: MockPlaybackEngine(), projectService: service, recentProjectsStore: RecentProjectsStore(defaults: try temporaryUserDefaults()), isSandboxed: { false })
         try vm.loadImportedAudio(ImportedAudioFile(url: url, displayName: "test.wav", duration: 0.5))
         let imported = try await vm.importMusicStructure(from: structureResultData(duration: 0.5))
         XCTAssertEqual(imported.identityVerification, .unverified)
@@ -107,7 +107,7 @@ final class ViewModelMusicStructureTests: XCTestCase {
     func testLatestRequestedImportWinsWhenHashingCompletesInReverseOrder() async throws {
         let url = try temporaryAudioFile()
         defer { try? FileManager.default.removeItem(at: url) }
-        let vm = AudioPlayerViewModel(playbackEngine: MockPlaybackEngine(), recentProjectsStore: RecentProjectsStore(defaults: try temporaryUserDefaults()), isSandboxed: { false })
+        let vm = AudioPlayerViewModel(analyzer: MockAnalyzer(), playbackEngine: MockPlaybackEngine(), recentProjectsStore: RecentProjectsStore(defaults: try temporaryUserDefaults()), isSandboxed: { false })
         try vm.loadImportedAudio(ImportedAudioFile(url: url, displayName: "test.wav", duration: 0.5))
         let started = expectation(description: "first hash started")
         var continuation: CheckedContinuation<String, Never>?
@@ -129,7 +129,7 @@ final class ViewModelMusicStructureTests: XCTestCase {
     func testEditedStructureBlocksAutomaticReplacement() async throws {
         let url = try temporaryAudioFile()
         defer { try? FileManager.default.removeItem(at: url) }
-        let vm = AudioPlayerViewModel(playbackEngine: MockPlaybackEngine(), recentProjectsStore: RecentProjectsStore(defaults: try temporaryUserDefaults()), isSandboxed: { false })
+        let vm = AudioPlayerViewModel(analyzer: MockAnalyzer(), playbackEngine: MockPlaybackEngine(), recentProjectsStore: RecentProjectsStore(defaults: try temporaryUserDefaults()), isSandboxed: { false })
         try vm.loadImportedAudio(ImportedAudioFile(url: url, displayName: "test.wav", duration: 0.5))
         vm.musicStructureState = MusicStructureState(audio: StructureAudioReference(duration: 0.5), editedStructure: MusicStructure())
         do { _ = try await vm.importMusicStructure(from: structureResultData(duration: 0.5)); XCTFail("edited structure replaced") }

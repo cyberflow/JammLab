@@ -155,7 +155,7 @@ final class MusicStructureBoundaryRefinementTests: XCTestCase {
         let audio = try temporaryAudioFile(duration: 10)
         let folder = temporaryDirectory()
         defer { try? FileManager.default.removeItem(at: audio); try? FileManager.default.removeItem(at: folder) }
-        let vm = AudioPlayerViewModel(playbackEngine: MockPlaybackEngine(), recentProjectsStore: RecentProjectsStore(defaults: try temporaryUserDefaults()), isSandboxed: { false })
+        let vm = AudioPlayerViewModel(analyzer: MockAnalyzer(), playbackEngine: MockPlaybackEngine(), recentProjectsStore: RecentProjectsStore(defaults: try temporaryUserDefaults()), isSandboxed: { false })
         try vm.loadImportedAudio(ImportedAudioFile(url: audio, displayName: "test", duration: 10))
         await vm.waveformTask?.value
         vm.setTempoBPM(120)
@@ -200,7 +200,7 @@ final class MusicStructureBoundaryRefinementTests: XCTestCase {
     func testCommandUnavailableDuringAnalysisOrImport() async throws {
         let audio = try temporaryAudioFile(duration: 10)
         defer { try? FileManager.default.removeItem(at: audio) }
-        let vm = AudioPlayerViewModel(playbackEngine: MockPlaybackEngine(), recentProjectsStore: RecentProjectsStore(defaults: try temporaryUserDefaults()), isSandboxed: { false })
+        let vm = AudioPlayerViewModel(analyzer: MockAnalyzer(), playbackEngine: MockPlaybackEngine(), recentProjectsStore: RecentProjectsStore(defaults: try temporaryUserDefaults()), isSandboxed: { false })
         try vm.loadImportedAudio(ImportedAudioFile(url: audio, displayName: "test", duration: 10))
         vm.musicStructureState = state([(0, 2.1), (2.1, 10)])
         vm.setTempoBPM(120)

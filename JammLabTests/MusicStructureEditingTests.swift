@@ -342,7 +342,7 @@ final class MusicStructureEditingTests: XCTestCase {
 
     @MainActor private func viewModel() throws -> (AudioPlayerViewModel, URL) {
         let audio = try temporaryAudioFile()
-        let vm = AudioPlayerViewModel(playbackEngine: MockPlaybackEngine(), recentProjectsStore: RecentProjectsStore(defaults: try temporaryUserDefaults()), isSandboxed: { false })
+        let vm = AudioPlayerViewModel(analyzer: MockAnalyzer(), playbackEngine: MockPlaybackEngine(), recentProjectsStore: RecentProjectsStore(defaults: try temporaryUserDefaults()), isSandboxed: { false })
         try vm.loadImportedAudio(ImportedAudioFile(url: audio, displayName: "test.wav", duration: 10))
         return (vm, audio)
     }

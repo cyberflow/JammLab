@@ -248,7 +248,7 @@ final class StructureRhythmTests: XCTestCase {
     private func makeVM(confirm: @escaping @MainActor (String) -> Bool) throws -> (AudioPlayerViewModel, URL, MockPlaybackEngine) {
         let audio = try temporaryAudioFile(duration: 10)
         let player = MockPlaybackEngine()
-        let vm = AudioPlayerViewModel(confirmStructureRhythmReplacement: confirm, playbackEngine: player,
+        let vm = AudioPlayerViewModel(analyzer: MockAnalyzer(), confirmStructureRhythmReplacement: confirm, playbackEngine: player,
             recentProjectsStore: RecentProjectsStore(defaults: try temporaryUserDefaults()), isSandboxed: { false })
         try vm.loadImportedAudio(ImportedAudioFile(url: audio, displayName: "test", duration: 10))
         return (vm, audio, player)
