@@ -302,6 +302,10 @@
 		B5ED6F7189F6497BBA9A6612 /* AudioPlayerViewModel+StructureRhythm.swift in Sources */ = {isa = PBXBuildFile; fileRef = FD0C925884A4402F9708AC02; };
 		F3145D5C19A3416A98755371 /* StructureRhythmTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = D43E1864FE2E4896A3F001C0; };
 		4CB6C822C2144308A3EB456C /* StructureGroupingTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = FB2FA8B91FF941AAA271C7D7; };
+		2547A47579BD48649E8819E0 /* MusicStructureEditing.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2F0E283405294DFE97DC293D; };
+		B85775C1BA384915918EDB34 /* AudioPlayerViewModel+StructureEditing.swift in Sources */ = {isa = PBXBuildFile; fileRef = 06DD01DE546649F3A783A6B9; };
+		CC6B5DFEE5AA44E19EB58A08 /* StructureRegionEditor.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1AB161C6BCA44B2B887C52D; };
+		590FFAB112D3435BAE0542AD /* MusicStructureEditingTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 462FEA219A98430EB452B7D2; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -654,6 +658,10 @@
 		FD0C925884A4402F9708AC02 /* AudioPlayerViewModel+StructureRhythm.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "AudioPlayerViewModel+StructureRhythm.swift"; sourceTree = "<group>"; };
 		D43E1864FE2E4896A3F001C0 /* StructureRhythmTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "StructureRhythmTests.swift"; sourceTree = "<group>"; };
 		FB2FA8B91FF941AAA271C7D7 /* StructureGroupingTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "StructureGroupingTests.swift"; sourceTree = "<group>"; };
+		2F0E283405294DFE97DC293D /* MusicStructureEditing.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "MusicStructureEditing.swift"; sourceTree = "<group>"; };
+		06DD01DE546649F3A783A6B9 /* AudioPlayerViewModel+StructureEditing.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "AudioPlayerViewModel+StructureEditing.swift"; sourceTree = "<group>"; };
+		A1AB161C6BCA44B2B887C52D /* StructureRegionEditor.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "StructureRegionEditor.swift"; sourceTree = "<group>"; };
+		462FEA219A98430EB452B7D2 /* MusicStructureEditingTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "MusicStructureEditingTests.swift"; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -727,6 +735,7 @@
 		9F8A03032C00000100112233 /* Models */ = {
 			isa = PBXGroup;
 			children = (
+				2F0E283405294DFE97DC293D /* MusicStructureEditing.swift */,
 				1C31F82C72AC440BBD702E3C /* MusicStructureBoundaryRefinement.swift */,
 				813C8337653A893676283C91 /* MusicStructureRegions.swift */,
 				4AAB9583B09B4BA62C0C765D /* MusicStructureValidation.swift */,
@@ -838,6 +847,7 @@
 			children = (
 				FD0C925884A4402F9708AC02 /* AudioPlayerViewModel+StructureRhythm.swift */,
 				D1C59DB231BD4AA2ACA661E3 /* AudioPlayerViewModel+StructureAnalysis.swift */,
+				06DD01DE546649F3A783A6B9 /* AudioPlayerViewModel+StructureEditing.swift */,
 				FA0579D5931FEF80BDFFFE6B /* AudioPlayerViewModel+MusicStructure.swift */,
 				A15A00033000000100112233 /* AppUpdateCoordinator.swift */,
 				9F8A00032C00000100112233 /* AudioPlayerViewModel.swift */,
@@ -952,6 +962,7 @@
 		9F8B03012C10000100112233 /* JammLabTests */ = {
 			isa = PBXGroup;
 			children = (
+				462FEA219A98430EB452B7D2 /* MusicStructureEditingTests.swift */,
 				FB2FA8B91FF941AAA271C7D7 /* StructureGroupingTests.swift */,
 				D43E1864FE2E4896A3F001C0 /* StructureRhythmTests.swift */,
 				FBB1D64D43EB4170823B4A84 /* MusicStructureBoundaryRefinementTests.swift */,
@@ -1114,6 +1125,7 @@
 				9FCB00042D80000100112233 /* JammModeToggleButton.swift */,
 				9F8C00052C20000100112233 /* NoteRowView.swift */,
 				A14D00033000000100112233 /* NotationWindowToolbar.swift */,
+				A1AB161C6BCA44B2B887C52D /* StructureRegionEditor.swift */,
 				9F9800012CF0000100112233 /* RenameNoteDialog.swift */,
 				9FCB000B2D80000100112233 /* StemSeparationToolbarButton.swift */,
 				9F9700012CD0000100112233 /* TimelineViewportControlBar.swift */,
@@ -1347,11 +1359,13 @@
 			buildActionMask = 2147483647;
 			files = (
 				B5ED6F7189F6497BBA9A6612 /* AudioPlayerViewModel+StructureRhythm.swift in Sources */,
+				2547A47579BD48649E8819E0 /* MusicStructureEditing.swift in Sources */,
 				338F473842474D0CBF2C7FA0 /* MusicStructureBoundaryRefinement.swift in Sources */,
 				00484A2329EE40D58D8F1003 /* AudioPlayerViewModel+StructureAnalysis.swift in Sources */,
 				12A1793877824F84A1A8B319 /* StructureAnalysisService.swift in Sources */,
 				B81702C2BDD03C4322E3872D /* StructureAnalysisDocumentService.swift in Sources */,
 				21976E8465B03A3B9995BE04 /* MusicStructureRegions.swift in Sources */,
+				B85775C1BA384915918EDB34 /* AudioPlayerViewModel+StructureEditing.swift in Sources */,
 				67502B51E3ADAD5C39FE520F /* AudioPlayerViewModel+MusicStructure.swift in Sources */,
 				43CB74F4DB9CACE2074FA965 /* StructureAudioIdentity.swift in Sources */,
 				2EADF79E618702358230F58F /* StructureAnalysisResultImporter.swift in Sources */,
@@ -1405,6 +1419,7 @@
 				9F8A010E2C00000100112233 /* HotkeysHelpView.swift in Sources */,
 				9F8A010A2C00000100112233 /* ImportedAudioFile.swift in Sources */,
 				9F9001032C60000100112233 /* InspectorSidebarView.swift in Sources */,
+				CC6B5DFEE5AA44E19EB58A08 /* StructureRegionEditor.swift in Sources */,
 				9F9801012CF0000100112233 /* RenameNoteDialog.swift in Sources */,
 				9F8A01072C00000100112233 /* LoopRegion.swift in Sources */,
 				9FBA01012D40000100112233 /* PitchDetection.swift in Sources */,
@@ -1510,6 +1525,7 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				590FFAB112D3435BAE0542AD /* MusicStructureEditingTests.swift in Sources */,
 				4CB6C822C2144308A3EB456C /* StructureGroupingTests.swift in Sources */,
 				F3145D5C19A3416A98755371 /* StructureRhythmTests.swift in Sources */,
 				D50FF2C200544B3591E4AD0A /* MusicStructureBoundaryRefinementTests.swift in Sources */,

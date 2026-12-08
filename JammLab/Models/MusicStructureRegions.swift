@@ -84,11 +84,7 @@ enum MusicStructureRegions {
 
     private static func title(for section: MusicSection) -> String {
         if let name = section.customName { return name }
-        switch section.function.knownValue {
-        case .preChorus: return "Pre-Chorus"
-        case .postChorus: return "Post-Chorus"
-        default: return section.function.knownValue.rawValue.capitalized
-        }
+        return section.function.displayName
     }
 
     /// Reuses the user-configurable region palette; no new theme colors.

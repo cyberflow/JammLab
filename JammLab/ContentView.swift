@@ -4,6 +4,7 @@ import UniformTypeIdentifiers
 
 struct ContentView: View {
     @ObservedObject var viewModel: AudioPlayerViewModel
+    @State var structureRegionEditSession: StructureRegionEditSession?
     @State var isEditingMarker = false
     @State var editingMarkerID: TimecodedNote.ID?
     @State var editingMarkerTitle = ""
@@ -70,6 +71,13 @@ struct ContentView: View {
         .onChange(of: viewModel.currentProjectURL) { _, _ in
             stemMIDIPageStartTimes.removeAll()
             viewModel.cancelPendingStemTranscriptionOverwrite()
+        }
+        .sheet(item: $structureRegionEditSession) { session in
+            StructureRegionEditor(session: session, onSave: { properties, include, operation in
+                try viewModel.commitStructureRegionEditing(session, properties: properties,
+                                                           includeInStructure: include, operation: operation)
+                structureRegionEditSession = nil
+            }, onCancel: { structureRegionEditSession = nil })
         }
         .sheet(isPresented: $isEditingMarker) {
             RenameNoteDialog(

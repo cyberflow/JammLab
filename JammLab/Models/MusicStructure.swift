@@ -174,3 +174,13 @@ extension MusicStructure {
         return result
     }
 }
+
+extension SectionFunction {
+    var displayName: String {
+        switch knownValue {
+        case .preChorus: return "Pre-Chorus"
+        case .postChorus: return "Post-Chorus"
+        default: return Known(rawValue: rawValue) == nil ? rawValue : rawValue.capitalized
+        }
+    }
+}

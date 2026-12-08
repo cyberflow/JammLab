@@ -507,6 +507,13 @@ extension ContentView {
     }
 
     func beginEditingMarker(_ note: TimecodedNote) {
+        if note.isRegion {
+            structureRegionEditSession = viewModel.beginStructureRegionEditing(note)
+            if structureRegionEditSession == nil {
+                viewModel.errorMessage = "Region editing is unavailable while importing audio or analyzing structure. Try again when it finishes."
+            }
+            return
+        }
         if note.isTempoTimeSignatureMarker {
             beginEditingTempoTimeSignatureMarker(note)
             return
