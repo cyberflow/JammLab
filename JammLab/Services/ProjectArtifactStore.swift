@@ -173,3 +173,102 @@ struct ProjectArtifactStore {
         }
     }
 }
+
+extension ProjectArtifactStore {
+    static func structureArtifactRelativeDirectory(for analysisID: UUID) -> String {
+        "analysis/structure/\(analysisID.uuidString.lowercased())"
+    }
+
+    /// Resolve only existing project-contained optional bundle directories.
+    func structureArtifactDirectory(references: StructureArtifactReferences, projectURL: URL) -> URL? {
+        guard let relative = references.projectRelativeDirectory,
+              MusicStructureValidation.isSafeRelativePath(relative) else { return nil }
+        let root = artifactRoot(for: projectURL).standardizedFileURL.resolvingSymlinksInPath()
+        let candidate = root.appendingPathComponent(relative).resolvingSymlinksInPath()
+        guard candidate.path.hasPrefix(root.path + "/"),
+              (try? candidate.resourceValues(forKeys: [.isDirectoryKey]).isDirectory) == true else { return nil }
+        return candidate
+    }
+
+    /// Optional research bundles are never loaded during document decoding.
+    /// Missing optional artifacts do not affect the persisted musical structure.
+    func structureArtifactURL(named name: String, references: StructureArtifactReferences, projectURL: URL) -> URL? {
+        guard let directory = references.projectRelativeDirectory,
+              MusicStructureValidation.isSafeRelativePath(directory),
+              MusicStructureValidation.isSafeRelativePath(name) else { return nil }
+        let root = artifactRoot(for: projectURL).standardizedFileURL.resolvingSymlinksInPath()
+        let candidate = root.appendingPathComponent(directory).appendingPathComponent(name)
+            .standardizedFileURL.resolvingSymlinksInPath()
+        guard candidate.path.hasPrefix(root.path + "/"),
+              (try? candidate.resourceValues(forKeys: [.isRegularFileKey]).isRegularFile) == true else { return nil }
+        return candidate
+    }
+}
+
+extension ProjectArtifactStore {
+    /// Publish an immutable analysis bundle before publishing the project document.
+    /// Optional missing artifacts never prevent musical structure from being saved.
+    func persistStructureArtifacts(
+        _ state: MusicStructureState?, sourceDirectory: URL?, projectURL: URL
+    ) throws -> (state: MusicStructureState?, directory: URL?) {
+        guard var state, var references = state.artifacts, let sourceDirectory,
+              let analysisID = state.automaticStructure?.id,
+              fileManager.fileExists(atPath: sourceDirectory.path) else { return (state, sourceDirectory) }
+        try MusicStructureValidation.validate(state, duration: state.audio.duration)
+        let source = sourceDirectory.standardizedFileURL.resolvingSymlinksInPath()
+        let root = artifactRoot(for: projectURL).standardizedFileURL.resolvingSymlinksInPath()
+        let relative = Self.structureArtifactRelativeDirectory(for: analysisID)
+        let destination = root.appendingPathComponent(relative, isDirectory: true)
+        let parent = destination.deletingLastPathComponent()
+        // URL resolution can leave a nonexistent suffix unresolved: inspect each
+        // existing ancestor before creating anything below a project-relative path.
+        var ancestor = root
+        for component in relative.split(separator: "/") {
+            ancestor.appendPathComponent(String(component), isDirectory: true)
+            if (try? ancestor.resourceValues(forKeys: [.isSymbolicLinkKey]).isSymbolicLink) == true {
+                throw ProjectDocumentError.invalidProjectData("Structure artifact directory contains a symbolic link.")
+            }
+        }
+        guard parent.resolvingSymlinksInPath().path.hasPrefix(root.path + "/"),
+              destination.resolvingSymlinksInPath().path.hasPrefix(root.path + "/") else {
+            throw ProjectDocumentError.invalidProjectData("Structure artifact directory escapes the project folder.")
+        }
+        try fileManager.createDirectory(at: parent, withIntermediateDirectories: true)
+        let names = Set(["result.json", references.rawResult, references.embeddings, references.activations,
+                         references.metadata, references.metrics].compactMap { $0 })
+        var files: [String] = []
+        for name in names {
+            guard MusicStructureValidation.isSafeRelativePath(name) else { throw ProjectDocumentError.invalidProjectData("Invalid structure artifact name.") }
+            let candidate = source.appendingPathComponent(name)
+            guard fileManager.fileExists(atPath: candidate.path) else { continue }
+            let values = try candidate.resourceValues(forKeys: [.isRegularFileKey, .isSymbolicLinkKey])
+            guard values.isRegularFile == true, values.isSymbolicLink != true,
+                  candidate.resolvingSymlinksInPath().path.hasPrefix(source.path + "/") else {
+                throw ProjectDocumentError.invalidProjectData("Unsafe structure artifact: \(name)")
+            }
+            files.append(name)
+        }
+        if source != destination {
+            if fileManager.fileExists(atPath: destination.path) {
+                guard files.allSatisfy({ name in
+                    let target = destination.appendingPathComponent(name)
+                    return target.resolvingSymlinksInPath().path.hasPrefix(destination.path + "/")
+                        && fileManager.contentsEqual(atPath: source.appendingPathComponent(name).path, andPath: target.path)
+                }) else { throw ProjectDocumentError.invalidProjectData("An incompatible structure artifact bundle already exists at the destination.") }
+            } else {
+                let staging = parent.appendingPathComponent(".structure-\(UUID().uuidString)", isDirectory: true)
+                try fileManager.createDirectory(at: staging, withIntermediateDirectories: true)
+                defer { try? fileManager.removeItem(at: staging) }
+                for name in files {
+                    let target = staging.appendingPathComponent(name)
+                    try fileManager.createDirectory(at: target.deletingLastPathComponent(), withIntermediateDirectories: true)
+                    try fileManager.copyItem(at: source.appendingPathComponent(name), to: target)
+                }
+                try fileManager.moveItem(at: staging, to: destination)
+            }
+        }
+        references.projectRelativeDirectory = relative
+        state.artifacts = references
+        return (state, destination)
+    }
+}

@@ -82,7 +82,8 @@ struct RegionInteractionOverlay: View {
                 dragBaseRange = baseRange
                 let updatedRange = baseRange.offset(
                     by: timeDelta(for: value.translation.width),
-                    trackDuration: duration
+                    trackDuration: duration,
+                    minimumLength: note.regionMinimumLength(default: LoopRegion.minimumLength)
                 )
                 onRangeChanged(note.id, updatedRange.start, updatedRange.end)
             }
@@ -114,9 +115,9 @@ struct RegionInteractionOverlay: View {
 
                 switch edge {
                 case .start:
-                    updatedRange = baseRange.movingStart(to: baseRange.start + delta, trackDuration: duration)
+                    updatedRange = baseRange.movingStart(to: baseRange.start + delta, trackDuration: duration, minimumLength: note.regionMinimumLength(default: LoopRegion.minimumLength))
                 case .end:
-                    updatedRange = baseRange.movingEnd(to: baseRange.end + delta, trackDuration: duration)
+                    updatedRange = baseRange.movingEnd(to: baseRange.end + delta, trackDuration: duration, minimumLength: note.regionMinimumLength(default: LoopRegion.minimumLength))
                 }
 
                 onRangeChanged(note.id, updatedRange.start, updatedRange.end)
@@ -127,7 +128,7 @@ struct RegionInteractionOverlay: View {
     }
 
     private var currentRange: LoopRegion {
-        LoopRegion(start: note.time, end: note.regionEndTime).clamped(to: duration)
+        note.regionInteractionRange(audioDuration: duration)
     }
 
     private func regionFrame(height: CGFloat) -> CGRect? {

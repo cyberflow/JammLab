@@ -1,0 +1,17 @@
+{
+  "schema_version": 1,
+  "tracks": [
+    {"id": "pop-01", "genre": "pop", "audio": "audio/pop-01.wav", "annotation": "annotations/pop-01.json", "features": ["repeated chorus", "intro"]},
+    {"id": "pop-02", "genre": "pop", "audio": "audio/pop-02.wav", "features": ["bridge"]},
+    {"id": "rock-01", "genre": "rock", "audio": "audio/rock-01.wav", "stems_dir": "stems/rock-01", "features": ["guitar solo"]},
+    {"id": "rock-02", "genre": "rock", "audio": "audio/rock-02.wav", "features": ["live recording"]},
+    {"id": "soul-01", "genre": "soul", "audio": "audio/soul-01.wav", "features": ["repeated verse"]},
+    {"id": "funk-01", "genre": "funk", "audio": "audio/funk-01.wav", "features": ["short transitions"]},
+    {"id": "prog-01", "genre": "progressive rock", "audio": "audio/prog-01.wav", "features": ["variable tempo", "non-standard structure"]},
+    {"id": "prog-02", "genre": "progressive rock", "audio": "audio/prog-02.wav", "features": ["instrumental intro"]},
+    {"id": "jazz-01", "genre": "jazz", "audio": "audio/jazz-01.wav", "features": ["instrumental solo"]},
+    {"id": "jazz-02", "genre": "jazz", "audio": "audio/jazz-02.wav", "features": ["live recording", "variable tempo"]},
+    {"id": "electronic-01", "genre": "electronic", "audio": "audio/electronic-01.wav", "features": ["break", "short transitions"]},
+    {"id": "electronic-02", "genre": "electronic", "audio": "audio/electronic-02.wav", "features": ["non-standard structure"]}
+  ]
+}

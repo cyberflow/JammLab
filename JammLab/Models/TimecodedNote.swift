@@ -114,6 +114,7 @@ struct TimecodedNote: Identifiable, Equatable, Codable {
     var customColorHex: String?
     var comment: String?
     var metadata: [String: String]?
+    var structureSectionID: UUID?
 
     var isRegion: Bool {
         kind == .region || kind == .loop
@@ -125,6 +126,18 @@ struct TimecodedNote: Identifiable, Equatable, Codable {
 
     var regionEndTime: TimeInterval {
         time + max(0, duration ?? 0)
+    }
+
+    /// Imported short sections keep their exact geometry; ordinary regions retain the existing minimum.
+    func regionMinimumLength(default defaultLength: TimeInterval) -> TimeInterval {
+        // Domain validation rejects zero-width linked edits; no additional musical minimum is imposed.
+        structureSectionID == nil ? defaultLength : 0
+    }
+
+    func regionInteractionRange(audioDuration: TimeInterval) -> LoopRegion {
+        LoopRegion(start: time, end: regionEndTime).clamped(
+            to: audioDuration, minimumLength: regionMinimumLength(default: LoopRegion.minimumLength)
+        )
     }
 
     var resolvedColorHex: String {
@@ -151,7 +164,8 @@ struct TimecodedNote: Identifiable, Equatable, Codable {
         color: MarkerColor? = nil,
         customColorHex: String? = nil,
         comment: String? = nil,
-        metadata: [String: String]? = nil
+        metadata: [String: String]? = nil,
+        structureSectionID: UUID? = nil
     ) {
         self.id = id
         self.kind = kind
@@ -162,6 +176,7 @@ struct TimecodedNote: Identifiable, Equatable, Codable {
         self.customColorHex = Self.normalizedColorHex(customColorHex)
         self.comment = comment
         self.metadata = metadata
+        self.structureSectionID = structureSectionID
     }
 
     enum CodingKeys: String, CodingKey {
@@ -174,6 +189,7 @@ struct TimecodedNote: Identifiable, Equatable, Codable {
         case customColorHex
         case comment
         case metadata
+        case structureSectionID
         case endTime
     }
 
@@ -194,6 +210,7 @@ struct TimecodedNote: Identifiable, Equatable, Codable {
         customColorHex = Self.normalizedColorHex(try container.decodeIfPresent(String.self, forKey: .customColorHex))
         comment = try container.decodeIfPresent(String.self, forKey: .comment)
         metadata = try container.decodeIfPresent([String: String].self, forKey: .metadata)
+        structureSectionID = try container.decodeIfPresent(UUID.self, forKey: .structureSectionID)
 
         if let storedDuration = try container.decodeIfPresent(TimeInterval.self, forKey: .duration) {
             duration = max(0, storedDuration)
@@ -214,6 +231,7 @@ struct TimecodedNote: Identifiable, Equatable, Codable {
         try container.encodeIfPresent(normalizedCustomColorHex, forKey: .customColorHex)
         try container.encodeIfPresent(comment, forKey: .comment)
         try container.encodeIfPresent(metadata, forKey: .metadata)
+        try container.encodeIfPresent(structureSectionID, forKey: .structureSectionID)
 
         if isRegion {
             try container.encode(max(0, duration ?? 0), forKey: .duration)

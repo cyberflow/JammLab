@@ -1,6 +1,13 @@
 import Foundation
 
 extension AudioPlayerViewModel {
+    var canAcceptApproximateRhythm: Bool {
+        beatGridSettings.alignmentSource != .manual
+            && !notes.contains(where: \.isTempoTimeSignatureMarker)
+            && (beatGridSettings.rhythmSource == .approximateAnalysis
+                || (beatGridSettings.rhythmSource == nil && beatGridSettings.bpm == nil))
+    }
+
     func analyze(
         file: ImportedAudioFile,
         includesTempo: Bool = true,
@@ -49,8 +56,9 @@ extension AudioPlayerViewModel {
                     }
                 }
 
-                if includesTempo, shouldAcceptAnalyzedTempo, let analyzedBPM = result.bpm {
+                if includesTempo, shouldAcceptAnalyzedTempo, canAcceptApproximateRhythm, let analyzedBPM = result.bpm {
                     synchronizeTempoBPM(Double(analyzedBPM))
+                    beatGridSettings.rhythmSource = .approximateAnalysis
                     beatGridSettings.automaticFirstBeatTime = 0
                     beatGridSettings.firstBeatTime = 0
                     beatGridSettings.alignmentSource = .automatic

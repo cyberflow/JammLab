@@ -1,0 +1,11 @@
+{
+  "schema_version": 1,
+  "audio": "song.wav",
+  "duration": 180.0,
+  "sections": [
+    {"start": 0.0, "end": 16.0, "label": "intro", "group": "A"},
+    {"start": 16.0, "end": 48.0, "label": "verse", "group": "B"},
+    {"start": 48.0, "end": 80.0, "label": "chorus", "group": "C"},
+    {"start": 80.0, "end": 180.0, "label": null}
+  ]
+}

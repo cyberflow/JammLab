@@ -117,6 +117,17 @@ final class AudioPlayerViewModel: ObservableObject {
     var waveformTask: Task<Void, Never>?
     var audioPreparationTask: Task<PreparedPlaybackAsset, Error>?
     var audioPreparationRunID: UUID?
+    @Published var musicStructureState: MusicStructureState?
+    @Published var structureIdentityVerification: StructureIdentityVerification?
+    let confirmStructureRhythmReplacement: @MainActor (String) -> Bool
+    let structureAnalyzer: any StructureAnalyzing
+    @Published var isAnalyzingStructure = false
+    @Published var structureAnalysisStatus: String?
+    var structureAnalysisTask: Task<Void, Never>?
+    var structureAnalysisRunID: UUID?
+    var structureArtifactSourceDirectory: URL?
+    var structureLifecycleID = UUID()
+    @Published var structureImportRunID: UUID?
     var mediaLoadRunID: UUID?
     var preparedPlaybackAssets: [PlaybackMode: PreparedPlaybackAsset] = [:]
     var notationMeasureSelectionAnchor: NotationMeasureSelection?
@@ -180,6 +191,8 @@ final class AudioPlayerViewModel: ObservableObject {
     init(
         importer: AudioFileImporter = AudioFileImporter(),
         analyzer: AudioAnalyzing = AudioAnalyzer(),
+        structureAnalyzer: any StructureAnalyzing = StructureAnalysisService(),
+        confirmStructureRhythmReplacement: @escaping @MainActor (String) -> Bool = StructureAnalysisDocumentService.confirmRhythmReplacement,
         peakformProvider: PeakformProvider = CachedPeakformProvider(),
         playbackEngine: AudioPlaybackControlling? = nil,
         playbackPreparer: (any AudioPlaybackPreparing)? = nil,
@@ -202,6 +215,8 @@ final class AudioPlayerViewModel: ObservableObject {
         let resolvedPlaybackEngine = playbackEngine ?? MultiTrackAudioPlayer()
         self.importer = importer
         self.analyzer = analyzer
+        self.structureAnalyzer = structureAnalyzer
+        self.confirmStructureRhythmReplacement = confirmStructureRhythmReplacement
         self.peakformProvider = peakformProvider
         self.playbackEngine = resolvedPlaybackEngine
         self.playbackPreparer = playbackPreparer
@@ -260,6 +275,7 @@ final class AudioPlayerViewModel: ObservableObject {
     }
 
     deinit {
+        structureAnalysisTask?.cancel()
         clockTask?.cancel()
         analysisTask?.cancel()
         waveformTask?.cancel()

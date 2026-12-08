@@ -498,11 +498,22 @@ extension ContentView {
             onEdit: { beginEditingMarker($0) },
             onDelete: { viewModel.deleteNote(id: $0) },
             onColorChanged: { viewModel.updateNoteColor(id: $0, color: $1) },
-            onCustomColorChanged: { viewModel.updateNoteCustomColor(id: $0, hex: $1) }
+            onCustomColorChanged: { viewModel.updateNoteCustomColor(id: $0, hex: $1) },
+            structureGroupLabels: viewModel.musicStructureState?.effectiveStructure?.sectionGroupLabels ?? [:],
+            structureRhythmSummary: viewModel.structureRhythmSummary,
+            structureWarning: viewModel.structureWarning,
+            structureAnalysisStatus: viewModel.structureAnalysisStatus
         )
     }
 
     func beginEditingMarker(_ note: TimecodedNote) {
+        if note.isRegion {
+            structureRegionEditSession = viewModel.beginStructureRegionEditing(note)
+            if structureRegionEditSession == nil {
+                viewModel.errorMessage = "Region editing is unavailable while importing audio or analyzing structure. Try again when it finishes."
+            }
+            return
+        }
         if note.isTempoTimeSignatureMarker {
             beginEditingTempoTimeSignatureMarker(note)
             return

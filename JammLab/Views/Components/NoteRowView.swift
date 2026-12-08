@@ -4,6 +4,7 @@ struct NoteRowView: View {
     let note: TimecodedNote
     let isSelected: Bool
     let timeText: String
+    var structureGroupLabel: String? = nil
     @Environment(\.appColors) private var appColors
 
     var body: some View {
@@ -12,9 +13,18 @@ struct NoteRowView: View {
                 .foregroundStyle(note.resolvedSwiftUIColor)
 
             VStack(alignment: .leading, spacing: AppTheme.Spacing.xxxs) {
-                Text(note.title)
-                    .font(AppTheme.Typography.noteTitle)
-                    .foregroundStyle(appColors.primaryText)
+                HStack(spacing: AppTheme.Spacing.sm) {
+                    if let structureGroupLabel {
+                        Text(structureGroupLabel)
+                            .font(AppTheme.Typography.badge)
+                            .foregroundStyle(appColors.secondaryText)
+                            .help("Sections with the same letter have similar musical material. Automatic grouping is approximate.")
+                            .accessibilityLabel("Structural group " + structureGroupLabel)
+                    }
+                    Text(note.title)
+                        .font(AppTheme.Typography.noteTitle)
+                        .foregroundStyle(appColors.primaryText)
+                }
                 Text(timeText)
                     .font(AppTheme.Typography.captionMonospaced)
                     .foregroundStyle(appColors.secondaryText)

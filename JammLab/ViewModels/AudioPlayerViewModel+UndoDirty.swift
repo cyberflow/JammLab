@@ -3,6 +3,9 @@ import Foundation
 extension AudioPlayerViewModel {
     var editableState: ProjectEditableState {
         ProjectEditableState(
+            musicStructureState: musicStructureState,
+            structureIdentityVerification: structureIdentityVerification,
+            structureArtifactSourceDirectory: structureArtifactSourceDirectory,
             notes: notes,
             harmonySymbols: harmonySymbols,
             notationItems: notationItems,
@@ -38,6 +41,7 @@ extension AudioPlayerViewModel {
         let clampedLoop = loopRegion.clamped(to: duration, minimumLength: activeRangeMinimumLength)
 
         return ProjectPersistedEditableState(
+            musicStructureState: musicStructureState,
             notes: ProjectStateNormalizer.normalizedNotes(notes, duration: duration),
             harmonySymbols: ProjectStateNormalizer.normalizedHarmonySymbols(harmonySymbols, duration: duration),
             notationItems: ProjectStateNormalizer.normalizedNotationItems(
@@ -82,6 +86,18 @@ extension AudioPlayerViewModel {
             refreshUndoAvailability()
         }
 
+        cancelMusicStructureAnalysis()
+        structureImportRunID = nil
+        musicStructureState = state.musicStructureState
+        structureArtifactSourceDirectory = state.structureArtifactSourceDirectory
+        if let currentProjectURL, let analysisID = state.musicStructureState?.automaticStructure?.id,
+           var references = state.musicStructureState?.artifacts {
+            references.projectRelativeDirectory = ProjectArtifactStore.structureArtifactRelativeDirectory(for: analysisID)
+            if let local = projectArtifactStore.structureArtifactDirectory(references: references, projectURL: currentProjectURL) {
+                structureArtifactSourceDirectory = local
+            }
+        }
+        structureIdentityVerification = state.structureIdentityVerification
         let preservedTime = currentTime
 
         playbackRate = ProjectStateNormalizer.normalizedPlaybackRate(state.playbackRate)

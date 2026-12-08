@@ -1,6 +1,9 @@
 import Foundation
 
 struct ProjectEditableState: Equatable {
+    var musicStructureState: MusicStructureState? = nil
+    var structureIdentityVerification: StructureIdentityVerification? = nil
+    var structureArtifactSourceDirectory: URL? = nil
     var notes: [TimecodedNote]
     var harmonySymbols: [HarmonySymbol] = []
     var notationItems: [NotationMeasureItem] = []
@@ -26,6 +29,7 @@ struct ProjectEditableState: Equatable {
 }
 
 struct ProjectPersistedEditableState: Equatable {
+    var musicStructureState: MusicStructureState? = nil
     var notes: [TimecodedNote]
     var harmonySymbols: [HarmonySymbol] = []
     var notationItems: [NotationMeasureItem] = []

@@ -280,6 +280,32 @@
 		9F7001222F80000100112233 /* StemTranscriptionTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9F7000222F80000100112233 /* StemTranscriptionTests.swift */; };
 		9F7001232F80000100112233 /* BasicPitchNativeTests.mm in Sources */ = {isa = PBXBuildFile; fileRef = 9F7000232F80000100112233 /* BasicPitchNativeTests.mm */; };
 		9F7001242F80000100112233 /* StemTranscriptionPerformanceTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9F7000242F80000100112233 /* StemTranscriptionPerformanceTests.swift */; };
+		D0512BF7CD1C5D6801BECD82 /* MusicStructure.swift in Sources */ = {isa = PBXBuildFile; fileRef = DDAAF28B9EED9B755D6295CC /* MusicStructure.swift */; };
+		53A0F5641A8AFB3538E9EEBB /* MusicStructureValidation.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4AAB9583B09B4BA62C0C765D /* MusicStructureValidation.swift */; };
+		2EADF79E618702358230F58F /* StructureAnalysisResultImporter.swift in Sources */ = {isa = PBXBuildFile; fileRef = 69D51DC26DA9ECF6F2AE3D50 /* StructureAnalysisResultImporter.swift */; };
+		43CB74F4DB9CACE2074FA965 /* StructureAudioIdentity.swift in Sources */ = {isa = PBXBuildFile; fileRef = ABD65A4E872F93BFFE1BC19C /* StructureAudioIdentity.swift */; };
+		67502B51E3ADAD5C39FE520F /* AudioPlayerViewModel+MusicStructure.swift in Sources */ = {isa = PBXBuildFile; fileRef = FA0579D5931FEF80BDFFFE6B /* AudioPlayerViewModel+MusicStructure.swift */; };
+		A757790F81AEBCED062F50F0 /* MusicStructureDomainTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = F57BBC00D46FF68B4248E5CA /* MusicStructureDomainTests.swift */; };
+		420B0CDF59CDBA24B59CB372 /* StructureAnalysisImporterTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 31D47F6FE8C57033F9156CDA /* StructureAnalysisImporterTests.swift */; };
+		6E1B5942CEA32AA004E50A3F /* MusicStructurePersistenceTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = F355F57AC35464A88D064666 /* MusicStructurePersistenceTests.swift */; };
+		224E5925E3050B95FCC3F30B /* ViewModelMusicStructureTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 66BE3DD38C05B2F8BF94FC14 /* ViewModelMusicStructureTests.swift */; };
+		F8B61B9CE5EAC3A32397D9BB /* Fixtures in Resources */ = {isa = PBXBuildFile; fileRef = 1B4EB0DA44EB4A2185CC1737 /* Fixtures */; };
+		21976E8465B03A3B9995BE04 /* MusicStructureRegions.swift in Sources */ = {isa = PBXBuildFile; fileRef = 813C8337653A893676283C91 /* MusicStructureRegions.swift */; };
+		B81702C2BDD03C4322E3872D /* StructureAnalysisDocumentService.swift in Sources */ = {isa = PBXBuildFile; fileRef = F673D54102048B6511D84BEA /* StructureAnalysisDocumentService.swift */; };
+		D2D807CCB503A15025CD4B98 /* MusicStructureRegionsTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3FD1E9CCB929C38A9221EB08 /* MusicStructureRegionsTests.swift */; };
+		5EA3853DDCAC0587DC7FE9B7 /* ViewModelStructureRegionsTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = BDFC58B1618FC2E3BF38A5B2 /* ViewModelStructureRegionsTests.swift */; };
+		12A1793877824F84A1A8B319 /* StructureAnalysisService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8941F072A89642AABFD45D0D; };
+		00484A2329EE40D58D8F1003 /* AudioPlayerViewModel+StructureAnalysis.swift in Sources */ = {isa = PBXBuildFile; fileRef = D1C59DB231BD4AA2ACA661E3; };
+		EF6BDBB1498B4CE68CD3E7A9 /* StructureAnalysisWorkerTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = EC857AA50F7949FBB182BF48; };
+		338F473842474D0CBF2C7FA0 /* MusicStructureBoundaryRefinement.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1C31F82C72AC440BBD702E3C; };
+		D50FF2C200544B3591E4AD0A /* MusicStructureBoundaryRefinementTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = FBB1D64D43EB4170823B4A84; };
+		B5ED6F7189F6497BBA9A6612 /* AudioPlayerViewModel+StructureRhythm.swift in Sources */ = {isa = PBXBuildFile; fileRef = FD0C925884A4402F9708AC02; };
+		F3145D5C19A3416A98755371 /* StructureRhythmTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = D43E1864FE2E4896A3F001C0; };
+		4CB6C822C2144308A3EB456C /* StructureGroupingTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = FB2FA8B91FF941AAA271C7D7; };
+		2547A47579BD48649E8819E0 /* MusicStructureEditing.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2F0E283405294DFE97DC293D; };
+		B85775C1BA384915918EDB34 /* AudioPlayerViewModel+StructureEditing.swift in Sources */ = {isa = PBXBuildFile; fileRef = 06DD01DE546649F3A783A6B9; };
+		CC6B5DFEE5AA44E19EB58A08 /* StructureRegionEditor.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1AB161C6BCA44B2B887C52D; };
+		590FFAB112D3435BAE0542AD /* MusicStructureEditingTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 462FEA219A98430EB452B7D2; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -610,6 +636,32 @@
 		9F7000222F80000100112233 /* StemTranscriptionTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StemTranscriptionTests.swift; sourceTree = "<group>"; };
 		9F7000232F80000100112233 /* BasicPitchNativeTests.mm */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.objcpp; path = BasicPitchNativeTests.mm; sourceTree = "<group>"; };
 		9F7000242F80000100112233 /* StemTranscriptionPerformanceTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StemTranscriptionPerformanceTests.swift; sourceTree = "<group>"; };
+		DDAAF28B9EED9B755D6295CC /* MusicStructure.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MusicStructure.swift; sourceTree = "<group>"; };
+		4AAB9583B09B4BA62C0C765D /* MusicStructureValidation.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MusicStructureValidation.swift; sourceTree = "<group>"; };
+		69D51DC26DA9ECF6F2AE3D50 /* StructureAnalysisResultImporter.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StructureAnalysisResultImporter.swift; sourceTree = "<group>"; };
+		ABD65A4E872F93BFFE1BC19C /* StructureAudioIdentity.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StructureAudioIdentity.swift; sourceTree = "<group>"; };
+		FA0579D5931FEF80BDFFFE6B /* AudioPlayerViewModel+MusicStructure.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "AudioPlayerViewModel+MusicStructure.swift"; sourceTree = "<group>"; };
+		F57BBC00D46FF68B4248E5CA /* MusicStructureDomainTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MusicStructureDomainTests.swift; sourceTree = "<group>"; };
+		31D47F6FE8C57033F9156CDA /* StructureAnalysisImporterTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StructureAnalysisImporterTests.swift; sourceTree = "<group>"; };
+		F355F57AC35464A88D064666 /* MusicStructurePersistenceTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MusicStructurePersistenceTests.swift; sourceTree = "<group>"; };
+		66BE3DD38C05B2F8BF94FC14 /* ViewModelMusicStructureTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ViewModelMusicStructureTests.swift; sourceTree = "<group>"; };
+		1B4EB0DA44EB4A2185CC1737 /* Fixtures */ = {isa = PBXFileReference; lastKnownFileType = folder; path = Fixtures; sourceTree = "<group>"; };
+		813C8337653A893676283C91 /* MusicStructureRegions.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MusicStructureRegions.swift; sourceTree = "<group>"; };
+		F673D54102048B6511D84BEA /* StructureAnalysisDocumentService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StructureAnalysisDocumentService.swift; sourceTree = "<group>"; };
+		3FD1E9CCB929C38A9221EB08 /* MusicStructureRegionsTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MusicStructureRegionsTests.swift; sourceTree = "<group>"; };
+		BDFC58B1618FC2E3BF38A5B2 /* ViewModelStructureRegionsTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ViewModelStructureRegionsTests.swift; sourceTree = "<group>"; };
+		8941F072A89642AABFD45D0D /* StructureAnalysisService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "StructureAnalysisService.swift"; sourceTree = "<group>"; };
+		D1C59DB231BD4AA2ACA661E3 /* AudioPlayerViewModel+StructureAnalysis.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "AudioPlayerViewModel+StructureAnalysis.swift"; sourceTree = "<group>"; };
+		EC857AA50F7949FBB182BF48 /* StructureAnalysisWorkerTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "StructureAnalysisWorkerTests.swift"; sourceTree = "<group>"; };
+		1C31F82C72AC440BBD702E3C /* MusicStructureBoundaryRefinement.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "MusicStructureBoundaryRefinement.swift"; sourceTree = "<group>"; };
+		FBB1D64D43EB4170823B4A84 /* MusicStructureBoundaryRefinementTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "MusicStructureBoundaryRefinementTests.swift"; sourceTree = "<group>"; };
+		FD0C925884A4402F9708AC02 /* AudioPlayerViewModel+StructureRhythm.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "AudioPlayerViewModel+StructureRhythm.swift"; sourceTree = "<group>"; };
+		D43E1864FE2E4896A3F001C0 /* StructureRhythmTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "StructureRhythmTests.swift"; sourceTree = "<group>"; };
+		FB2FA8B91FF941AAA271C7D7 /* StructureGroupingTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "StructureGroupingTests.swift"; sourceTree = "<group>"; };
+		2F0E283405294DFE97DC293D /* MusicStructureEditing.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "MusicStructureEditing.swift"; sourceTree = "<group>"; };
+		06DD01DE546649F3A783A6B9 /* AudioPlayerViewModel+StructureEditing.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "AudioPlayerViewModel+StructureEditing.swift"; sourceTree = "<group>"; };
+		A1AB161C6BCA44B2B887C52D /* StructureRegionEditor.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "StructureRegionEditor.swift"; sourceTree = "<group>"; };
+		462FEA219A98430EB452B7D2 /* MusicStructureEditingTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "MusicStructureEditingTests.swift"; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -683,6 +735,11 @@
 		9F8A03032C00000100112233 /* Models */ = {
 			isa = PBXGroup;
 			children = (
+				2F0E283405294DFE97DC293D /* MusicStructureEditing.swift */,
+				1C31F82C72AC440BBD702E3C /* MusicStructureBoundaryRefinement.swift */,
+				813C8337653A893676283C91 /* MusicStructureRegions.swift */,
+				4AAB9583B09B4BA62C0C765D /* MusicStructureValidation.swift */,
+				DDAAF28B9EED9B755D6295CC /* MusicStructure.swift */,
 				9F8A00062C00000100112233 /* AnalysisResult.swift */,
 				9F8F00012C50000100112233 /* AppDefaults.swift */,
 				9F9400012CA0000100112233 /* AppSettingsStore.swift */,
@@ -713,6 +770,10 @@
 		9F8A03042C00000100112233 /* Services */ = {
 			isa = PBXGroup;
 			children = (
+				8941F072A89642AABFD45D0D /* StructureAnalysisService.swift */,
+				F673D54102048B6511D84BEA /* StructureAnalysisDocumentService.swift */,
+				ABD65A4E872F93BFFE1BC19C /* StructureAudioIdentity.swift */,
+				69D51DC26DA9ECF6F2AE3D50 /* StructureAnalysisResultImporter.swift */,
 				9F8A00052C00000100112233 /* AudioAnalyzer.swift */,
 				9FB001002D06000100112233 /* AudioDeviceService.swift */,
 				9F8A00042C00000100112233 /* AudioFileImporter.swift */,
@@ -784,6 +845,10 @@
 		9F8A03052C00000100112233 /* ViewModels */ = {
 			isa = PBXGroup;
 			children = (
+				FD0C925884A4402F9708AC02 /* AudioPlayerViewModel+StructureRhythm.swift */,
+				D1C59DB231BD4AA2ACA661E3 /* AudioPlayerViewModel+StructureAnalysis.swift */,
+				06DD01DE546649F3A783A6B9 /* AudioPlayerViewModel+StructureEditing.swift */,
+				FA0579D5931FEF80BDFFFE6B /* AudioPlayerViewModel+MusicStructure.swift */,
 				A15A00033000000100112233 /* AppUpdateCoordinator.swift */,
 				9F8A00032C00000100112233 /* AudioPlayerViewModel.swift */,
 				9FB201012D30000100112233 /* AudioPlayerViewModel+Project.swift */,
@@ -897,6 +962,18 @@
 		9F8B03012C10000100112233 /* JammLabTests */ = {
 			isa = PBXGroup;
 			children = (
+				462FEA219A98430EB452B7D2 /* MusicStructureEditingTests.swift */,
+				FB2FA8B91FF941AAA271C7D7 /* StructureGroupingTests.swift */,
+				D43E1864FE2E4896A3F001C0 /* StructureRhythmTests.swift */,
+				FBB1D64D43EB4170823B4A84 /* MusicStructureBoundaryRefinementTests.swift */,
+				EC857AA50F7949FBB182BF48 /* StructureAnalysisWorkerTests.swift */,
+				BDFC58B1618FC2E3BF38A5B2 /* ViewModelStructureRegionsTests.swift */,
+				3FD1E9CCB929C38A9221EB08 /* MusicStructureRegionsTests.swift */,
+				1B4EB0DA44EB4A2185CC1737 /* Fixtures */,
+				66BE3DD38C05B2F8BF94FC14 /* ViewModelMusicStructureTests.swift */,
+				F355F57AC35464A88D064666 /* MusicStructurePersistenceTests.swift */,
+				31D47F6FE8C57033F9156CDA /* StructureAnalysisImporterTests.swift */,
+				F57BBC00D46FF68B4248E5CA /* MusicStructureDomainTests.swift */,
 				A15A00053000000100112233 /* AppUpdateCheckerTests.swift */,
 				9F7000222F80000100112233 /* StemTranscriptionTests.swift */,
 				9F7000232F80000100112233 /* BasicPitchNativeTests.mm */,
@@ -1048,6 +1125,7 @@
 				9FCB00042D80000100112233 /* JammModeToggleButton.swift */,
 				9F8C00052C20000100112233 /* NoteRowView.swift */,
 				A14D00033000000100112233 /* NotationWindowToolbar.swift */,
+				A1AB161C6BCA44B2B887C52D /* StructureRegionEditor.swift */,
 				9F9800012CF0000100112233 /* RenameNoteDialog.swift */,
 				9FCB000B2D80000100112233 /* StemSeparationToolbarButton.swift */,
 				9F9700012CD0000100112233 /* TimelineViewportControlBar.swift */,
@@ -1096,6 +1174,7 @@
 				9F8A02032C00000100112233 /* Resources */,
 				9F9202012C80000100112233 /* Embed Stem Helper */,
 				9F9502012CB0000100112233 /* Embed Separator Helper */,
+				10F0D86A3A12499CB5C37923 /* Embed Structure Helper */,
 			);
 			buildRules = (
 			);
@@ -1225,6 +1304,7 @@
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				F8B61B9CE5EAC3A32397D9BB /* Fixtures in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -1259,6 +1339,18 @@
 			shellPath = /bin/bash;
 			shellScript = "\"$SRCROOT/scripts/embed_separator_helper.sh\"\n";
 		};
+		10F0D86A3A12499CB5C37923 /* Embed Structure Helper */ = {
+            isa = PBXShellScriptBuildPhase;
+            buildActionMask = 2147483647;
+            alwaysOutOfDate = 1;
+            files = ();
+            inputPaths = ();
+            outputPaths = ();
+            name = "Embed Structure Helper";
+            runOnlyForDeploymentPostprocessing = 0;
+            shellPath = /bin/bash;
+            shellScript = "\"$SRCROOT/scripts/embed_structure_helper.sh\"\n";
+        };
 /* End PBXShellScriptBuildPhase section */
 
 /* Begin PBXSourcesBuildPhase section */
@@ -1266,6 +1358,19 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				B5ED6F7189F6497BBA9A6612 /* AudioPlayerViewModel+StructureRhythm.swift in Sources */,
+				2547A47579BD48649E8819E0 /* MusicStructureEditing.swift in Sources */,
+				338F473842474D0CBF2C7FA0 /* MusicStructureBoundaryRefinement.swift in Sources */,
+				00484A2329EE40D58D8F1003 /* AudioPlayerViewModel+StructureAnalysis.swift in Sources */,
+				12A1793877824F84A1A8B319 /* StructureAnalysisService.swift in Sources */,
+				B81702C2BDD03C4322E3872D /* StructureAnalysisDocumentService.swift in Sources */,
+				21976E8465B03A3B9995BE04 /* MusicStructureRegions.swift in Sources */,
+				B85775C1BA384915918EDB34 /* AudioPlayerViewModel+StructureEditing.swift in Sources */,
+				67502B51E3ADAD5C39FE520F /* AudioPlayerViewModel+MusicStructure.swift in Sources */,
+				43CB74F4DB9CACE2074FA965 /* StructureAudioIdentity.swift in Sources */,
+				2EADF79E618702358230F58F /* StructureAnalysisResultImporter.swift in Sources */,
+				53A0F5641A8AFB3538E9EEBB /* MusicStructureValidation.swift in Sources */,
+				D0512BF7CD1C5D6801BECD82 /* MusicStructure.swift in Sources */,
 				A15A01013000000100112233 /* AppUpdateModels.swift in Sources */,
 				A15A01023000000100112233 /* GitHubLatestReleaseClient.swift in Sources */,
 				A15A01033000000100112233 /* AppUpdateCoordinator.swift in Sources */,
@@ -1314,6 +1419,7 @@
 				9F8A010E2C00000100112233 /* HotkeysHelpView.swift in Sources */,
 				9F8A010A2C00000100112233 /* ImportedAudioFile.swift in Sources */,
 				9F9001032C60000100112233 /* InspectorSidebarView.swift in Sources */,
+				CC6B5DFEE5AA44E19EB58A08 /* StructureRegionEditor.swift in Sources */,
 				9F9801012CF0000100112233 /* RenameNoteDialog.swift in Sources */,
 				9F8A01072C00000100112233 /* LoopRegion.swift in Sources */,
 				9FBA01012D40000100112233 /* PitchDetection.swift in Sources */,
@@ -1419,6 +1525,17 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				590FFAB112D3435BAE0542AD /* MusicStructureEditingTests.swift in Sources */,
+				4CB6C822C2144308A3EB456C /* StructureGroupingTests.swift in Sources */,
+				F3145D5C19A3416A98755371 /* StructureRhythmTests.swift in Sources */,
+				D50FF2C200544B3591E4AD0A /* MusicStructureBoundaryRefinementTests.swift in Sources */,
+				EF6BDBB1498B4CE68CD3E7A9 /* StructureAnalysisWorkerTests.swift in Sources */,
+				5EA3853DDCAC0587DC7FE9B7 /* ViewModelStructureRegionsTests.swift in Sources */,
+				D2D807CCB503A15025CD4B98 /* MusicStructureRegionsTests.swift in Sources */,
+				224E5925E3050B95FCC3F30B /* ViewModelMusicStructureTests.swift in Sources */,
+				6E1B5942CEA32AA004E50A3F /* MusicStructurePersistenceTests.swift in Sources */,
+				420B0CDF59CDBA24B59CB372 /* StructureAnalysisImporterTests.swift in Sources */,
+				A757790F81AEBCED062F50F0 /* MusicStructureDomainTests.swift in Sources */,
 				A15A01053000000100112233 /* AppUpdateCheckerTests.swift in Sources */,
 				9F7001222F80000100112233 /* StemTranscriptionTests.swift in Sources */,
 				9F7001232F80000100112233 /* BasicPitchNativeTests.mm in Sources */,

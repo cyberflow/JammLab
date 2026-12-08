@@ -49,6 +49,7 @@ extension AudioPlayerViewModel {
             notes.append(note)
             notes.sort { $0.time < $1.time }
             clearNotationMeasureSelection()
+            markBeatGridManual()
             applyNotationAffectingTempoMapChange()
         }
     }
@@ -131,10 +132,26 @@ extension AudioPlayerViewModel {
         performUndoableEdit("Edit Region") {
             guard let index = notes.firstIndex(where: { $0.id == id && $0.isRegion }) else { return }
 
-            let snappedStart = snappedTimelineTime(start)
-            let snappedEnd = snappedTimelineTime(end)
+            let note = notes[index]
+            let linkedSection = note.structureSectionID.flatMap { sectionID in
+                musicStructureState?.effectiveStructure?.sections.first { $0.id == sectionID }
+            }
+            let currentStart = linkedSection?.startTime ?? note.time
+            let currentEnd = linkedSection?.endTime ?? note.regionEndTime
+            let startChanged = linkedSection != nil
+                ? !MusicStructureRegions.sameInteractionTime(start, currentStart) : start != currentStart
+            let endChanged = linkedSection != nil
+                ? !MusicStructureRegions.sameInteractionTime(end, currentEnd) : end != currentEnd
+            if linkedSection != nil, !startChanged, !endChanged { return }
+
+            // An edge drag must not snap its stationary opposite edge onto a neighboring section.
+            // Use the authoritative endpoint, avoiding time + duration round-trip drift.
+            let snappedStart = !startChanged ? linkedSection?.startTime ?? snappedTimelineTime(start) : snappedTimelineTime(start)
+            let snappedEnd = !endChanged ? linkedSection?.endTime ?? snappedTimelineTime(end) : snappedTimelineTime(end)
             let updatedRange = LoopRegion(start: snappedStart, end: snappedEnd)
-                .clamped(to: duration, minimumLength: activeRangeMinimumLength)
+                .clamped(to: duration, minimumLength: notes[index].regionMinimumLength(default: activeRangeMinimumLength))
+            guard currentStart != updatedRange.start || currentEnd != updatedRange.end else { return }
+            guard prepareLinkedStructureEdit(noteID: id, edit: .range(start: updatedRange.start, end: updatedRange.end)) else { return }
             notes[index].kind = .region
             notes[index].time = updatedRange.start
             notes[index].duration = updatedRange.duration
@@ -155,7 +172,10 @@ extension AudioPlayerViewModel {
 
             let trimmedTitle = title.trimmingCharacters(in: .whitespacesAndNewlines)
             let fallbackTitle = notes[index].isRegion ? "Region" : "Marker"
-            notes[index].title = trimmedTitle.isEmpty ? fallbackTitle : trimmedTitle
+            let updatedTitle = trimmedTitle.isEmpty ? fallbackTitle : trimmedTitle
+            guard notes[index].title != updatedTitle else { return }
+            guard prepareLinkedStructureEdit(noteID: id, edit: .rename(updatedTitle)) else { return }
+            notes[index].title = updatedTitle
         }
     }
 
@@ -182,6 +202,7 @@ extension AudioPlayerViewModel {
             ) else {
                 notes.remove(at: index)
                 clearNotationMeasureSelection()
+                markBeatGridManual()
                 applyNotationAffectingTempoMapChange()
                 return
             }
@@ -190,6 +211,7 @@ extension AudioPlayerViewModel {
             notes[index].title = payload.title
             notes.sort { $0.time < $1.time }
             clearNotationMeasureSelection()
+            markBeatGridManual()
             applyNotationAffectingTempoMapChange()
         }
     }
@@ -197,6 +219,8 @@ extension AudioPlayerViewModel {
     func updateNoteColor(id: TimecodedNote.ID, color: MarkerColor) {
         performUndoableEdit("Change Marker Color") {
             guard let index = notes.firstIndex(where: { $0.id == id }) else { return }
+            guard notes[index].color != color || notes[index].customColorHex != nil else { return }
+            guard prepareLinkedStructureEdit(noteID: id, edit: .appearance) else { return }
             notes[index].color = color
             notes[index].customColorHex = nil
         }
@@ -209,6 +233,8 @@ extension AudioPlayerViewModel {
                 let normalizedHex = TimecodedNote.normalizedColorHex(hex)
             else { return }
 
+            guard notes[index].customColorHex != normalizedHex else { return }
+            guard prepareLinkedStructureEdit(noteID: id, edit: .appearance) else { return }
             notes[index].customColorHex = normalizedHex
         }
     }
@@ -221,6 +247,7 @@ extension AudioPlayerViewModel {
             notes.sort { $0.time < $1.time }
             if notes.contains(where: { $0.id == id && $0.isTempoTimeSignatureMarker }) {
                 clearNotationMeasureSelection()
+                markBeatGridManual()
                 applyNotationAffectingTempoMapChange()
             }
         }
@@ -228,6 +255,7 @@ extension AudioPlayerViewModel {
 
     func deleteNote(id: TimecodedNote.ID) {
         performUndoableEdit("Delete Marker") {
+            guard prepareLinkedStructureEdit(noteID: id, edit: .delete) else { return }
             let deletesTempoMapMarker = notes.contains { $0.id == id && $0.isTempoTimeSignatureMarker }
             notes.removeAll { $0.id == id }
 
@@ -242,6 +270,7 @@ extension AudioPlayerViewModel {
 
             if deletesTempoMapMarker {
                 clearNotationMeasureSelection()
+                markBeatGridManual()
                 applyNotationAffectingTempoMapChange()
             } else {
                 applyTempoMapToPlaybackEngine()

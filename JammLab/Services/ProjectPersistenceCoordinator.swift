@@ -7,6 +7,8 @@ struct ProjectSaveArtifactsInput {
     let stemPeakforms: [StemType: PeakformData]
     let stemFiles: [StemFile]
     let stemCacheMetadata: StemCacheMetadata?
+    var musicStructureState: MusicStructureState? = nil
+    var structureArtifactSourceDirectory: URL? = nil
 }
 
 struct ProjectSaveArtifactsResult {
@@ -15,6 +17,8 @@ struct ProjectSaveArtifactsResult {
     var peakformURLsToRemove: [URL] = []
     var stemMetadata: StemCacheMetadata?
     var stemCacheKeyToRemove: String?
+    var musicStructureState: MusicStructureState?
+    var structureArtifactSourceDirectory: URL?
 }
 
 struct ProjectOpenMediaResult {
@@ -55,6 +59,7 @@ struct ProjectDocumentSnapshot {
     let stemNotationTrackCollapsed: [StemType: Bool]
     let stemNoteDisplayModes: [StemType: StemNoteDisplayMode]
     let visibleNotationPartIDs: Set<NotationPartID>
+    var musicStructureState: MusicStructureState? = nil
 }
 
 struct ProjectPersistenceCoordinator {
@@ -117,6 +122,11 @@ struct ProjectPersistenceCoordinator {
             result.stemCacheKeyToRemove = localMetadata.cacheKey
         }
 
+        let structure = try projectArtifactStore.persistStructureArtifacts(
+            input.musicStructureState, sourceDirectory: input.structureArtifactSourceDirectory, projectURL: input.projectURL
+        )
+        result.musicStructureState = structure.state
+        result.structureArtifactSourceDirectory = structure.directory
         return result
     }
 
@@ -253,7 +263,8 @@ struct ProjectPersistenceCoordinator {
             isNotationTrackCollapsed: snapshot.isNotationTrackCollapsed,
             stemNotationTrackCollapsed: snapshot.stemNotationTrackCollapsed,
             stemNoteDisplayModes: StemNoteDisplayModes.normalized(snapshot.stemNoteDisplayModes),
-            visibleNotationPartIDs: snapshot.visibleNotationPartIDs
+            visibleNotationPartIDs: snapshot.visibleNotationPartIDs,
+            musicStructureState: snapshot.musicStructureState
         )
     }
 

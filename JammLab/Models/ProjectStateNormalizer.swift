@@ -311,6 +311,9 @@ struct ProjectStateNormalizer {
     }
 
     static func normalizedNote(_ note: TimecodedNote, duration: TimeInterval) -> TimecodedNote {
+        // The domain projection is validated at project boundaries. Do not lengthen short sections
+        // with the ordinary region minimum duration, or repair their authoritative coordinates.
+        if note.structureSectionID != nil { return note }
         let title = normalizedTitle(note.title, fallback: note.isRegion ? "Region" : "Marker")
 
         guard note.isRegion else {

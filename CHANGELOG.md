@@ -8,6 +8,24 @@ development artifact builds use `vMAJOR.MINOR.PATCH-dev.N`.
 
 ## Unreleased
 
+- Edit music-section functions and groups through regions, create manual sections, and split or merge adjacent sections with Undo/Redo while preserving the original analysis.
+
+- Automatically identify similar music sections as A/B/C groups during structure analysis and show group labels beside regions in the inspector, with project persistence and Undo support.
+
+- Use structure analysis tempo and first downbeat for the Beat Grid, with confirmation before replacing manual settings, rhythm provenance in the inspector, and Undo support.
+
+- Refine automatic music-section boundaries to nearby Beat Grid beats with Undo/Redo, preserving manual sections and the original analysis.
+
+- Analyze music structure locally with a bundled offline worker, cancellable progress, existing-stem reuse, and analysis artifacts preserved with projects.
+
+- Block overlapping moves of music structure regions at their last valid position without showing an error dialog.
+
+- Fixed resizing imported structure regions snapping the untouched boundary and causing false overlap errors.
+
+- Import music structure JSON as existing regions, with inspector editing, looping, Undo/Redo, and preserved automatic analysis.
+
+- Added project persistence for automatic and edited music structure, including analysis provenance and audio compatibility checks.
+
 - Fixed development and beta release builds failing in CI with the macOS system Bash.
 - Made bundled Stem helper builds repeatable with pinned Python dependencies and added offline separation and release-artifact checks to CI.
 

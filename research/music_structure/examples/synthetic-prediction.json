@@ -1,0 +1,11 @@
+{
+  "schema_version": 1,
+  "audio": {"fingerprint": "sha256:0000000000000000000000000000000000000000000000000000000000000000", "duration": 2.0, "sample_rate": 44100, "channels": 2, "frames": 88200, "filename": "synthetic.wav"},
+  "analysis": {"provider": "synthetic-arithmetic-fixture", "provider_version": "1", "provider_commit": "none", "model_version": "none", "pipeline_version": "0.1.0", "analyzed_at": "2026-11-24T00:00:00Z", "processing_time_seconds": 0.0, "corrections": []},
+  "rhythm": {"bpm": null, "beats": null, "downbeats": null},
+  "sections": [
+    {"start": 0.0, "end": 1.2, "label": "intro", "raw_label": "intro", "confidence": null},
+    {"start": 1.2, "end": 2.0, "label": "verse", "raw_label": "verse", "confidence": null}
+  ],
+  "artifacts": {"raw_result": "raw_result.json", "embeddings": null, "activations": null, "metadata": "artifacts.json", "metrics": "metrics.json"}
+}
