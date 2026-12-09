@@ -1,7 +1,33 @@
+import AppKit
 import XCTest
 @testable import JammLab
 
 final class ControlLogicTests: XCTestCase {
+    @MainActor
+    func testNumberFieldEmitsOneDragLifecycleAndIgnoresClicks() throws {
+        let field = AbletonNumberFieldNSView()
+        field.configure(value: 60, configuration: .init(minValue: 40, maxValue: 240,
+            defaultValue: 120, step: 1, sensitivity: 1, precision: 0),
+            colors: .default, isEnabled: true, accessibilityLabel: "Tempo")
+        var events: [String] = []
+        field.onDragEditingChanged = { events.append($0 ? "begin" : "end") }
+        field.onValueChanged = { events.append(String(Int($0))) }
+        func mouse(_ type: NSEvent.EventType, _ y: CGFloat) throws -> NSEvent {
+            try XCTUnwrap(NSEvent.mouseEvent(with: type, location: CGPoint(x: 0, y: y),
+                modifierFlags: [], timestamp: 0, windowNumber: 0, context: nil,
+                eventNumber: 0, clickCount: 1, pressure: 1))
+        }
+        field.mouseDown(with: try mouse(.leftMouseDown, 0))
+        field.mouseDragged(with: try mouse(.leftMouseDragged, 1))
+        field.mouseUp(with: try mouse(.leftMouseUp, 1))
+        XCTAssertTrue(events.isEmpty)
+        field.mouseDown(with: try mouse(.leftMouseDown, 0))
+        field.mouseDragged(with: try mouse(.leftMouseDragged, 30))
+        field.mouseDragged(with: try mouse(.leftMouseDragged, 60))
+        field.mouseUp(with: try mouse(.leftMouseUp, 60))
+        XCTAssertEqual(events, ["begin", "90", "120", "end"])
+    }
+
     func testAbletonNumberFieldLogicClampsAndResetsDefault() {
         let config = AbletonNumberFieldConfiguration(
             minValue: 40,

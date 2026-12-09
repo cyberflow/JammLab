@@ -66,6 +66,7 @@ enum AbletonNumberFieldLogic {
 }
 
 struct AbletonNumberField: NSViewRepresentable {
+    var onDragEditingChanged: ((Bool) -> Void)?
     let value: Binding<Double>
     let configuration: AbletonNumberFieldConfiguration
     let accessibilityLabel: String
@@ -78,8 +79,10 @@ struct AbletonNumberField: NSViewRepresentable {
         step: Double,
         sensitivity: Double = AppTheme.AbletonNumberField.defaultSensitivity,
         precision: Int,
-        accessibilityLabel: String
+        accessibilityLabel: String,
+        onDragEditingChanged: ((Bool) -> Void)? = nil
     ) {
+        self.onDragEditingChanged = onDragEditingChanged
         self.value = value
         self.configuration = AbletonNumberFieldConfiguration(
             minValue: minValue,
@@ -105,6 +108,7 @@ struct AbletonNumberField: NSViewRepresentable {
         nsView.onValueChanged = { [weak coordinator = context.coordinator] newValue in
             coordinator?.setValue(newValue)
         }
+        nsView.onDragEditingChanged = onDragEditingChanged
         nsView.configure(
             value: value.wrappedValue,
             configuration: configuration,
@@ -132,6 +136,7 @@ struct AbletonNumberField: NSViewRepresentable {
 }
 
 final class AbletonNumberFieldNSView: NSView {
+    var onDragEditingChanged: ((Bool) -> Void)?
     var onValueChanged: ((Double) -> Void)?
 
     private var value: Double = 0
@@ -290,16 +295,31 @@ final class AbletonNumberFieldNSView: NSView {
             return
         }
 
-        isDraggingValue = true
+        if !isDraggingValue {
+            isDraggingValue = true
+            onDragEditingChanged?(true)
+        }
         inputBuffer = nil
         let rawValue = dragStartValue + deltaY * configuration.sensitivity * configuration.step
         setValue(AbletonNumberFieldLogic.snapToStep(rawValue, configuration: configuration))
     }
 
     override func mouseUp(with event: NSEvent) {
+        finishDrag()
         guard isFieldEnabled else { return }
         selected = true
         needsDisplay = true
+    }
+
+    private func finishDrag() {
+        guard isDraggingValue else { return }
+        isDraggingValue = false
+        onDragEditingChanged?(false)
+    }
+
+    override func viewWillMove(toWindow newWindow: NSWindow?) {
+        if newWindow == nil { finishDrag() }
+        super.viewWillMove(toWindow: newWindow)
     }
 
     override func keyDown(with event: NSEvent) {
