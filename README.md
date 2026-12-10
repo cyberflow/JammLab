@@ -75,6 +75,22 @@ automatically for stable and beta releases. Re-running a tag workflow replaces
 release assets with the same names, while workflow artifacts remain available
 for build debugging.
 
+### Updating Graphify
+
+If you installed Graphify with `uv`, upgrade the CLI with the following command.
+The package name is `graphifyy`.
+
+```sh
+uv tool upgrade graphifyy
+```
+
+After changing source code, run the following command from the repository root
+to refresh the project's knowledge graph in `graphify-out/`.
+
+```sh
+graphify update .
+```
+
 ## Stem Separation
 
 Stem separation runs through two bundled helpers:
