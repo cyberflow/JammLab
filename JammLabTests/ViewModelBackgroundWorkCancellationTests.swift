@@ -3,6 +3,28 @@ import XCTest
 
 final class ViewModelBackgroundWorkCancellationTests: XCTestCase {
     @MainActor
+    func testAnalysisCompletingDuringTempoDragPreservesManualTempoAndDetectedKey() async throws {
+        let analyzer = ControlledAnalyzer()
+        let model = AudioPlayerViewModel(analyzer: analyzer, playbackEngine: MockPlaybackEngine())
+        let undo = UndoManager()
+        model.undoManager = undo
+        model.beatGridSettings.rhythmSource = .approximateAnalysis
+        let initialTempo = model.tempoBPM
+        model.analyze(file: importedFile(named: "tempo.wav"))
+        let task = try XCTUnwrap(model.analysisTask)
+        let request = await analyzer.nextRequest()
+        model.setTempoDragEditing(true)
+        model.setTempoBPM(144)
+        await analyzer.succeed(request, with: AnalysisResult(bpm: 90, keyName: "G major", keyConfidence: 0.9))
+        await task.value
+        XCTAssertEqual(model.tempoBPM, 144)
+        model.setTempoDragEditing(false)
+        model.undoLastEdit()
+        XCTAssertEqual(model.tempoBPM, initialTempo)
+        XCTAssertEqual(model.projectKeySelection?.canonicalKeyName, "G major")
+    }
+
+    @MainActor
     func testStaleAnalysisSuccessDoesNotReplaceNewerResult() async throws {
         let analyzer = ControlledAnalyzer()
         let viewModel = AudioPlayerViewModel(

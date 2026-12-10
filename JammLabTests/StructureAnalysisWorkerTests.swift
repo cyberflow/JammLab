@@ -144,7 +144,8 @@ final class StructureAnalysisWorkerTests: XCTestCase {
         defer { try? FileManager.default.removeItem(at: audio); try? FileManager.default.removeItem(at: root) }
         let started = expectation(description: "worker started")
         let worker = SuspendedStructureWorker(started: { started.fulfill() })
-        let vm = AudioPlayerViewModel(analyzer: MockAnalyzer(), structureAnalyzer: worker, playbackEngine: MockPlaybackEngine(),
+        let vm = AudioPlayerViewModel(analyzer: MockAnalyzer(), structureAnalyzer: worker,
+                                      peakformProvider: MockPeakformProvider(), playbackEngine: MockPlaybackEngine(),
                                       recentProjectsStore: RecentProjectsStore(defaults: try temporaryUserDefaults()), isSandboxed: { false })
         let file = ImportedAudioFile(url: audio, displayName: "test.wav", duration: 0.5)
         try vm.loadImportedAudio(file)

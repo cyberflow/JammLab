@@ -202,6 +202,7 @@ struct ContentView: View {
             playbackMode: viewModel.playbackMode,
             canUseStemsPlayback: viewModel.canUseStemsPlayback,
             stemSeparationState: viewModel.stemSeparationState,
+            onTempoDragEditingChanged: viewModel.setTempoDragEditing,
             onTempoChanged: { viewModel.setTempoBPM($0) },
             onTimeSignatureChanged: { viewModel.setTimeSignature(beatsPerBar: $0, beatUnit: $1) },
             onKeySelectionChanged: { viewModel.setProjectKeySelection($0) },

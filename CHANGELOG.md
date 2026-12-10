@@ -8,6 +8,8 @@ development artifact builds use `vMAJOR.MINOR.PATCH-dev.N`.
 
 ## Unreleased
 
+- Dragging the tempo field now creates one undo step when you release the mouse.
+
 - Edit music-section functions and groups through regions, create manual sections, and split or merge adjacent sections with Undo/Redo while preserving the original analysis.
 
 - Automatically identify similar music sections as A/B/C groups during structure analysis and show group labels beside regions in the inspector, with project persistence and Undo support.

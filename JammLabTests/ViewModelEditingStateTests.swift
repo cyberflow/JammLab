@@ -88,6 +88,45 @@ final class ViewModelEditingStateTests: XCTestCase {
     }
 
     @MainActor
+    func testTempoDragCommitsOnceAndRoundTripPreservesRedo() {
+        let engine = MockPlaybackEngine()
+        let model = AudioPlayerViewModel(playbackEngine: engine)
+        let undo = UndoManager()
+        undo.groupsByEvent = false
+        model.setTempoBPM(60)
+        model.markProjectClean()
+        model.undoManager = undo
+
+        for target in [120.0, 100.0] {
+            model.setTempoDragEditing(true)
+            model.setTempoBPM(90)
+            XCTAssertEqual(model.beatGridSettings.bpm, 90)
+            XCTAssertEqual(engine.clickSettings.bpm, 90)
+            model.setTempoBPM(target)
+            undo.beginUndoGrouping()
+            model.setTempoDragEditing(false)
+            undo.endUndoGrouping()
+        }
+        model.undoLastEdit()
+        XCTAssertEqual(model.tempoBPM, 120)
+        model.undoLastEdit()
+        XCTAssertEqual(model.tempoBPM, 60)
+        XCTAssertFalse(undo.canUndo)
+
+        let original = model.editableState
+        model.setTempoDragEditing(true)
+        model.setTempoBPM(90)
+        model.setTempoBPM(60)
+        model.setTempoDragEditing(false)
+        XCTAssertEqual(model.editableState, original)
+        XCTAssertFalse(model.isProjectModified)
+        model.redoLastEdit()
+        XCTAssertEqual(model.tempoBPM, 120)
+        model.redoLastEdit()
+        XCTAssertEqual(model.tempoBPM, 100)
+    }
+
+    @MainActor
     func testTempoChangeKeepsBeatGridInSyncAcrossUndoAndRedo() throws {
         let audioURL = try temporaryAudioFile(duration: 2)
         defer { try? FileManager.default.removeItem(at: audioURL) }

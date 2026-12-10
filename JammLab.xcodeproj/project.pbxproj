@@ -7,6 +7,43 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
+		00484A2329EE40D58D8F1003 /* AudioPlayerViewModel+StructureAnalysis.swift in Sources */ = {isa = PBXBuildFile; fileRef = D1C59DB231BD4AA2ACA661E3 /* AudioPlayerViewModel+StructureAnalysis.swift */; };
+		12A1793877824F84A1A8B319 /* StructureAnalysisService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8941F072A89642AABFD45D0D /* StructureAnalysisService.swift */; };
+		21976E8465B03A3B9995BE04 /* MusicStructureRegions.swift in Sources */ = {isa = PBXBuildFile; fileRef = 813C8337653A893676283C91 /* MusicStructureRegions.swift */; };
+		224E5925E3050B95FCC3F30B /* ViewModelMusicStructureTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 66BE3DD38C05B2F8BF94FC14 /* ViewModelMusicStructureTests.swift */; };
+		2547A47579BD48649E8819E0 /* MusicStructureEditing.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2F0E283405294DFE97DC293D /* MusicStructureEditing.swift */; };
+		2EADF79E618702358230F58F /* StructureAnalysisResultImporter.swift in Sources */ = {isa = PBXBuildFile; fileRef = 69D51DC26DA9ECF6F2AE3D50 /* StructureAnalysisResultImporter.swift */; };
+		338F473842474D0CBF2C7FA0 /* MusicStructureBoundaryRefinement.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1C31F82C72AC440BBD702E3C /* MusicStructureBoundaryRefinement.swift */; };
+		420B0CDF59CDBA24B59CB372 /* StructureAnalysisImporterTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 31D47F6FE8C57033F9156CDA /* StructureAnalysisImporterTests.swift */; };
+		43CB74F4DB9CACE2074FA965 /* StructureAudioIdentity.swift in Sources */ = {isa = PBXBuildFile; fileRef = ABD65A4E872F93BFFE1BC19C /* StructureAudioIdentity.swift */; };
+		4CB6C822C2144308A3EB456C /* StructureGroupingTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = FB2FA8B91FF941AAA271C7D7 /* StructureGroupingTests.swift */; };
+		53A0F5641A8AFB3538E9EEBB /* MusicStructureValidation.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4AAB9583B09B4BA62C0C765D /* MusicStructureValidation.swift */; };
+		590FFAB112D3435BAE0542AD /* MusicStructureEditingTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 462FEA219A98430EB452B7D2 /* MusicStructureEditingTests.swift */; };
+		5EA3853DDCAC0587DC7FE9B7 /* ViewModelStructureRegionsTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = BDFC58B1618FC2E3BF38A5B2 /* ViewModelStructureRegionsTests.swift */; };
+		67502B51E3ADAD5C39FE520F /* AudioPlayerViewModel+MusicStructure.swift in Sources */ = {isa = PBXBuildFile; fileRef = FA0579D5931FEF80BDFFFE6B /* AudioPlayerViewModel+MusicStructure.swift */; };
+		6E1B5942CEA32AA004E50A3F /* MusicStructurePersistenceTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = F355F57AC35464A88D064666 /* MusicStructurePersistenceTests.swift */; };
+		9F2701012EA0000100112233 /* NotationSMuFL.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9F2700012EA0000100112233 /* NotationSMuFL.swift */; };
+		9F2701022EA0000100112233 /* Leland.otf in Resources */ = {isa = PBXBuildFile; fileRef = 9F2700022EA0000100112233 /* Leland.otf */; };
+		9F2701032EA0000100112233 /* Leland-LICENSE.txt in Resources */ = {isa = PBXBuildFile; fileRef = 9F2700032EA0000100112233 /* Leland-LICENSE.txt */; };
+		9F2701042EA0000100112233 /* Leland-OFL-FAQ.txt in Resources */ = {isa = PBXBuildFile; fileRef = 9F2700042EA0000100112233 /* Leland-OFL-FAQ.txt */; };
+		9F2701052EA0000100112233 /* Leland-README.md in Resources */ = {isa = PBXBuildFile; fileRef = 9F2700052EA0000100112233 /* Leland-README.md */; };
+		9F7001012F80000100112233 /* StemTranscriptionModels.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9F7000012F80000100112233 /* StemTranscriptionModels.swift */; };
+		9F7001022F80000100112233 /* StemTranscriptionService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9F7000022F80000100112233 /* StemTranscriptionService.swift */; };
+		9F7001032F80000100112233 /* StemTranscriptionNotationMapper.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9F7000032F80000100112233 /* StemTranscriptionNotationMapper.swift */; };
+		9F7001042F80000100112233 /* StemTranscriptionMIDIExporter.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9F7000042F80000100112233 /* StemTranscriptionMIDIExporter.swift */; };
+		9F7001052F80000100112233 /* AudioPlayerViewModel+StemTranscription.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9F7000052F80000100112233 /* AudioPlayerViewModel+StemTranscription.swift */; };
+		9F7001102F80000100112233 /* BasicPitchTranscriptionEngine.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 9F7000102F80000100112233 /* BasicPitchTranscriptionEngine.cpp */; };
+		9F7001112F80000100112233 /* BasicPitch.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 9F7000112F80000100112233 /* BasicPitch.cpp */; };
+		9F7001122F80000100112233 /* BasicPitchCNN.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 9F7000122F80000100112233 /* BasicPitchCNN.cpp */; };
+		9F7001132F80000100112233 /* Features.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 9F7000132F80000100112233 /* Features.cpp */; };
+		9F7001142F80000100112233 /* Notes.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 9F7000142F80000100112233 /* Notes.cpp */; };
+		9F7001152F80000100112233 /* JMBasicPitchBridge.mm in Sources */ = {isa = PBXBuildFile; fileRef = 9F7000152F80000100112233 /* JMBasicPitchBridge.mm */; };
+		9F7001162F80000100112233 /* ThirdParty/onnxruntime/lib/libonnxruntime.a in Frameworks */ = {isa = PBXBuildFile; fileRef = 9F7000162F80000100112233 /* ThirdParty/onnxruntime/lib/libonnxruntime.a */; };
+		9F7001172F80000100112233 /* BasicPitchModel in Resources */ = {isa = PBXBuildFile; fileRef = 9F7000172F80000100112233 /* BasicPitchModel */; };
+		9F7001212F80000100112233 /* ThirdPartyNotices in Resources */ = {isa = PBXBuildFile; fileRef = 9F7000212F80000100112233 /* ThirdPartyNotices */; };
+		9F7001222F80000100112233 /* StemTranscriptionTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9F7000222F80000100112233 /* StemTranscriptionTests.swift */; };
+		9F7001232F80000100112233 /* BasicPitchNativeTests.mm in Sources */ = {isa = PBXBuildFile; fileRef = 9F7000232F80000100112233 /* BasicPitchNativeTests.mm */; };
+		9F7001242F80000100112233 /* StemTranscriptionPerformanceTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9F7000242F80000100112233 /* StemTranscriptionPerformanceTests.swift */; };
 		9F8A01012C00000100112233 /* JammLabApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9F8A00012C00000100112233 /* JammLabApp.swift */; };
 		9F8A01022C00000100112233 /* ContentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9F8A00022C00000100112233 /* ContentView.swift */; };
 		9F8A01032C00000100112233 /* AudioPlayerViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9F8A00032C00000100112233 /* AudioPlayerViewModel.swift */; };
@@ -28,93 +65,33 @@
 		9F8A01142C00000100112233 /* BeatGridSettings.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9F8A00162C00000100112233 /* BeatGridSettings.swift */; };
 		9F8A01152C00000100112233 /* BeatGridCalculator.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9F8A00172C00000100112233 /* BeatGridCalculator.swift */; };
 		9F8A01192C00000100112233 /* ProjectArtifactStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9F8A00192C00000100112233 /* ProjectArtifactStore.swift */; };
-		9FBD01012F00000100112233 /* TransportPositionDisplay.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9FBD00012F00000100112233 /* TransportPositionDisplay.swift */; };
-		9F2701012EA0000100112233 /* NotationSMuFL.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9F2700012EA0000100112233 /* NotationSMuFL.swift */; };
-		9F2701022EA0000100112233 /* Leland.otf in Resources */ = {isa = PBXBuildFile; fileRef = 9F2700022EA0000100112233 /* Leland.otf */; };
-		9F2701032EA0000100112233 /* Leland-LICENSE.txt in Resources */ = {isa = PBXBuildFile; fileRef = 9F2700032EA0000100112233 /* Leland-LICENSE.txt */; };
-		9F2701042EA0000100112233 /* Leland-OFL-FAQ.txt in Resources */ = {isa = PBXBuildFile; fileRef = 9F2700042EA0000100112233 /* Leland-OFL-FAQ.txt */; };
-		9F2701052EA0000100112233 /* Leland-README.md in Resources */ = {isa = PBXBuildFile; fileRef = 9F2700052EA0000100112233 /* Leland-README.md */; };
 		9F8B01012C10000100112233 /* TimelineViewport.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9F8B00012C10000100112233 /* TimelineViewport.swift */; };
 		9F8B01022C10000100112233 /* ProjectStateNormalizer.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9F8B00022C10000100112233 /* ProjectStateNormalizer.swift */; };
 		9F8B01032C10000100112233 /* PeakformTimelineView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9F8B00032C10000100112233 /* PeakformTimelineView.swift */; };
 		9F8B01042C10000100112233 /* TimelineTracks.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9F8B00042C10000100112233 /* TimelineTracks.swift */; };
 		9F8B01052C10000100112233 /* TimelineInteractionHelpers.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9F8B00052C10000100112233 /* TimelineInteractionHelpers.swift */; };
-		9FDD01012D60000100112233 /* TimelineContextMenus.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9FDD00012D60000100112233 /* TimelineContextMenus.swift */; };
-		9FDD01022D60000100112233 /* TimelineScrollCaptureView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9FDD00022D60000100112233 /* TimelineScrollCaptureView.swift */; };
-		9FDD01032D60000100112233 /* RegionInteractionOverlay.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9FDD00032D60000100112233 /* RegionInteractionOverlay.swift */; };
-		9FDD01042D60000100112233 /* NoteColorPresentation.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9FDD00042D60000100112233 /* NoteColorPresentation.swift */; };
-		9FDD01052D60000100112233 /* SettingsSections.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9FDD00052D60000100112233 /* SettingsSections.swift */; };
-		9FDD01062D60000100112233 /* SettingsContentViews.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9FDD00062D60000100112233 /* SettingsContentViews.swift */; };
-		9FEA01012D70000100112233 /* NotationScoreModels.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9FEA00012D70000100112233 /* NotationScoreModels.swift */; };
-		9FEA01022D70000100112233 /* NotationViewportState.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9FEA00022D70000100112233 /* NotationViewportState.swift */; };
-		9FEA01032D70000100112233 /* NotationViewportFactory.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9FEA00032D70000100112233 /* NotationViewportFactory.swift */; };
-		9FEA01042D70000100112233 /* NotationTrackView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9FEA00042D70000100112233 /* NotationTrackView.swift */; };
-		9FAD01012F40000100112233 /* MIDIPianoRollView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9FAD00012F40000100112233 /* MIDIPianoRollView.swift */; };
-		9FDE01022F60000100112233 /* MIDIPianoRollLayout.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9FDE00022F60000100112233 /* MIDIPianoRollLayout.swift */; };
-		9FCB01062D80000100112233 /* NotationMeasureLayout.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9FCB00062D80000100112233 /* NotationMeasureLayout.swift */; };
-		9FAE01012F10000100112233 /* NotationNotePlacementResolver.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9FAE00012F10000100112233 /* NotationNotePlacementResolver.swift */; };
-		9FC001012F30000100112233 /* NotationTieService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9FC000012F30000100112233 /* NotationTieService.swift */; };
-		9FAD01022F40000100112233 /* NotationNoteEditPlanner.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9FAD00022F40000100112233 /* NotationNoteEditPlanner.swift */; };
-		9FAE01022F10000100112233 /* NotationNoteAuditioner.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9FAE00022F10000100112233 /* NotationNoteAuditioner.swift */; };
-		9FEA01052D70000100112233 /* NotationVisibleMeasureFitter.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9FEA00052D70000100112233 /* NotationVisibleMeasureFitter.swift */; };
-		9FEA01062D70000100112233 /* ProjectKeySelection.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9FEA00062D70000100112233 /* ProjectKeySelection.swift */; };
-		A13A01013000000100112233 /* MusicXMLChordParser.swift in Sources */ = {isa = PBXBuildFile; fileRef = A13A00013000000100112233 /* MusicXMLChordParser.swift */; };
-		9FEE01012D90000100112233 /* NotationExportService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9FEE00012D90000100112233 /* NotationExportService.swift */; };
-		9FEE01022D90000100112233 /* AudioPlayerViewModel+NotationExport.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9FEE00022D90000100112233 /* AudioPlayerViewModel+NotationExport.swift */; };
-		9FD100012E00000100112233 /* NotationTrackLayoutItems.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9FD100002E00000100112233 /* NotationTrackLayoutItems.swift */; };
-		9FBE01012F70000100112233 /* NotationBeamLayout.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9FBE00012F70000100112233 /* NotationBeamLayout.swift */; };
-		9FBE01032F70000100112233 /* NotationBeamGrouping.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9FBE00032F70000100112233 /* NotationBeamGrouping.swift */; };
-		9FBE01042F70000100112233 /* NotationBeamGeometry.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9FBE00042F70000100112233 /* NotationBeamGeometry.swift */; };
-		9FCB01072D80000100112233 /* NotationHarmonyInlineTextField.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9FCB00072D80000100112233 /* NotationHarmonyInlineTextField.swift */; };
-		9FEC01012D71000100112233 /* NotationWindowView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9FEC00012D71000100112233 /* NotationWindowView.swift */; };
-		9FEC01022D71000100112233 /* NotationWindowScoreLayout.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9FEC00022D71000100112233 /* NotationWindowScoreLayout.swift */; };
 		9F8B01062C10000100112233 /* TestSupport.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9F8B00072C10000100112233 /* TestSupport.swift */; };
-		9FCD01012D50000100112233 /* PerformanceBenchmarkTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9FCD00012D50000100112233 /* PerformanceBenchmarkTests.swift */; };
-		9FCD01022D50000100112233 /* TestSupport.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9F8B00072C10000100112233 /* TestSupport.swift */; };
 		9F8C01012C20000100112233 /* AppTheme.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9F8C00012C20000100112233 /* AppTheme.swift */; };
 		9F8C01022C20000100112233 /* AppPanel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9F8C00022C20000100112233 /* AppPanel.swift */; };
 		9F8C01032C20000100112233 /* NotationControls.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9F8C00032C20000100112233 /* NotationControls.swift */; };
-		9FDE01032F60000100112233 /* AppControlButton.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9FDE00032F60000100112233 /* AppControlButton.swift */; };
-		9FCB01022D80000100112233 /* CompactValuePicker.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9FCB00022D80000100112233 /* CompactValuePicker.swift */; };
-		9FCB01032D80000100112233 /* AppLetterToggleButton.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9FCB00032D80000100112233 /* AppLetterToggleButton.swift */; };
-		9FCB01042D80000100112233 /* JammModeToggleButton.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9FCB00042D80000100112233 /* JammModeToggleButton.swift */; };
-		9FCB01052D80000100112233 /* AppPopoverDismissModifier.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9FCB00052D80000100112233 /* AppPopoverDismissModifier.swift */; };
-		9FCB01092D80000100112233 /* ClickToolbarButton.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9FCB00092D80000100112233 /* ClickToolbarButton.swift */; };
-		9FCB010A2D80000100112233 /* BeatOneToolbarButton.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9FCB000A2D80000100112233 /* BeatOneToolbarButton.swift */; };
-		9FCB010B2D80000100112233 /* StemSeparationToolbarButton.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9FCB000B2D80000100112233 /* StemSeparationToolbarButton.swift */; };
 		9F8C01042C20000100112233 /* AppHotkeyMonitorView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9F8C00042C20000100112233 /* AppHotkeyMonitorView.swift */; };
 		9F8C01052C20000100112233 /* NoteRowView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9F8C00052C20000100112233 /* NoteRowView.swift */; };
 		9F8C01062C20000100112233 /* MainWorkspacePanels.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9F8C00062C20000100112233 /* MainWorkspacePanels.swift */; };
 		9F8C01072C20000100112233 /* TransportBarView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9F8C00072C20000100112233 /* TransportBarView.swift */; };
 		9F8C01082C20000100112233 /* WindowTitleUpdater.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9F8C00082C20000100112233 /* WindowTitleUpdater.swift */; };
 		9F8C01092C20000100112233 /* TopToolbarView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9F8C00092C20000100112233 /* TopToolbarView.swift */; };
-		9FCB01082D80000100112233 /* TransportButton.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9FCB00082D80000100112233 /* TransportButton.swift */; };
 		9F8D01012C30000100112233 /* StemModels.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9F8D00012C30000100112233 /* StemModels.swift */; };
 		9F8D01022C30000100112233 /* StemSeparationService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9F8D00022C30000100112233 /* StemSeparationService.swift */; };
 		9F8D01032C30000100112233 /* MultiTrackAudioPlayer.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9F8D00032C30000100112233 /* MultiTrackAudioPlayer.swift */; };
 		9F8D01042C30000100112233 /* AudioRenderState.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9F8D00042C30000100112233 /* AudioRenderState.swift */; };
 		9F8D01052C30000100112233 /* ClickRenderState.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9F8D00052C30000100112233 /* ClickRenderState.swift */; };
-		A14A01013000000100112233 /* AudioRenderAtomics.c in Sources */ = {isa = PBXBuildFile; fileRef = A14A00013000000100112233 /* AudioRenderAtomics.c */; };
 		9F8E01012C40000100112233 /* StemSeparationJobModels.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9F8E00012C40000100112233 /* StemSeparationJobModels.swift */; };
 		9F8E01022C40000100112233 /* main.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9F8E00032C40000100112233 /* main.swift */; };
-		A14C01013000000100112233 /* StemHelperProcessSupport.swift in Sources */ = {isa = PBXBuildFile; fileRef = A14C00013000000100112233 /* StemHelperProcessSupport.swift */; };
-		A14D01013000000100112233 /* NotationTrackRenderScene.swift in Sources */ = {isa = PBXBuildFile; fileRef = A14D00013000000100112233 /* NotationTrackRenderScene.swift */; };
-		A14D01023000000100112233 /* NotationEditingPlanners.swift in Sources */ = {isa = PBXBuildFile; fileRef = A14D00023000000100112233 /* NotationEditingPlanners.swift */; };
-		A14D01033000000100112233 /* NotationWindowToolbar.swift in Sources */ = {isa = PBXBuildFile; fileRef = A14D00033000000100112233 /* NotationWindowToolbar.swift */; };
-		A14D01043000000100112233 /* AudioPlayerViewModel+NotationParts.swift in Sources */ = {isa = PBXBuildFile; fileRef = A14D00043000000100112233 /* AudioPlayerViewModel+NotationParts.swift */; };
-		A14D01053000000100112233 /* NotationTrackInteractionModels.swift in Sources */ = {isa = PBXBuildFile; fileRef = A14D00053000000100112233 /* NotationTrackInteractionModels.swift */; };
-		A15A01013000000100112233 /* AppUpdateModels.swift in Sources */ = {isa = PBXBuildFile; fileRef = A15A00013000000100112233 /* AppUpdateModels.swift */; };
-		A15A01023000000100112233 /* GitHubLatestReleaseClient.swift in Sources */ = {isa = PBXBuildFile; fileRef = A15A00023000000100112233 /* GitHubLatestReleaseClient.swift */; };
-		A15A01033000000100112233 /* AppUpdateCoordinator.swift in Sources */ = {isa = PBXBuildFile; fileRef = A15A00033000000100112233 /* AppUpdateCoordinator.swift */; };
-		A15A01043000000100112233 /* UpdateAvailableView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A15A00043000000100112233 /* UpdateAvailableView.swift */; };
-		A15A01053000000100112233 /* AppUpdateCheckerTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = A15A00053000000100112233 /* AppUpdateCheckerTests.swift */; };
 		9F8E01032C40000100112233 /* StemModels.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9F8D00012C30000100112233 /* StemModels.swift */; };
 		9F8E01042C40000100112233 /* StemSeparationJobModels.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9F8E00012C40000100112233 /* StemSeparationJobModels.swift */; };
 		9F8F01012C50000100112233 /* AppDefaults.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9F8F00012C50000100112233 /* AppDefaults.swift */; };
 		9F8F01022C50000100112233 /* AppDefaults.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9F8F00012C50000100112233 /* AppDefaults.swift */; };
 		9F8F01032C50000100112233 /* AudioPlaybackControlling.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9F8F00022C50000100112233 /* AudioPlaybackControlling.swift */; };
-		A14B01013000000100112233 /* AudioPlaybackPreparation.swift in Sources */ = {isa = PBXBuildFile; fileRef = A14B00013000000100112233 /* AudioPlaybackPreparation.swift */; };
-		A14B01023000000100112233 /* AudioPreparationCard.swift in Sources */ = {isa = PBXBuildFile; fileRef = A14B00023000000100112233 /* AudioPreparationCard.swift */; };
 		9F9001012C60000100112233 /* TransportControlsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9F9000012C60000100112233 /* TransportControlsView.swift */; };
 		9F9001032C60000100112233 /* InspectorSidebarView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9F9000032C60000100112233 /* InspectorSidebarView.swift */; };
 		9F9101012C70000100112233 /* TempoGridCalculator.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9F9100012C70000100112233 /* TempoGridCalculator.swift */; };
@@ -132,60 +109,46 @@
 		9FAB01012CE0000100112233 /* AudioFileImporterDurationTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9FAB00012CE0000100112233 /* AudioFileImporterDurationTests.swift */; };
 		9FAB01022CE0000100112233 /* PeakformLogicTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9FAB00022CE0000100112233 /* PeakformLogicTests.swift */; };
 		9FAB01032CE0000100112233 /* TimelineProjectLogicTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9FAB00032CE0000100112233 /* TimelineProjectLogicTests.swift */; };
-		9FAB01682CE0000100112233 /* ProjectStateNormalizerTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9FAB00682CE0000100112233 /* ProjectStateNormalizerTests.swift */; };
-		9FAB01552CE0000100112233 /* ProjectSaveDestinationTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9FAB00552CE0000100112233 /* ProjectSaveDestinationTests.swift */; };
-		9FAB01422CE0000100112233 /* TimecodedNoteColorTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9FAB00422CE0000100112233 /* TimecodedNoteColorTests.swift */; };
-		9FAB01372CE0000100112233 /* TimelineViewportLogicTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9FAB00372CE0000100112233 /* TimelineViewportLogicTests.swift */; };
-		9FAB01382CE0000100112233 /* AppHotkeyTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9FAB00382CE0000100112233 /* AppHotkeyTests.swift */; };
-		9FAB014D2CE0000100112233 /* AppHotkeyNotationMappingTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9FAB004D2CE0000100112233 /* AppHotkeyNotationMappingTests.swift */; };
-		9FAB013A2CE0000100112233 /* AppHotkeyEventFilterTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9FAB003A2CE0000100112233 /* AppHotkeyEventFilterTests.swift */; };
-		9FAB01452CE0000100112233 /* AppHotkeyNotationEventFilterTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9FAB00452CE0000100112233 /* AppHotkeyNotationEventFilterTests.swift */; };
-		9FAB01602CE0000100112233 /* AppHotkeyNotationDurationEventFilterTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9FAB00602CE0000100112233 /* AppHotkeyNotationDurationEventFilterTests.swift */; };
+		9FAB01052CE0000100112233 /* StemWorkflowLogicTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9FAB00052CE0000100112233 /* StemWorkflowLogicTests.swift */; };
+		9FAB01062CE0000100112233 /* StemHelperProcessControllerTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9FAB00062CE0000100112233 /* StemHelperProcessControllerTests.swift */; };
+		9FAB01072CE0000100112233 /* TunerInputServiceTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9FAB00072CE0000100112233 /* TunerInputServiceTests.swift */; };
+		9FAB01082CE0000100112233 /* ClickRenderStateTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9FAB00082CE0000100112233 /* ClickRenderStateTests.swift */; };
+		9FAB010A2CE0000100112233 /* TempoGridCalculatorTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9FAB000A2CE0000100112233 /* TempoGridCalculatorTests.swift */; };
+		9FAB010B2CE0000100112233 /* BeatGridAndTempoMapTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9FAB000B2CE0000100112233 /* BeatGridAndTempoMapTests.swift */; };
+		9FAB010C2CE0000100112233 /* NotationPrimitivesTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9FAB000C2CE0000100112233 /* NotationPrimitivesTests.swift */; };
+		9FAB010D2CE0000100112233 /* NotationMusicXMLTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9FAB000D2CE0000100112233 /* NotationMusicXMLTests.swift */; };
+		9FAB010E2CE0000100112233 /* NotationKeySignatureTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9FAB000E2CE0000100112233 /* NotationKeySignatureTests.swift */; };
+		9FAB010F2CE0000100112233 /* NotationAttributeDisplayTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9FAB000F2CE0000100112233 /* NotationAttributeDisplayTests.swift */; };
+		9FAB01102CE0000100112233 /* NotationRegionLabelTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9FAB00102CE0000100112233 /* NotationRegionLabelTests.swift */; };
+		9FAB01112CE0000100112233 /* NotationVisibleMeasureFitterTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9FAB00112CE0000100112233 /* NotationVisibleMeasureFitterTests.swift */; };
+		9FAB01122CE0000100112233 /* NotationScoreStateTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9FAB00122CE0000100112233 /* NotationScoreStateTests.swift */; };
+		9FAB01132CE0000100112233 /* NotationHarmonyPlacementTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9FAB00132CE0000100112233 /* NotationHarmonyPlacementTests.swift */; };
+		9FAB01142CE0000100112233 /* NotationMeasureTimingTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9FAB00142CE0000100112233 /* NotationMeasureTimingTests.swift */; };
+		9FAB01152CE0000100112233 /* NotationViewportTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9FAB00152CE0000100112233 /* NotationViewportTests.swift */; };
+		9FAB01162CE0000100112233 /* NotationMeasureGeometryTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9FAB00162CE0000100112233 /* NotationMeasureGeometryTests.swift */; };
+		9FAB01172CE0000100112233 /* NotationSelectionOverlayLayoutTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9FAB00172CE0000100112233 /* NotationSelectionOverlayLayoutTests.swift */; };
+		9FAB01182CE0000100112233 /* NotationSlashBeatLayoutTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9FAB00182CE0000100112233 /* NotationSlashBeatLayoutTests.swift */; };
+		9FAB01192CE0000100112233 /* NotationHarmonyLabelLayoutTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9FAB00192CE0000100112233 /* NotationHarmonyLabelLayoutTests.swift */; };
+		9FAB011A2CE0000100112233 /* NotationAnchorLayoutTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9FAB001A2CE0000100112233 /* NotationAnchorLayoutTests.swift */; };
+		9FAB011B2CE0000100112233 /* NotationRestLayoutTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9FAB001B2CE0000100112233 /* NotationRestLayoutTests.swift */; };
+		9FAB011C2CE0000100112233 /* NotationSystemMeasureNumberLayoutTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9FAB001C2CE0000100112233 /* NotationSystemMeasureNumberLayoutTests.swift */; };
+		9FAB011D2CE0000100112233 /* NotationRegionLabelLayoutTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9FAB001D2CE0000100112233 /* NotationRegionLabelLayoutTests.swift */; };
+		9FAB011E2CE0000100112233 /* NotationTrackLayoutItemsTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9FAB001E2CE0000100112233 /* NotationTrackLayoutItemsTests.swift */; };
 		9FAB011F2CE0000100112233 /* ViewModelResetTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9FAB001F2CE0000100112233 /* ViewModelResetTests.swift */; };
-		9FDE01012F60000100112233 /* ViewModelBackgroundWorkCancellationTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9FDE00012F60000100112233 /* ViewModelBackgroundWorkCancellationTests.swift */; };
 		9FAB01202CE0000100112233 /* ViewModelPlaybackStateTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9FAB00202CE0000100112233 /* ViewModelPlaybackStateTests.swift */; };
-		9FAB01542CE0000100112233 /* ViewModelPlaybackTimelineTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9FAB00542CE0000100112233 /* ViewModelPlaybackTimelineTests.swift */; };
 		9FAB01212CE0000100112233 /* ViewModelStemPlaybackTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9FAB00212CE0000100112233 /* ViewModelStemPlaybackTests.swift */; };
-		9FAB01572CE0000100112233 /* ViewModelStemSeparationCancellationTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9FAB00572CE0000100112233 /* ViewModelStemSeparationCancellationTests.swift */; };
 		9FAB01222CE0000100112233 /* ViewModelVideoWindowTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9FAB00222CE0000100112233 /* ViewModelVideoWindowTests.swift */; };
 		9FAB01232CE0000100112233 /* ViewModelSettingsTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9FAB00232CE0000100112233 /* ViewModelSettingsTests.swift */; };
 		9FAB01242CE0000100112233 /* ViewModelProjectKeyPersistenceTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9FAB00242CE0000100112233 /* ViewModelProjectKeyPersistenceTests.swift */; };
-		9FAB01642CE0000100112233 /* ViewModelProjectSavedKeyRestoreTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9FAB00642CE0000100112233 /* ViewModelProjectSavedKeyRestoreTests.swift */; };
 		9FAB01252CE0000100112233 /* ViewModelProjectRestoreTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9FAB00252CE0000100112233 /* ViewModelProjectRestoreTests.swift */; };
-		9FAB01622CE0000100112233 /* ViewModelProjectPlaybackMarkerTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9FAB00622CE0000100112233 /* ViewModelProjectPlaybackMarkerTests.swift */; };
-		9FAB01442CE0000100112233 /* ViewModelTimelineRangePersistenceTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9FAB00442CE0000100112233 /* ViewModelTimelineRangePersistenceTests.swift */; };
 		9FAB01262CE0000100112233 /* ViewModelEditingStateTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9FAB00262CE0000100112233 /* ViewModelEditingStateTests.swift */; };
-		9FAB01512CE0000100112233 /* ViewModelNoteEditingTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9FAB00512CE0000100112233 /* ViewModelNoteEditingTests.swift */; };
 		9FAB01272CE0000100112233 /* ViewModelTempoMapTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9FAB00272CE0000100112233 /* ViewModelTempoMapTests.swift */; };
 		9FAB01282CE0000100112233 /* ViewModelRegionLoopTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9FAB00282CE0000100112233 /* ViewModelRegionLoopTests.swift */; };
-		9FAB01482CE0000100112233 /* ViewModelRegionActivationTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9FAB00482CE0000100112233 /* ViewModelRegionActivationTests.swift */; };
 		9FAB01292CE0000100112233 /* ViewModelNotationSelectionTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9FAB00292CE0000100112233 /* ViewModelNotationSelectionTests.swift */; };
-		9FAB01652CE0000100112233 /* ViewModelNotationDurationSelectionTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9FAB00652CE0000100112233 /* ViewModelNotationDurationSelectionTests.swift */; };
-		9FAB014E2CE0000100112233 /* ViewModelNotationExportTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9FAB004E2CE0000100112233 /* ViewModelNotationExportTests.swift */; };
-		9FAB013D2CE0000100112233 /* ViewModelNotationClipboardTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9FAB003D2CE0000100112233 /* ViewModelNotationClipboardTests.swift */; };
-		9FAB014C2CE0000100112233 /* ViewModelNotationPasteTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9FAB004C2CE0000100112233 /* ViewModelNotationPasteTests.swift */; };
-		9FAB01672CE0000100112233 /* ViewModelNotationRangePasteTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9FAB00672CE0000100112233 /* ViewModelNotationRangePasteTests.swift */; };
 		9FAB012A2CE0000100112233 /* ViewModelNotationTrackCollapseTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9FAB002A2CE0000100112233 /* ViewModelNotationTrackCollapseTests.swift */; };
 		9FAB012B2CE0000100112233 /* ViewModelVideoProjectPersistenceTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9FAB002B2CE0000100112233 /* ViewModelVideoProjectPersistenceTests.swift */; };
-		9FAB01502CE0000100112233 /* ViewModelVideoWindowProjectRestoreTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9FAB00502CE0000100112233 /* ViewModelVideoWindowProjectRestoreTests.swift */; };
 		9FAB012C2CE0000100112233 /* ViewModelProjectSaveCloseTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9FAB002C2CE0000100112233 /* ViewModelProjectSaveCloseTests.swift */; };
-		9FAB01052CE0000100112233 /* StemWorkflowLogicTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9FAB00052CE0000100112233 /* StemWorkflowLogicTests.swift */; };
-		9FAB01492CE0000100112233 /* StemWorkflowPersistenceTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9FAB00492CE0000100112233 /* StemWorkflowPersistenceTests.swift */; };
-		9FAB014A2CE0000100112233 /* MediaImportLogicTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9FAB004A2CE0000100112233 /* MediaImportLogicTests.swift */; };
-		9FAB014B2CE0000100112233 /* StemBackendResolverTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9FAB004B2CE0000100112233 /* StemBackendResolverTests.swift */; };
-		9FAB013C2CE0000100112233 /* StemJobWorkflowTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9FAB003C2CE0000100112233 /* StemJobWorkflowTests.swift */; };
-		9FAB01532CE0000100112233 /* StemJobInputTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9FAB00532CE0000100112233 /* StemJobInputTests.swift */; };
-		9FAB01392CE0000100112233 /* ProjectArtifactStoreTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9FAB00392CE0000100112233 /* ProjectArtifactStoreTests.swift */; };
-		9FAB01412CE0000100112233 /* ProjectPersistenceCoordinatorArtifactTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9FAB00412CE0000100112233 /* ProjectPersistenceCoordinatorArtifactTests.swift */; };
-		9FAB01562CE0000100112233 /* ProjectPersistenceCoordinatorMediaTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9FAB00562CE0000100112233 /* ProjectPersistenceCoordinatorMediaTests.swift */; };
-		9FAB01062CE0000100112233 /* StemHelperProcessControllerTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9FAB00062CE0000100112233 /* StemHelperProcessControllerTests.swift */; };
-		9FAB01072CE0000100112233 /* TunerInputServiceTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9FAB00072CE0000100112233 /* TunerInputServiceTests.swift */; };
-		9FAB01662CE0000100112233 /* TunerInputServiceErrorTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9FAB00662CE0000100112233 /* TunerInputServiceErrorTests.swift */; };
-		9FAB013E2CE0000100112233 /* TunerInputServiceSignalTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9FAB003E2CE0000100112233 /* TunerInputServiceSignalTests.swift */; };
-		9FAB014F2CE0000100112233 /* TunerInputServiceAnalysisTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9FAB004F2CE0000100112233 /* TunerInputServiceAnalysisTests.swift */; };
-		9FAB013B2CE0000100112233 /* TunerInputServiceNoteHoldTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9FAB003B2CE0000100112233 /* TunerInputServiceNoteHoldTests.swift */; };
 		9FAB012D2CE0000100112233 /* ControlLogicTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9FAB002D2CE0000100112233 /* ControlLogicTests.swift */; };
-		9FAB01632CE0000100112233 /* JammValueSliderLogicTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9FAB00632CE0000100112233 /* JammValueSliderLogicTests.swift */; };
 		9FAB012E2CE0000100112233 /* RecentProjectsStoreTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9FAB002E2CE0000100112233 /* RecentProjectsStoreTests.swift */; };
 		9FAB012F2CE0000100112233 /* ColorPaletteTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9FAB002F2CE0000100112233 /* ColorPaletteTests.swift */; };
 		9FAB01302CE0000100112233 /* ClickSoundSettingsTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9FAB00302CE0000100112233 /* ClickSoundSettingsTests.swift */; };
@@ -195,50 +158,60 @@
 		9FAB01342CE0000100112233 /* TunerInputDeviceResolverTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9FAB00342CE0000100112233 /* TunerInputDeviceResolverTests.swift */; };
 		9FAB01352CE0000100112233 /* TunerInputLogicTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9FAB00352CE0000100112233 /* TunerInputLogicTests.swift */; };
 		9FAB01362CE0000100112233 /* TunerInputServiceTestDoubles.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9FAB00362CE0000100112233 /* TunerInputServiceTestDoubles.swift */; };
-		9FAB01082CE0000100112233 /* ClickRenderStateTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9FAB00082CE0000100112233 /* ClickRenderStateTests.swift */; };
-		9FAB010A2CE0000100112233 /* TempoGridCalculatorTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9FAB000A2CE0000100112233 /* TempoGridCalculatorTests.swift */; };
-		9FAB010B2CE0000100112233 /* BeatGridAndTempoMapTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9FAB000B2CE0000100112233 /* BeatGridAndTempoMapTests.swift */; };
-		9FBD01022F00000100112233 /* TransportPositionDisplayTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9FBD00022F00000100112233 /* TransportPositionDisplayTests.swift */; };
-		9FAB010C2CE0000100112233 /* NotationPrimitivesTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9FAB000C2CE0000100112233 /* NotationPrimitivesTests.swift */; };
-		9FAB010D2CE0000100112233 /* NotationMusicXMLTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9FAB000D2CE0000100112233 /* NotationMusicXMLTests.swift */; };
-		9FC101012F30000100112233 /* NotationTieTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9FC100012F30000100112233 /* NotationTieTests.swift */; };
-		9FAB01402CE0000100112233 /* NotationMusicXMLChordParserTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9FAB00402CE0000100112233 /* NotationMusicXMLChordParserTests.swift */; };
-		9FAB01472CE0000100112233 /* NotationMusicXMLRestExportTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9FAB00472CE0000100112233 /* NotationMusicXMLRestExportTests.swift */; };
-		9FAB01522CE0000100112233 /* NotationMusicXMLErrorTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9FAB00522CE0000100112233 /* NotationMusicXMLErrorTests.swift */; };
-		9FAB010E2CE0000100112233 /* NotationKeySignatureTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9FAB000E2CE0000100112233 /* NotationKeySignatureTests.swift */; };
-		9FAB010F2CE0000100112233 /* NotationAttributeDisplayTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9FAB000F2CE0000100112233 /* NotationAttributeDisplayTests.swift */; };
-		9FAB01102CE0000100112233 /* NotationRegionLabelTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9FAB00102CE0000100112233 /* NotationRegionLabelTests.swift */; };
-		9FAB01112CE0000100112233 /* NotationVisibleMeasureFitterTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9FAB00112CE0000100112233 /* NotationVisibleMeasureFitterTests.swift */; };
-		9FAB01122CE0000100112233 /* NotationScoreStateTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9FAB00122CE0000100112233 /* NotationScoreStateTests.swift */; };
-		9FAB01132CE0000100112233 /* NotationHarmonyPlacementTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9FAB00132CE0000100112233 /* NotationHarmonyPlacementTests.swift */; };
-		9FAB01142CE0000100112233 /* NotationMeasureTimingTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9FAB00142CE0000100112233 /* NotationMeasureTimingTests.swift */; };
-		9FAB01152CE0000100112233 /* NotationViewportTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9FAB00152CE0000100112233 /* NotationViewportTests.swift */; };
-		9FAB01462CE0000100112233 /* NotationViewportTempoMapTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9FAB00462CE0000100112233 /* NotationViewportTempoMapTests.swift */; };
-		9FAB01162CE0000100112233 /* NotationMeasureGeometryTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9FAB00162CE0000100112233 /* NotationMeasureGeometryTests.swift */; };
-		9FAB01432CE0000100112233 /* NotationAttributeGeometryTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9FAB00432CE0000100112233 /* NotationAttributeGeometryTests.swift */; };
-		9FAB01612CE0000100112233 /* NotationAttributeStaffInsetTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9FAB00612CE0000100112233 /* NotationAttributeStaffInsetTests.swift */; };
+		9FAB01372CE0000100112233 /* TimelineViewportLogicTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9FAB00372CE0000100112233 /* TimelineViewportLogicTests.swift */; };
+		9FAB01382CE0000100112233 /* AppHotkeyTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9FAB00382CE0000100112233 /* AppHotkeyTests.swift */; };
+		9FAB01392CE0000100112233 /* ProjectArtifactStoreTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9FAB00392CE0000100112233 /* ProjectArtifactStoreTests.swift */; };
+		9FAB013A2CE0000100112233 /* AppHotkeyEventFilterTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9FAB003A2CE0000100112233 /* AppHotkeyEventFilterTests.swift */; };
+		9FAB013B2CE0000100112233 /* TunerInputServiceNoteHoldTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9FAB003B2CE0000100112233 /* TunerInputServiceNoteHoldTests.swift */; };
+		9FAB013C2CE0000100112233 /* StemJobWorkflowTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9FAB003C2CE0000100112233 /* StemJobWorkflowTests.swift */; };
+		9FAB013D2CE0000100112233 /* ViewModelNotationClipboardTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9FAB003D2CE0000100112233 /* ViewModelNotationClipboardTests.swift */; };
+		9FAB013E2CE0000100112233 /* TunerInputServiceSignalTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9FAB003E2CE0000100112233 /* TunerInputServiceSignalTests.swift */; };
 		9FAB013F2CE0000100112233 /* NotationFallbackGeometryTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9FAB003F2CE0000100112233 /* NotationFallbackGeometryTests.swift */; };
-		9FAB01172CE0000100112233 /* NotationSelectionOverlayLayoutTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9FAB00172CE0000100112233 /* NotationSelectionOverlayLayoutTests.swift */; };
-		9FAB01182CE0000100112233 /* NotationSlashBeatLayoutTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9FAB00182CE0000100112233 /* NotationSlashBeatLayoutTests.swift */; };
-		9FAB01192CE0000100112233 /* NotationHarmonyLabelLayoutTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9FAB00192CE0000100112233 /* NotationHarmonyLabelLayoutTests.swift */; };
-		9FAB011A2CE0000100112233 /* NotationAnchorLayoutTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9FAB001A2CE0000100112233 /* NotationAnchorLayoutTests.swift */; };
-		9FAB011B2CE0000100112233 /* NotationRestLayoutTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9FAB001B2CE0000100112233 /* NotationRestLayoutTests.swift */; };
-		9FAB011C2CE0000100112233 /* NotationSystemMeasureNumberLayoutTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9FAB001C2CE0000100112233 /* NotationSystemMeasureNumberLayoutTests.swift */; };
-		9FAB011D2CE0000100112233 /* NotationRegionLabelLayoutTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9FAB001D2CE0000100112233 /* NotationRegionLabelLayoutTests.swift */; };
-		9FAB011E2CE0000100112233 /* NotationTrackLayoutItemsTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9FAB001E2CE0000100112233 /* NotationTrackLayoutItemsTests.swift */; };
-		9FBE01052F70000100112233 /* NotationBeamGroupingTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9FBE00052F70000100112233 /* NotationBeamGroupingTests.swift */; };
-		9FBE01062F70000100112233 /* NotationBeamStemDirectionTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9FBE00062F70000100112233 /* NotationBeamStemDirectionTests.swift */; };
-		9FBE01072F70000100112233 /* NotationBeamGeometryTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9FBE00072F70000100112233 /* NotationBeamGeometryTests.swift */; };
-		9FAD01122F40000100112233 /* MIDIPianoRollTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9FAD00122F40000100112233 /* MIDIPianoRollTests.swift */; };
+		9FAB01402CE0000100112233 /* NotationMusicXMLChordParserTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9FAB00402CE0000100112233 /* NotationMusicXMLChordParserTests.swift */; };
+		9FAB01412CE0000100112233 /* ProjectPersistenceCoordinatorArtifactTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9FAB00412CE0000100112233 /* ProjectPersistenceCoordinatorArtifactTests.swift */; };
+		9FAB01422CE0000100112233 /* TimecodedNoteColorTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9FAB00422CE0000100112233 /* TimecodedNoteColorTests.swift */; };
+		9FAB01432CE0000100112233 /* NotationAttributeGeometryTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9FAB00432CE0000100112233 /* NotationAttributeGeometryTests.swift */; };
+		9FAB01442CE0000100112233 /* ViewModelTimelineRangePersistenceTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9FAB00442CE0000100112233 /* ViewModelTimelineRangePersistenceTests.swift */; };
+		9FAB01452CE0000100112233 /* AppHotkeyNotationEventFilterTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9FAB00452CE0000100112233 /* AppHotkeyNotationEventFilterTests.swift */; };
+		9FAB01462CE0000100112233 /* NotationViewportTempoMapTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9FAB00462CE0000100112233 /* NotationViewportTempoMapTests.swift */; };
+		9FAB01472CE0000100112233 /* NotationMusicXMLRestExportTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9FAB00472CE0000100112233 /* NotationMusicXMLRestExportTests.swift */; };
+		9FAB01482CE0000100112233 /* ViewModelRegionActivationTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9FAB00482CE0000100112233 /* ViewModelRegionActivationTests.swift */; };
+		9FAB01492CE0000100112233 /* StemWorkflowPersistenceTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9FAB00492CE0000100112233 /* StemWorkflowPersistenceTests.swift */; };
+		9FAB014A2CE0000100112233 /* MediaImportLogicTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9FAB004A2CE0000100112233 /* MediaImportLogicTests.swift */; };
+		9FAB014B2CE0000100112233 /* StemBackendResolverTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9FAB004B2CE0000100112233 /* StemBackendResolverTests.swift */; };
+		9FAB014C2CE0000100112233 /* ViewModelNotationPasteTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9FAB004C2CE0000100112233 /* ViewModelNotationPasteTests.swift */; };
+		9FAB014D2CE0000100112233 /* AppHotkeyNotationMappingTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9FAB004D2CE0000100112233 /* AppHotkeyNotationMappingTests.swift */; };
+		9FAB014E2CE0000100112233 /* ViewModelNotationExportTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9FAB004E2CE0000100112233 /* ViewModelNotationExportTests.swift */; };
+		9FAB014F2CE0000100112233 /* TunerInputServiceAnalysisTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9FAB004F2CE0000100112233 /* TunerInputServiceAnalysisTests.swift */; };
+		9FAB01502CE0000100112233 /* ViewModelVideoWindowProjectRestoreTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9FAB00502CE0000100112233 /* ViewModelVideoWindowProjectRestoreTests.swift */; };
+		9FAB01512CE0000100112233 /* ViewModelNoteEditingTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9FAB00512CE0000100112233 /* ViewModelNoteEditingTests.swift */; };
+		9FAB01522CE0000100112233 /* NotationMusicXMLErrorTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9FAB00522CE0000100112233 /* NotationMusicXMLErrorTests.swift */; };
+		9FAB01532CE0000100112233 /* StemJobInputTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9FAB00532CE0000100112233 /* StemJobInputTests.swift */; };
+		9FAB01542CE0000100112233 /* ViewModelPlaybackTimelineTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9FAB00542CE0000100112233 /* ViewModelPlaybackTimelineTests.swift */; };
+		9FAB01552CE0000100112233 /* ProjectSaveDestinationTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9FAB00552CE0000100112233 /* ProjectSaveDestinationTests.swift */; };
+		9FAB01562CE0000100112233 /* ProjectPersistenceCoordinatorMediaTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9FAB00562CE0000100112233 /* ProjectPersistenceCoordinatorMediaTests.swift */; };
+		9FAB01572CE0000100112233 /* ViewModelStemSeparationCancellationTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9FAB00572CE0000100112233 /* ViewModelStemSeparationCancellationTests.swift */; };
+		9FAB01602CE0000100112233 /* AppHotkeyNotationDurationEventFilterTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9FAB00602CE0000100112233 /* AppHotkeyNotationDurationEventFilterTests.swift */; };
+		9FAB01612CE0000100112233 /* NotationAttributeStaffInsetTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9FAB00612CE0000100112233 /* NotationAttributeStaffInsetTests.swift */; };
+		9FAB01622CE0000100112233 /* ViewModelProjectPlaybackMarkerTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9FAB00622CE0000100112233 /* ViewModelProjectPlaybackMarkerTests.swift */; };
+		9FAB01632CE0000100112233 /* JammValueSliderLogicTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9FAB00632CE0000100112233 /* JammValueSliderLogicTests.swift */; };
+		9FAB01642CE0000100112233 /* ViewModelProjectSavedKeyRestoreTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9FAB00642CE0000100112233 /* ViewModelProjectSavedKeyRestoreTests.swift */; };
+		9FAB01652CE0000100112233 /* ViewModelNotationDurationSelectionTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9FAB00652CE0000100112233 /* ViewModelNotationDurationSelectionTests.swift */; };
+		9FAB01662CE0000100112233 /* TunerInputServiceErrorTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9FAB00662CE0000100112233 /* TunerInputServiceErrorTests.swift */; };
+		9FAB01672CE0000100112233 /* ViewModelNotationRangePasteTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9FAB00672CE0000100112233 /* ViewModelNotationRangePasteTests.swift */; };
+		9FAB01682CE0000100112233 /* ProjectStateNormalizerTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9FAB00682CE0000100112233 /* ProjectStateNormalizerTests.swift */; };
 		9FAC01012CF0000100112233 /* ProjectEditableState.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9FAC00012CF0000100112233 /* ProjectEditableState.swift */; };
+		9FAD01012F40000100112233 /* MIDIPianoRollView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9FAD00012F40000100112233 /* MIDIPianoRollView.swift */; };
+		9FAD01022F40000100112233 /* NotationNoteEditPlanner.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9FAD00022F40000100112233 /* NotationNoteEditPlanner.swift */; };
+		9FAD01122F40000100112233 /* MIDIPianoRollTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9FAD00122F40000100112233 /* MIDIPianoRollTests.swift */; };
 		9FAE01012D01000100112233 /* VideoAudioExtractionService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9FAE00012D01000100112233 /* VideoAudioExtractionService.swift */; };
+		9FAE01012F10000100112233 /* NotationNotePlacementResolver.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9FAE00012F10000100112233 /* NotationNotePlacementResolver.swift */; };
 		9FAE01022D01000100112233 /* VideoFollowerController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9FAE00022D01000100112233 /* VideoFollowerController.swift */; };
+		9FAE01022F10000100112233 /* NotationNoteAuditioner.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9FAE00022F10000100112233 /* NotationNoteAuditioner.swift */; };
 		9FAF01012D02000100112233 /* JammLabAppDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9FAF00012D02000100112233 /* JammLabAppDelegate.swift */; };
 		9FAF01022D02000100112233 /* WindowCloseGuard.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9FAF00022D02000100112233 /* WindowCloseGuard.swift */; };
 		9FB001012D06000100112233 /* AudioDeviceService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9FB001002D06000100112233 /* AudioDeviceService.swift */; };
 		9FB200012D30000100112233 /* AudioPlayerViewModel+Project.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9FB201012D30000100112233 /* AudioPlayerViewModel+Project.swift */; };
-		9FDE01042F60000100112233 /* AudioPlayerViewModel+Analysis.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9FDE00042F60000100112233 /* AudioPlayerViewModel+Analysis.swift */; };
-		9FDE01052F60000100112233 /* AudioPlayerViewModel+Peakform.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9FDE00052F60000100112233 /* AudioPlayerViewModel+Peakform.swift */; };
 		9FB200022D30000100112233 /* AudioPlayerViewModel+Playback.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9FB201022D30000100112233 /* AudioPlayerViewModel+Playback.swift */; };
 		9FB200032D30000100112233 /* AudioPlayerViewModel+Stems.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9FB201032D30000100112233 /* AudioPlayerViewModel+Stems.swift */; };
 		9FB200042D30000100112233 /* AudioPlayerViewModel+Timeline.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9FB201042D30000100112233 /* AudioPlayerViewModel+Timeline.swift */; };
@@ -253,70 +226,90 @@
 		9FB204052D32000100112233 /* PeakformBinaryCache.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9FB204042D32000100112233 /* PeakformBinaryCache.swift */; };
 		9FB205012D33000100112233 /* AppKitControlHelpers.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9FB205002D33000100112233 /* AppKitControlHelpers.swift */; };
 		9FBA01012D40000100112233 /* PitchDetection.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9FBA00012D40000100112233 /* PitchDetection.swift */; };
-		9FCB01012D80000100112233 /* AudioSampleConverter.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9FCB00012D80000100112233 /* AudioSampleConverter.swift */; };
 		9FBA01022D40000100112233 /* TrackPitchAnalyzer.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9FBA00022D40000100112233 /* TrackPitchAnalyzer.swift */; };
 		9FBA01032D40000100112233 /* TunerInputService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9FBA00032D40000100112233 /* TunerInputService.swift */; };
 		9FBA01042D40000100112233 /* TunerView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9FBA00042D40000100112233 /* TunerView.swift */; };
 		9FBA01052D40000100112233 /* PitchDetectionTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9FBA00052D40000100112233 /* PitchDetectionTests.swift */; };
 		9FBA01062D40000100112233 /* AudioSampleConverterTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9FBA00062D40000100112233 /* AudioSampleConverterTests.swift */; };
+		9FBD01012F00000100112233 /* TransportPositionDisplay.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9FBD00012F00000100112233 /* TransportPositionDisplay.swift */; };
+		9FBD01022F00000100112233 /* TransportPositionDisplayTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9FBD00022F00000100112233 /* TransportPositionDisplayTests.swift */; };
+		9FBE01012F70000100112233 /* NotationBeamLayout.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9FBE00012F70000100112233 /* NotationBeamLayout.swift */; };
+		9FBE01032F70000100112233 /* NotationBeamGrouping.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9FBE00032F70000100112233 /* NotationBeamGrouping.swift */; };
+		9FBE01042F70000100112233 /* NotationBeamGeometry.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9FBE00042F70000100112233 /* NotationBeamGeometry.swift */; };
+		9FBE01052F70000100112233 /* NotationBeamGroupingTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9FBE00052F70000100112233 /* NotationBeamGroupingTests.swift */; };
+		9FBE01062F70000100112233 /* NotationBeamStemDirectionTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9FBE00062F70000100112233 /* NotationBeamStemDirectionTests.swift */; };
+		9FBE01072F70000100112233 /* NotationBeamGeometryTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9FBE00072F70000100112233 /* NotationBeamGeometryTests.swift */; };
+		9FC001012F30000100112233 /* NotationTieService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9FC000012F30000100112233 /* NotationTieService.swift */; };
+		9FC101012F30000100112233 /* NotationTieTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9FC100012F30000100112233 /* NotationTieTests.swift */; };
+		9FCB01012D80000100112233 /* AudioSampleConverter.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9FCB00012D80000100112233 /* AudioSampleConverter.swift */; };
+		9FCB01022D80000100112233 /* CompactValuePicker.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9FCB00022D80000100112233 /* CompactValuePicker.swift */; };
+		9FCB01032D80000100112233 /* AppLetterToggleButton.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9FCB00032D80000100112233 /* AppLetterToggleButton.swift */; };
+		9FCB01042D80000100112233 /* JammModeToggleButton.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9FCB00042D80000100112233 /* JammModeToggleButton.swift */; };
+		9FCB01052D80000100112233 /* AppPopoverDismissModifier.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9FCB00052D80000100112233 /* AppPopoverDismissModifier.swift */; };
+		9FCB01062D80000100112233 /* NotationMeasureLayout.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9FCB00062D80000100112233 /* NotationMeasureLayout.swift */; };
+		9FCB01072D80000100112233 /* NotationHarmonyInlineTextField.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9FCB00072D80000100112233 /* NotationHarmonyInlineTextField.swift */; };
+		9FCB01082D80000100112233 /* TransportButton.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9FCB00082D80000100112233 /* TransportButton.swift */; };
+		9FCB01092D80000100112233 /* ClickToolbarButton.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9FCB00092D80000100112233 /* ClickToolbarButton.swift */; };
+		9FCB010A2D80000100112233 /* BeatOneToolbarButton.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9FCB000A2D80000100112233 /* BeatOneToolbarButton.swift */; };
+		9FCB010B2D80000100112233 /* StemSeparationToolbarButton.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9FCB000B2D80000100112233 /* StemSeparationToolbarButton.swift */; };
+		9FCD01012D50000100112233 /* PerformanceBenchmarkTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9FCD00012D50000100112233 /* PerformanceBenchmarkTests.swift */; };
+		9FCD01022D50000100112233 /* TestSupport.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9F8B00072C10000100112233 /* TestSupport.swift */; };
 		9FCE01012F20000100112233 /* MultiTrackAudioPlayerConversionTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9FCE00012F20000100112233 /* MultiTrackAudioPlayerConversionTests.swift */; };
 		9FCE01022F20000100112233 /* NotationDurationEditor.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9FCE00022F20000100112233 /* NotationDurationEditor.swift */; };
 		9FCE01032F20000100112233 /* NotationDurationEditorTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9FCE00032F20000100112233 /* NotationDurationEditorTests.swift */; };
 		9FD001012D20000100112233 /* ControlHelpText.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9FD001002D20000100112233 /* ControlHelpText.swift */; };
-		9F7001012F80000100112233 /* StemTranscriptionModels.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9F7000012F80000100112233 /* StemTranscriptionModels.swift */; };
-		9F7001022F80000100112233 /* StemTranscriptionService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9F7000022F80000100112233 /* StemTranscriptionService.swift */; };
-		9F7001032F80000100112233 /* StemTranscriptionNotationMapper.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9F7000032F80000100112233 /* StemTranscriptionNotationMapper.swift */; };
-		9F7001042F80000100112233 /* StemTranscriptionMIDIExporter.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9F7000042F80000100112233 /* StemTranscriptionMIDIExporter.swift */; };
-		9F7001052F80000100112233 /* AudioPlayerViewModel+StemTranscription.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9F7000052F80000100112233 /* AudioPlayerViewModel+StemTranscription.swift */; };
-		9F7001102F80000100112233 /* BasicPitchTranscriptionEngine.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 9F7000102F80000100112233 /* BasicPitchTranscriptionEngine.cpp */; };
-		9F7001112F80000100112233 /* BasicPitch.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 9F7000112F80000100112233 /* BasicPitch.cpp */; };
-		9F7001122F80000100112233 /* BasicPitchCNN.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 9F7000122F80000100112233 /* BasicPitchCNN.cpp */; };
-		9F7001132F80000100112233 /* Features.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 9F7000132F80000100112233 /* Features.cpp */; };
-		9F7001142F80000100112233 /* Notes.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 9F7000142F80000100112233 /* Notes.cpp */; };
-		9F7001152F80000100112233 /* JMBasicPitchBridge.mm in Sources */ = {isa = PBXBuildFile; fileRef = 9F7000152F80000100112233 /* JMBasicPitchBridge.mm */; };
-		9F7001162F80000100112233 /* libonnxruntime.a in Frameworks */ = {isa = PBXBuildFile; fileRef = 9F7000162F80000100112233 /* libonnxruntime.a */; };
-		9F7001172F80000100112233 /* BasicPitchModel in Resources */ = {isa = PBXBuildFile; fileRef = 9F7000172F80000100112233 /* BasicPitchModel */; };
-		9F7001212F80000100112233 /* ThirdPartyNotices in Resources */ = {isa = PBXBuildFile; fileRef = 9F7000212F80000100112233 /* ThirdPartyNotices */; };
-		9F7001222F80000100112233 /* StemTranscriptionTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9F7000222F80000100112233 /* StemTranscriptionTests.swift */; };
-		9F7001232F80000100112233 /* BasicPitchNativeTests.mm in Sources */ = {isa = PBXBuildFile; fileRef = 9F7000232F80000100112233 /* BasicPitchNativeTests.mm */; };
-		9F7001242F80000100112233 /* StemTranscriptionPerformanceTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9F7000242F80000100112233 /* StemTranscriptionPerformanceTests.swift */; };
-		D0512BF7CD1C5D6801BECD82 /* MusicStructure.swift in Sources */ = {isa = PBXBuildFile; fileRef = DDAAF28B9EED9B755D6295CC /* MusicStructure.swift */; };
-		53A0F5641A8AFB3538E9EEBB /* MusicStructureValidation.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4AAB9583B09B4BA62C0C765D /* MusicStructureValidation.swift */; };
-		2EADF79E618702358230F58F /* StructureAnalysisResultImporter.swift in Sources */ = {isa = PBXBuildFile; fileRef = 69D51DC26DA9ECF6F2AE3D50 /* StructureAnalysisResultImporter.swift */; };
-		43CB74F4DB9CACE2074FA965 /* StructureAudioIdentity.swift in Sources */ = {isa = PBXBuildFile; fileRef = ABD65A4E872F93BFFE1BC19C /* StructureAudioIdentity.swift */; };
-		67502B51E3ADAD5C39FE520F /* AudioPlayerViewModel+MusicStructure.swift in Sources */ = {isa = PBXBuildFile; fileRef = FA0579D5931FEF80BDFFFE6B /* AudioPlayerViewModel+MusicStructure.swift */; };
+		9FD100012E00000100112233 /* NotationTrackLayoutItems.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9FD100002E00000100112233 /* NotationTrackLayoutItems.swift */; };
+		9FDD01012D60000100112233 /* TimelineContextMenus.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9FDD00012D60000100112233 /* TimelineContextMenus.swift */; };
+		9FDD01022D60000100112233 /* TimelineScrollCaptureView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9FDD00022D60000100112233 /* TimelineScrollCaptureView.swift */; };
+		9FDD01032D60000100112233 /* RegionInteractionOverlay.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9FDD00032D60000100112233 /* RegionInteractionOverlay.swift */; };
+		9FDD01042D60000100112233 /* NoteColorPresentation.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9FDD00042D60000100112233 /* NoteColorPresentation.swift */; };
+		9FDD01052D60000100112233 /* SettingsSections.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9FDD00052D60000100112233 /* SettingsSections.swift */; };
+		9FDD01062D60000100112233 /* SettingsContentViews.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9FDD00062D60000100112233 /* SettingsContentViews.swift */; };
+		9FDE01012F60000100112233 /* ViewModelBackgroundWorkCancellationTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9FDE00012F60000100112233 /* ViewModelBackgroundWorkCancellationTests.swift */; };
+		9FDE01022F60000100112233 /* MIDIPianoRollLayout.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9FDE00022F60000100112233 /* MIDIPianoRollLayout.swift */; };
+		9FDE01032F60000100112233 /* AppControlButton.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9FDE00032F60000100112233 /* AppControlButton.swift */; };
+		9FDE01042F60000100112233 /* AudioPlayerViewModel+Analysis.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9FDE00042F60000100112233 /* AudioPlayerViewModel+Analysis.swift */; };
+		9FDE01052F60000100112233 /* AudioPlayerViewModel+Peakform.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9FDE00052F60000100112233 /* AudioPlayerViewModel+Peakform.swift */; };
+		9FEA01012D70000100112233 /* NotationScoreModels.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9FEA00012D70000100112233 /* NotationScoreModels.swift */; };
+		9FEA01022D70000100112233 /* NotationViewportState.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9FEA00022D70000100112233 /* NotationViewportState.swift */; };
+		9FEA01032D70000100112233 /* NotationViewportFactory.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9FEA00032D70000100112233 /* NotationViewportFactory.swift */; };
+		9FEA01042D70000100112233 /* NotationTrackView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9FEA00042D70000100112233 /* NotationTrackView.swift */; };
+		9FEA01052D70000100112233 /* NotationVisibleMeasureFitter.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9FEA00052D70000100112233 /* NotationVisibleMeasureFitter.swift */; };
+		9FEA01062D70000100112233 /* ProjectKeySelection.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9FEA00062D70000100112233 /* ProjectKeySelection.swift */; };
+		9FEC01012D71000100112233 /* NotationWindowView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9FEC00012D71000100112233 /* NotationWindowView.swift */; };
+		9FEC01022D71000100112233 /* NotationWindowScoreLayout.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9FEC00022D71000100112233 /* NotationWindowScoreLayout.swift */; };
+		9FEE01012D90000100112233 /* NotationExportService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9FEE00012D90000100112233 /* NotationExportService.swift */; };
+		9FEE01022D90000100112233 /* AudioPlayerViewModel+NotationExport.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9FEE00022D90000100112233 /* AudioPlayerViewModel+NotationExport.swift */; };
+		A13A01013000000100112233 /* MusicXMLChordParser.swift in Sources */ = {isa = PBXBuildFile; fileRef = A13A00013000000100112233 /* MusicXMLChordParser.swift */; };
+		A14A01013000000100112233 /* AudioRenderAtomics.c in Sources */ = {isa = PBXBuildFile; fileRef = A14A00013000000100112233 /* AudioRenderAtomics.c */; };
+		A14B01013000000100112233 /* AudioPlaybackPreparation.swift in Sources */ = {isa = PBXBuildFile; fileRef = A14B00013000000100112233 /* AudioPlaybackPreparation.swift */; };
+		A14B01023000000100112233 /* AudioPreparationCard.swift in Sources */ = {isa = PBXBuildFile; fileRef = A14B00023000000100112233 /* AudioPreparationCard.swift */; };
+		A14C01013000000100112233 /* StemHelperProcessSupport.swift in Sources */ = {isa = PBXBuildFile; fileRef = A14C00013000000100112233 /* StemHelperProcessSupport.swift */; };
+		A14D01013000000100112233 /* NotationTrackRenderScene.swift in Sources */ = {isa = PBXBuildFile; fileRef = A14D00013000000100112233 /* NotationTrackRenderScene.swift */; };
+		A14D01023000000100112233 /* NotationEditingPlanners.swift in Sources */ = {isa = PBXBuildFile; fileRef = A14D00023000000100112233 /* NotationEditingPlanners.swift */; };
+		A14D01033000000100112233 /* NotationWindowToolbar.swift in Sources */ = {isa = PBXBuildFile; fileRef = A14D00033000000100112233 /* NotationWindowToolbar.swift */; };
+		A14D01043000000100112233 /* AudioPlayerViewModel+NotationParts.swift in Sources */ = {isa = PBXBuildFile; fileRef = A14D00043000000100112233 /* AudioPlayerViewModel+NotationParts.swift */; };
+		A14D01053000000100112233 /* NotationTrackInteractionModels.swift in Sources */ = {isa = PBXBuildFile; fileRef = A14D00053000000100112233 /* NotationTrackInteractionModels.swift */; };
+		A15A01013000000100112233 /* AppUpdateModels.swift in Sources */ = {isa = PBXBuildFile; fileRef = A15A00013000000100112233 /* AppUpdateModels.swift */; };
+		A15A01023000000100112233 /* GitHubLatestReleaseClient.swift in Sources */ = {isa = PBXBuildFile; fileRef = A15A00023000000100112233 /* GitHubLatestReleaseClient.swift */; };
+		A15A01033000000100112233 /* AppUpdateCoordinator.swift in Sources */ = {isa = PBXBuildFile; fileRef = A15A00033000000100112233 /* AppUpdateCoordinator.swift */; };
+		A15A01043000000100112233 /* UpdateAvailableView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A15A00043000000100112233 /* UpdateAvailableView.swift */; };
+		A15A01053000000100112233 /* AppUpdateCheckerTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = A15A00053000000100112233 /* AppUpdateCheckerTests.swift */; };
 		A757790F81AEBCED062F50F0 /* MusicStructureDomainTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = F57BBC00D46FF68B4248E5CA /* MusicStructureDomainTests.swift */; };
-		420B0CDF59CDBA24B59CB372 /* StructureAnalysisImporterTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 31D47F6FE8C57033F9156CDA /* StructureAnalysisImporterTests.swift */; };
-		6E1B5942CEA32AA004E50A3F /* MusicStructurePersistenceTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = F355F57AC35464A88D064666 /* MusicStructurePersistenceTests.swift */; };
-		224E5925E3050B95FCC3F30B /* ViewModelMusicStructureTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 66BE3DD38C05B2F8BF94FC14 /* ViewModelMusicStructureTests.swift */; };
-		F8B61B9CE5EAC3A32397D9BB /* Fixtures in Resources */ = {isa = PBXBuildFile; fileRef = 1B4EB0DA44EB4A2185CC1737 /* Fixtures */; };
-		21976E8465B03A3B9995BE04 /* MusicStructureRegions.swift in Sources */ = {isa = PBXBuildFile; fileRef = 813C8337653A893676283C91 /* MusicStructureRegions.swift */; };
+		B5ED6F7189F6497BBA9A6612 /* AudioPlayerViewModel+StructureRhythm.swift in Sources */ = {isa = PBXBuildFile; fileRef = FD0C925884A4402F9708AC02 /* AudioPlayerViewModel+StructureRhythm.swift */; };
 		B81702C2BDD03C4322E3872D /* StructureAnalysisDocumentService.swift in Sources */ = {isa = PBXBuildFile; fileRef = F673D54102048B6511D84BEA /* StructureAnalysisDocumentService.swift */; };
+		B85775C1BA384915918EDB34 /* AudioPlayerViewModel+StructureEditing.swift in Sources */ = {isa = PBXBuildFile; fileRef = 06DD01DE546649F3A783A6B9 /* AudioPlayerViewModel+StructureEditing.swift */; };
+		CC6B5DFEE5AA44E19EB58A08 /* StructureRegionEditor.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1AB161C6BCA44B2B887C52D /* StructureRegionEditor.swift */; };
+		D0512BF7CD1C5D6801BECD82 /* MusicStructure.swift in Sources */ = {isa = PBXBuildFile; fileRef = DDAAF28B9EED9B755D6295CC /* MusicStructure.swift */; };
 		D2D807CCB503A15025CD4B98 /* MusicStructureRegionsTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3FD1E9CCB929C38A9221EB08 /* MusicStructureRegionsTests.swift */; };
-		5EA3853DDCAC0587DC7FE9B7 /* ViewModelStructureRegionsTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = BDFC58B1618FC2E3BF38A5B2 /* ViewModelStructureRegionsTests.swift */; };
-		12A1793877824F84A1A8B319 /* StructureAnalysisService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8941F072A89642AABFD45D0D; };
-		00484A2329EE40D58D8F1003 /* AudioPlayerViewModel+StructureAnalysis.swift in Sources */ = {isa = PBXBuildFile; fileRef = D1C59DB231BD4AA2ACA661E3; };
-		EF6BDBB1498B4CE68CD3E7A9 /* StructureAnalysisWorkerTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = EC857AA50F7949FBB182BF48; };
-		338F473842474D0CBF2C7FA0 /* MusicStructureBoundaryRefinement.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1C31F82C72AC440BBD702E3C; };
-		D50FF2C200544B3591E4AD0A /* MusicStructureBoundaryRefinementTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = FBB1D64D43EB4170823B4A84; };
-		B5ED6F7189F6497BBA9A6612 /* AudioPlayerViewModel+StructureRhythm.swift in Sources */ = {isa = PBXBuildFile; fileRef = FD0C925884A4402F9708AC02; };
-		F3145D5C19A3416A98755371 /* StructureRhythmTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = D43E1864FE2E4896A3F001C0; };
-		4CB6C822C2144308A3EB456C /* StructureGroupingTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = FB2FA8B91FF941AAA271C7D7; };
-		2547A47579BD48649E8819E0 /* MusicStructureEditing.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2F0E283405294DFE97DC293D; };
-		B85775C1BA384915918EDB34 /* AudioPlayerViewModel+StructureEditing.swift in Sources */ = {isa = PBXBuildFile; fileRef = 06DD01DE546649F3A783A6B9; };
-		CC6B5DFEE5AA44E19EB58A08 /* StructureRegionEditor.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1AB161C6BCA44B2B887C52D; };
-		590FFAB112D3435BAE0542AD /* MusicStructureEditingTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 462FEA219A98430EB452B7D2; };
+		D50FF2C200544B3591E4AD0A /* MusicStructureBoundaryRefinementTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = FBB1D64D43EB4170823B4A84 /* MusicStructureBoundaryRefinementTests.swift */; };
+		EF6BDBB1498B4CE68CD3E7A9 /* StructureAnalysisWorkerTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = EC857AA50F7949FBB182BF48 /* StructureAnalysisWorkerTests.swift */; };
+		F3145D5C19A3416A98755371 /* StructureRhythmTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = D43E1864FE2E4896A3F001C0 /* StructureRhythmTests.swift */; };
+		F8B61B9CE5EAC3A32397D9BB /* Fixtures in Resources */ = {isa = PBXBuildFile; fileRef = 1B4EB0DA44EB4A2185CC1737 /* Fixtures */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
 		9F8B08012C10000100112233 /* PBXContainerItemProxy */ = {
-			isa = PBXContainerItemProxy;
-			containerPortal = 9F8A05012C00000100112233 /* Project object */;
-			proxyType = 1;
-			remoteGlobalIDString = 9F8A04012C00000100112233;
-			remoteInfo = JammLab;
-		};
-		9FCD08012D50000100112233 /* PBXContainerItemProxy */ = {
 			isa = PBXContainerItemProxy;
 			containerPortal = 9F8A05012C00000100112233 /* Project object */;
 			proxyType = 1;
@@ -329,6 +322,13 @@
 			proxyType = 1;
 			remoteGlobalIDString = 9F8E04012C40000100112233;
 			remoteInfo = JammLabStemHelper;
+		};
+		9FCD08012D50000100112233 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 9F8A05012C00000100112233 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 9F8A04012C00000100112233;
+			remoteInfo = JammLab;
 		};
 /* End PBXContainerItemProxy section */
 
@@ -347,6 +347,49 @@
 /* End PBXCopyFilesBuildPhase section */
 
 /* Begin PBXFileReference section */
+		06DD01DE546649F3A783A6B9 /* AudioPlayerViewModel+StructureEditing.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "AudioPlayerViewModel+StructureEditing.swift"; sourceTree = "<group>"; };
+		1B4EB0DA44EB4A2185CC1737 /* Fixtures */ = {isa = PBXFileReference; lastKnownFileType = folder; path = Fixtures; sourceTree = "<group>"; };
+		1C31F82C72AC440BBD702E3C /* MusicStructureBoundaryRefinement.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MusicStructureBoundaryRefinement.swift; sourceTree = "<group>"; };
+		2F0E283405294DFE97DC293D /* MusicStructureEditing.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MusicStructureEditing.swift; sourceTree = "<group>"; };
+		31D47F6FE8C57033F9156CDA /* StructureAnalysisImporterTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StructureAnalysisImporterTests.swift; sourceTree = "<group>"; };
+		3FD1E9CCB929C38A9221EB08 /* MusicStructureRegionsTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MusicStructureRegionsTests.swift; sourceTree = "<group>"; };
+		462FEA219A98430EB452B7D2 /* MusicStructureEditingTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MusicStructureEditingTests.swift; sourceTree = "<group>"; };
+		4AAB9583B09B4BA62C0C765D /* MusicStructureValidation.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MusicStructureValidation.swift; sourceTree = "<group>"; };
+		66BE3DD38C05B2F8BF94FC14 /* ViewModelMusicStructureTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ViewModelMusicStructureTests.swift; sourceTree = "<group>"; };
+		69D51DC26DA9ECF6F2AE3D50 /* StructureAnalysisResultImporter.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StructureAnalysisResultImporter.swift; sourceTree = "<group>"; };
+		813C8337653A893676283C91 /* MusicStructureRegions.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MusicStructureRegions.swift; sourceTree = "<group>"; };
+		8941F072A89642AABFD45D0D /* StructureAnalysisService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StructureAnalysisService.swift; sourceTree = "<group>"; };
+		9F2700012EA0000100112233 /* NotationSMuFL.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NotationSMuFL.swift; sourceTree = "<group>"; };
+		9F2700022EA0000100112233 /* Leland.otf */ = {isa = PBXFileReference; lastKnownFileType = file; path = Leland.otf; sourceTree = "<group>"; };
+		9F2700032EA0000100112233 /* Leland-LICENSE.txt */ = {isa = PBXFileReference; lastKnownFileType = text; path = "Leland-LICENSE.txt"; sourceTree = "<group>"; };
+		9F2700042EA0000100112233 /* Leland-OFL-FAQ.txt */ = {isa = PBXFileReference; lastKnownFileType = text; path = "Leland-OFL-FAQ.txt"; sourceTree = "<group>"; };
+		9F2700052EA0000100112233 /* Leland-README.md */ = {isa = PBXFileReference; lastKnownFileType = net.daringfireball.markdown; path = "Leland-README.md"; sourceTree = "<group>"; };
+		9F7000012F80000100112233 /* StemTranscriptionModels.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StemTranscriptionModels.swift; sourceTree = "<group>"; };
+		9F7000022F80000100112233 /* StemTranscriptionService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StemTranscriptionService.swift; sourceTree = "<group>"; };
+		9F7000032F80000100112233 /* StemTranscriptionNotationMapper.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StemTranscriptionNotationMapper.swift; sourceTree = "<group>"; };
+		9F7000042F80000100112233 /* StemTranscriptionMIDIExporter.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StemTranscriptionMIDIExporter.swift; sourceTree = "<group>"; };
+		9F7000052F80000100112233 /* AudioPlayerViewModel+StemTranscription.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "AudioPlayerViewModel+StemTranscription.swift"; sourceTree = "<group>"; };
+		9F7000102F80000100112233 /* BasicPitchTranscriptionEngine.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = BasicPitchTranscriptionEngine.cpp; sourceTree = "<group>"; };
+		9F7000112F80000100112233 /* BasicPitch.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = BasicPitch.cpp; sourceTree = "<group>"; };
+		9F7000122F80000100112233 /* BasicPitchCNN.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = BasicPitchCNN.cpp; sourceTree = "<group>"; };
+		9F7000132F80000100112233 /* Features.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = Features.cpp; sourceTree = "<group>"; };
+		9F7000142F80000100112233 /* Notes.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = Notes.cpp; sourceTree = "<group>"; };
+		9F7000152F80000100112233 /* JMBasicPitchBridge.mm */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.objcpp; path = JMBasicPitchBridge.mm; sourceTree = "<group>"; };
+		9F7000162F80000100112233 /* ThirdParty/onnxruntime/lib/libonnxruntime.a */ = {isa = PBXFileReference; lastKnownFileType = archive.ar; path = ThirdParty/onnxruntime/lib/libonnxruntime.a; sourceTree = "<group>"; };
+		9F7000172F80000100112233 /* BasicPitchModel */ = {isa = PBXFileReference; lastKnownFileType = folder; path = BasicPitchModel; sourceTree = "<group>"; };
+		9F7000182F80000100112233 /* BasicPitchTranscriptionEngine.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = BasicPitchTranscriptionEngine.h; sourceTree = "<group>"; };
+		9F7000192F80000100112233 /* BasicPitch.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = BasicPitch.h; sourceTree = "<group>"; };
+		9F70001A2F80000100112233 /* BasicPitchCNN.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = BasicPitchCNN.h; sourceTree = "<group>"; };
+		9F70001B2F80000100112233 /* Features.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = Features.h; sourceTree = "<group>"; };
+		9F70001C2F80000100112233 /* Notes.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = Notes.h; sourceTree = "<group>"; };
+		9F70001D2F80000100112233 /* BasicPitchConstants.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = BasicPitchConstants.h; sourceTree = "<group>"; };
+		9F70001E2F80000100112233 /* Utils.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = Utils.h; sourceTree = "<group>"; };
+		9F70001F2F80000100112233 /* JMBasicPitchBridge.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = JMBasicPitchBridge.h; sourceTree = "<group>"; };
+		9F7000202F80000100112233 /* JammLab-Bridging-Header.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = "JammLab-Bridging-Header.h"; sourceTree = "<group>"; };
+		9F7000212F80000100112233 /* ThirdPartyNotices */ = {isa = PBXFileReference; lastKnownFileType = folder; path = ThirdPartyNotices; sourceTree = "<group>"; };
+		9F7000222F80000100112233 /* StemTranscriptionTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StemTranscriptionTests.swift; sourceTree = "<group>"; };
+		9F7000232F80000100112233 /* BasicPitchNativeTests.mm */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.objcpp; path = BasicPitchNativeTests.mm; sourceTree = "<group>"; };
+		9F7000242F80000100112233 /* StemTranscriptionPerformanceTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StemTranscriptionPerformanceTests.swift; sourceTree = "<group>"; };
 		9F8A00012C00000100112233 /* JammLabApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = JammLabApp.swift; sourceTree = "<group>"; };
 		9F8A00022C00000100112233 /* ContentView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ContentView.swift; sourceTree = "<group>"; };
 		9F8A00032C00000100112233 /* AudioPlayerViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AudioPlayerViewModel.swift; sourceTree = "<group>"; };
@@ -370,94 +413,32 @@
 		9F8A00162C00000100112233 /* BeatGridSettings.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BeatGridSettings.swift; sourceTree = "<group>"; };
 		9F8A00172C00000100112233 /* BeatGridCalculator.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BeatGridCalculator.swift; sourceTree = "<group>"; };
 		9F8A00192C00000100112233 /* ProjectArtifactStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProjectArtifactStore.swift; sourceTree = "<group>"; };
-		9FBD00012F00000100112233 /* TransportPositionDisplay.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TransportPositionDisplay.swift; sourceTree = "<group>"; };
-		9F2700012EA0000100112233 /* NotationSMuFL.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NotationSMuFL.swift; sourceTree = "<group>"; };
-		9F2700022EA0000100112233 /* Leland.otf */ = {isa = PBXFileReference; lastKnownFileType = file; path = Leland.otf; sourceTree = "<group>"; };
-		9F2700032EA0000100112233 /* Leland-LICENSE.txt */ = {isa = PBXFileReference; lastKnownFileType = text; path = "Leland-LICENSE.txt"; sourceTree = "<group>"; };
-		9F2700042EA0000100112233 /* Leland-OFL-FAQ.txt */ = {isa = PBXFileReference; lastKnownFileType = text; path = "Leland-OFL-FAQ.txt"; sourceTree = "<group>"; };
-		9F2700052EA0000100112233 /* Leland-README.md */ = {isa = PBXFileReference; lastKnownFileType = net.daringfireball.markdown; path = "Leland-README.md"; sourceTree = "<group>"; };
 		9F8B00012C10000100112233 /* TimelineViewport.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TimelineViewport.swift; sourceTree = "<group>"; };
 		9F8B00022C10000100112233 /* ProjectStateNormalizer.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProjectStateNormalizer.swift; sourceTree = "<group>"; };
 		9F8B00032C10000100112233 /* PeakformTimelineView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PeakformTimelineView.swift; sourceTree = "<group>"; };
 		9F8B00042C10000100112233 /* TimelineTracks.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TimelineTracks.swift; sourceTree = "<group>"; };
 		9F8B00052C10000100112233 /* TimelineInteractionHelpers.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TimelineInteractionHelpers.swift; sourceTree = "<group>"; };
-		9FDD00012D60000100112233 /* TimelineContextMenus.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TimelineContextMenus.swift; sourceTree = "<group>"; };
-		9FDD00022D60000100112233 /* TimelineScrollCaptureView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TimelineScrollCaptureView.swift; sourceTree = "<group>"; };
-		9FDD00032D60000100112233 /* RegionInteractionOverlay.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RegionInteractionOverlay.swift; sourceTree = "<group>"; };
-		9FDD00042D60000100112233 /* NoteColorPresentation.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NoteColorPresentation.swift; sourceTree = "<group>"; };
-		9FDD00052D60000100112233 /* SettingsSections.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsSections.swift; sourceTree = "<group>"; };
-		9FDD00062D60000100112233 /* SettingsContentViews.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsContentViews.swift; sourceTree = "<group>"; };
-		9FEA00012D70000100112233 /* NotationScoreModels.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NotationScoreModels.swift; sourceTree = "<group>"; };
-		9FEA00022D70000100112233 /* NotationViewportState.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NotationViewportState.swift; sourceTree = "<group>"; };
-		9FEA00032D70000100112233 /* NotationViewportFactory.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NotationViewportFactory.swift; sourceTree = "<group>"; };
-		9FEA00042D70000100112233 /* NotationTrackView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NotationTrackView.swift; sourceTree = "<group>"; };
-		9FAD00012F40000100112233 /* MIDIPianoRollView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MIDIPianoRollView.swift; sourceTree = "<group>"; };
-		9FDE00022F60000100112233 /* MIDIPianoRollLayout.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MIDIPianoRollLayout.swift; sourceTree = "<group>"; };
-		9FCB00062D80000100112233 /* NotationMeasureLayout.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NotationMeasureLayout.swift; sourceTree = "<group>"; };
-		9FAE00012F10000100112233 /* NotationNotePlacementResolver.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NotationNotePlacementResolver.swift; sourceTree = "<group>"; };
-		9FC000012F30000100112233 /* NotationTieService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NotationTieService.swift; sourceTree = "<group>"; };
-		9FAD00022F40000100112233 /* NotationNoteEditPlanner.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NotationNoteEditPlanner.swift; sourceTree = "<group>"; };
-		9FAE00022F10000100112233 /* NotationNoteAuditioner.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NotationNoteAuditioner.swift; sourceTree = "<group>"; };
-		9FEA00052D70000100112233 /* NotationVisibleMeasureFitter.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NotationVisibleMeasureFitter.swift; sourceTree = "<group>"; };
-		9FEA00062D70000100112233 /* ProjectKeySelection.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProjectKeySelection.swift; sourceTree = "<group>"; };
-		A13A00013000000100112233 /* MusicXMLChordParser.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MusicXMLChordParser.swift; sourceTree = "<group>"; };
-		9FEE00012D90000100112233 /* NotationExportService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NotationExportService.swift; sourceTree = "<group>"; };
-		9FEE00022D90000100112233 /* AudioPlayerViewModel+NotationExport.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "AudioPlayerViewModel+NotationExport.swift"; sourceTree = "<group>"; };
-		9FD100002E00000100112233 /* NotationTrackLayoutItems.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NotationTrackLayoutItems.swift; sourceTree = "<group>"; };
-		9FBE00012F70000100112233 /* NotationBeamLayout.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NotationBeamLayout.swift; sourceTree = "<group>"; };
-		9FBE00032F70000100112233 /* NotationBeamGrouping.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NotationBeamGrouping.swift; sourceTree = "<group>"; };
-		9FBE00042F70000100112233 /* NotationBeamGeometry.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NotationBeamGeometry.swift; sourceTree = "<group>"; };
-		9FCB00072D80000100112233 /* NotationHarmonyInlineTextField.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NotationHarmonyInlineTextField.swift; sourceTree = "<group>"; };
-		9FEC00012D71000100112233 /* NotationWindowView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NotationWindowView.swift; sourceTree = "<group>"; };
-		9FEC00022D71000100112233 /* NotationWindowScoreLayout.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NotationWindowScoreLayout.swift; sourceTree = "<group>"; };
 		9F8B00062C10000100112233 /* JammLabTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = JammLabTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		9F8B00072C10000100112233 /* TestSupport.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TestSupport.swift; sourceTree = "<group>"; };
-		9FCD00012D50000100112233 /* PerformanceBenchmarkTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PerformanceBenchmarkTests.swift; sourceTree = "<group>"; };
-		9FCD00022D50000100112233 /* JammLabPerformanceTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = JammLabPerformanceTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		9F8C00012C20000100112233 /* AppTheme.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppTheme.swift; sourceTree = "<group>"; };
 		9F8C00022C20000100112233 /* AppPanel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppPanel.swift; sourceTree = "<group>"; };
 		9F8C00032C20000100112233 /* NotationControls.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NotationControls.swift; sourceTree = "<group>"; };
-		9FDE00032F60000100112233 /* AppControlButton.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppControlButton.swift; sourceTree = "<group>"; };
-		9FCB00022D80000100112233 /* CompactValuePicker.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CompactValuePicker.swift; sourceTree = "<group>"; };
-		9FCB00032D80000100112233 /* AppLetterToggleButton.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppLetterToggleButton.swift; sourceTree = "<group>"; };
-		9FCB00042D80000100112233 /* JammModeToggleButton.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = JammModeToggleButton.swift; sourceTree = "<group>"; };
-		9FCB00052D80000100112233 /* AppPopoverDismissModifier.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppPopoverDismissModifier.swift; sourceTree = "<group>"; };
-		9FCB00092D80000100112233 /* ClickToolbarButton.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ClickToolbarButton.swift; sourceTree = "<group>"; };
-		9FCB000A2D80000100112233 /* BeatOneToolbarButton.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BeatOneToolbarButton.swift; sourceTree = "<group>"; };
-		9FCB000B2D80000100112233 /* StemSeparationToolbarButton.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StemSeparationToolbarButton.swift; sourceTree = "<group>"; };
 		9F8C00042C20000100112233 /* AppHotkeyMonitorView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppHotkeyMonitorView.swift; sourceTree = "<group>"; };
 		9F8C00052C20000100112233 /* NoteRowView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NoteRowView.swift; sourceTree = "<group>"; };
 		9F8C00062C20000100112233 /* MainWorkspacePanels.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MainWorkspacePanels.swift; sourceTree = "<group>"; };
 		9F8C00072C20000100112233 /* TransportBarView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TransportBarView.swift; sourceTree = "<group>"; };
 		9F8C00082C20000100112233 /* WindowTitleUpdater.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WindowTitleUpdater.swift; sourceTree = "<group>"; };
 		9F8C00092C20000100112233 /* TopToolbarView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TopToolbarView.swift; sourceTree = "<group>"; };
-		9FCB00082D80000100112233 /* TransportButton.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TransportButton.swift; sourceTree = "<group>"; };
 		9F8D00012C30000100112233 /* StemModels.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StemModels.swift; sourceTree = "<group>"; };
 		9F8D00022C30000100112233 /* StemSeparationService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StemSeparationService.swift; sourceTree = "<group>"; };
 		9F8D00032C30000100112233 /* MultiTrackAudioPlayer.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MultiTrackAudioPlayer.swift; sourceTree = "<group>"; };
 		9F8D00042C30000100112233 /* AudioRenderState.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AudioRenderState.swift; sourceTree = "<group>"; };
 		9F8D00052C30000100112233 /* ClickRenderState.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ClickRenderState.swift; sourceTree = "<group>"; };
-		A14A00013000000100112233 /* AudioRenderAtomics.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; path = AudioRenderAtomics.c; sourceTree = "<group>"; };
-		A14A00023000000100112233 /* AudioRenderAtomics.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = AudioRenderAtomics.h; sourceTree = "<group>"; };
 		9F8E00012C40000100112233 /* StemSeparationJobModels.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StemSeparationJobModels.swift; sourceTree = "<group>"; };
 		9F8E00022C40000100112233 /* JammLabStemHelper */ = {isa = PBXFileReference; explicitFileType = "compiled.mach-o.executable"; includeInIndex = 0; path = JammLabStemHelper; sourceTree = BUILT_PRODUCTS_DIR; };
 		9F8E00032C40000100112233 /* main.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = main.swift; sourceTree = "<group>"; };
-		A14C00013000000100112233 /* StemHelperProcessSupport.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StemHelperProcessSupport.swift; sourceTree = "<group>"; };
-		A14D00013000000100112233 /* NotationTrackRenderScene.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NotationTrackRenderScene.swift; sourceTree = "<group>"; };
-		A14D00023000000100112233 /* NotationEditingPlanners.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NotationEditingPlanners.swift; sourceTree = "<group>"; };
-		A14D00033000000100112233 /* NotationWindowToolbar.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NotationWindowToolbar.swift; sourceTree = "<group>"; };
-		A14D00043000000100112233 /* AudioPlayerViewModel+NotationParts.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "AudioPlayerViewModel+NotationParts.swift"; sourceTree = "<group>"; };
-		A14D00053000000100112233 /* NotationTrackInteractionModels.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NotationTrackInteractionModels.swift; sourceTree = "<group>"; };
-		A15A00013000000100112233 /* AppUpdateModels.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppUpdateModels.swift; sourceTree = "<group>"; };
-		A15A00023000000100112233 /* GitHubLatestReleaseClient.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GitHubLatestReleaseClient.swift; sourceTree = "<group>"; };
-		A15A00033000000100112233 /* AppUpdateCoordinator.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppUpdateCoordinator.swift; sourceTree = "<group>"; };
-		A15A00043000000100112233 /* UpdateAvailableView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UpdateAvailableView.swift; sourceTree = "<group>"; };
-		A15A00053000000100112233 /* AppUpdateCheckerTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppUpdateCheckerTests.swift; sourceTree = "<group>"; };
-		A15A00063000000100112233 /* JammLab.Release.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = JammLab.Release.entitlements; sourceTree = "<group>"; };
 		9F8F00012C50000100112233 /* AppDefaults.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppDefaults.swift; sourceTree = "<group>"; };
 		9F8F00022C50000100112233 /* AudioPlaybackControlling.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AudioPlaybackControlling.swift; sourceTree = "<group>"; };
-		A14B00013000000100112233 /* AudioPlaybackPreparation.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AudioPlaybackPreparation.swift; sourceTree = "<group>"; };
-		A14B00023000000100112233 /* AudioPreparationCard.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AudioPreparationCard.swift; sourceTree = "<group>"; };
 		9F9000012C60000100112233 /* TransportControlsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TransportControlsView.swift; sourceTree = "<group>"; };
 		9F9000032C60000100112233 /* InspectorSidebarView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = InspectorSidebarView.swift; sourceTree = "<group>"; };
 		9F9100012C70000100112233 /* TempoGridCalculator.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TempoGridCalculator.swift; sourceTree = "<group>"; };
@@ -473,60 +454,46 @@
 		9FAB00012CE0000100112233 /* AudioFileImporterDurationTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AudioFileImporterDurationTests.swift; sourceTree = "<group>"; };
 		9FAB00022CE0000100112233 /* PeakformLogicTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PeakformLogicTests.swift; sourceTree = "<group>"; };
 		9FAB00032CE0000100112233 /* TimelineProjectLogicTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TimelineProjectLogicTests.swift; sourceTree = "<group>"; };
-		9FAB00682CE0000100112233 /* ProjectStateNormalizerTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProjectStateNormalizerTests.swift; sourceTree = "<group>"; };
-		9FAB00552CE0000100112233 /* ProjectSaveDestinationTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProjectSaveDestinationTests.swift; sourceTree = "<group>"; };
-		9FAB00422CE0000100112233 /* TimecodedNoteColorTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TimecodedNoteColorTests.swift; sourceTree = "<group>"; };
-		9FAB00372CE0000100112233 /* TimelineViewportLogicTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TimelineViewportLogicTests.swift; sourceTree = "<group>"; };
-		9FAB00382CE0000100112233 /* AppHotkeyTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppHotkeyTests.swift; sourceTree = "<group>"; };
-		9FAB004D2CE0000100112233 /* AppHotkeyNotationMappingTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppHotkeyNotationMappingTests.swift; sourceTree = "<group>"; };
-		9FAB003A2CE0000100112233 /* AppHotkeyEventFilterTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppHotkeyEventFilterTests.swift; sourceTree = "<group>"; };
-		9FAB00452CE0000100112233 /* AppHotkeyNotationEventFilterTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppHotkeyNotationEventFilterTests.swift; sourceTree = "<group>"; };
-		9FAB00602CE0000100112233 /* AppHotkeyNotationDurationEventFilterTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppHotkeyNotationDurationEventFilterTests.swift; sourceTree = "<group>"; };
+		9FAB00052CE0000100112233 /* StemWorkflowLogicTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StemWorkflowLogicTests.swift; sourceTree = "<group>"; };
+		9FAB00062CE0000100112233 /* StemHelperProcessControllerTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StemHelperProcessControllerTests.swift; sourceTree = "<group>"; };
+		9FAB00072CE0000100112233 /* TunerInputServiceTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TunerInputServiceTests.swift; sourceTree = "<group>"; };
+		9FAB00082CE0000100112233 /* ClickRenderStateTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ClickRenderStateTests.swift; sourceTree = "<group>"; };
+		9FAB000A2CE0000100112233 /* TempoGridCalculatorTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TempoGridCalculatorTests.swift; sourceTree = "<group>"; };
+		9FAB000B2CE0000100112233 /* BeatGridAndTempoMapTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BeatGridAndTempoMapTests.swift; sourceTree = "<group>"; };
+		9FAB000C2CE0000100112233 /* NotationPrimitivesTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NotationPrimitivesTests.swift; sourceTree = "<group>"; };
+		9FAB000D2CE0000100112233 /* NotationMusicXMLTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NotationMusicXMLTests.swift; sourceTree = "<group>"; };
+		9FAB000E2CE0000100112233 /* NotationKeySignatureTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NotationKeySignatureTests.swift; sourceTree = "<group>"; };
+		9FAB000F2CE0000100112233 /* NotationAttributeDisplayTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NotationAttributeDisplayTests.swift; sourceTree = "<group>"; };
+		9FAB00102CE0000100112233 /* NotationRegionLabelTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NotationRegionLabelTests.swift; sourceTree = "<group>"; };
+		9FAB00112CE0000100112233 /* NotationVisibleMeasureFitterTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NotationVisibleMeasureFitterTests.swift; sourceTree = "<group>"; };
+		9FAB00122CE0000100112233 /* NotationScoreStateTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NotationScoreStateTests.swift; sourceTree = "<group>"; };
+		9FAB00132CE0000100112233 /* NotationHarmonyPlacementTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NotationHarmonyPlacementTests.swift; sourceTree = "<group>"; };
+		9FAB00142CE0000100112233 /* NotationMeasureTimingTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NotationMeasureTimingTests.swift; sourceTree = "<group>"; };
+		9FAB00152CE0000100112233 /* NotationViewportTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NotationViewportTests.swift; sourceTree = "<group>"; };
+		9FAB00162CE0000100112233 /* NotationMeasureGeometryTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NotationMeasureGeometryTests.swift; sourceTree = "<group>"; };
+		9FAB00172CE0000100112233 /* NotationSelectionOverlayLayoutTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NotationSelectionOverlayLayoutTests.swift; sourceTree = "<group>"; };
+		9FAB00182CE0000100112233 /* NotationSlashBeatLayoutTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NotationSlashBeatLayoutTests.swift; sourceTree = "<group>"; };
+		9FAB00192CE0000100112233 /* NotationHarmonyLabelLayoutTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NotationHarmonyLabelLayoutTests.swift; sourceTree = "<group>"; };
+		9FAB001A2CE0000100112233 /* NotationAnchorLayoutTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NotationAnchorLayoutTests.swift; sourceTree = "<group>"; };
+		9FAB001B2CE0000100112233 /* NotationRestLayoutTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NotationRestLayoutTests.swift; sourceTree = "<group>"; };
+		9FAB001C2CE0000100112233 /* NotationSystemMeasureNumberLayoutTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NotationSystemMeasureNumberLayoutTests.swift; sourceTree = "<group>"; };
+		9FAB001D2CE0000100112233 /* NotationRegionLabelLayoutTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NotationRegionLabelLayoutTests.swift; sourceTree = "<group>"; };
+		9FAB001E2CE0000100112233 /* NotationTrackLayoutItemsTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NotationTrackLayoutItemsTests.swift; sourceTree = "<group>"; };
 		9FAB001F2CE0000100112233 /* ViewModelResetTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ViewModelResetTests.swift; sourceTree = "<group>"; };
-		9FDE00012F60000100112233 /* ViewModelBackgroundWorkCancellationTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ViewModelBackgroundWorkCancellationTests.swift; sourceTree = "<group>"; };
 		9FAB00202CE0000100112233 /* ViewModelPlaybackStateTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ViewModelPlaybackStateTests.swift; sourceTree = "<group>"; };
-		9FAB00542CE0000100112233 /* ViewModelPlaybackTimelineTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ViewModelPlaybackTimelineTests.swift; sourceTree = "<group>"; };
 		9FAB00212CE0000100112233 /* ViewModelStemPlaybackTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ViewModelStemPlaybackTests.swift; sourceTree = "<group>"; };
-		9FAB00572CE0000100112233 /* ViewModelStemSeparationCancellationTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ViewModelStemSeparationCancellationTests.swift; sourceTree = "<group>"; };
 		9FAB00222CE0000100112233 /* ViewModelVideoWindowTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ViewModelVideoWindowTests.swift; sourceTree = "<group>"; };
 		9FAB00232CE0000100112233 /* ViewModelSettingsTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ViewModelSettingsTests.swift; sourceTree = "<group>"; };
 		9FAB00242CE0000100112233 /* ViewModelProjectKeyPersistenceTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ViewModelProjectKeyPersistenceTests.swift; sourceTree = "<group>"; };
-		9FAB00642CE0000100112233 /* ViewModelProjectSavedKeyRestoreTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ViewModelProjectSavedKeyRestoreTests.swift; sourceTree = "<group>"; };
 		9FAB00252CE0000100112233 /* ViewModelProjectRestoreTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ViewModelProjectRestoreTests.swift; sourceTree = "<group>"; };
-		9FAB00622CE0000100112233 /* ViewModelProjectPlaybackMarkerTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ViewModelProjectPlaybackMarkerTests.swift; sourceTree = "<group>"; };
-		9FAB00442CE0000100112233 /* ViewModelTimelineRangePersistenceTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ViewModelTimelineRangePersistenceTests.swift; sourceTree = "<group>"; };
 		9FAB00262CE0000100112233 /* ViewModelEditingStateTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ViewModelEditingStateTests.swift; sourceTree = "<group>"; };
-		9FAB00512CE0000100112233 /* ViewModelNoteEditingTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ViewModelNoteEditingTests.swift; sourceTree = "<group>"; };
 		9FAB00272CE0000100112233 /* ViewModelTempoMapTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ViewModelTempoMapTests.swift; sourceTree = "<group>"; };
 		9FAB00282CE0000100112233 /* ViewModelRegionLoopTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ViewModelRegionLoopTests.swift; sourceTree = "<group>"; };
-		9FAB00482CE0000100112233 /* ViewModelRegionActivationTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ViewModelRegionActivationTests.swift; sourceTree = "<group>"; };
 		9FAB00292CE0000100112233 /* ViewModelNotationSelectionTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ViewModelNotationSelectionTests.swift; sourceTree = "<group>"; };
-		9FAB00652CE0000100112233 /* ViewModelNotationDurationSelectionTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ViewModelNotationDurationSelectionTests.swift; sourceTree = "<group>"; };
-		9FAB004E2CE0000100112233 /* ViewModelNotationExportTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ViewModelNotationExportTests.swift; sourceTree = "<group>"; };
-		9FAB003D2CE0000100112233 /* ViewModelNotationClipboardTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ViewModelNotationClipboardTests.swift; sourceTree = "<group>"; };
-		9FAB004C2CE0000100112233 /* ViewModelNotationPasteTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ViewModelNotationPasteTests.swift; sourceTree = "<group>"; };
-		9FAB00672CE0000100112233 /* ViewModelNotationRangePasteTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ViewModelNotationRangePasteTests.swift; sourceTree = "<group>"; };
 		9FAB002A2CE0000100112233 /* ViewModelNotationTrackCollapseTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ViewModelNotationTrackCollapseTests.swift; sourceTree = "<group>"; };
 		9FAB002B2CE0000100112233 /* ViewModelVideoProjectPersistenceTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ViewModelVideoProjectPersistenceTests.swift; sourceTree = "<group>"; };
-		9FAB00502CE0000100112233 /* ViewModelVideoWindowProjectRestoreTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ViewModelVideoWindowProjectRestoreTests.swift; sourceTree = "<group>"; };
 		9FAB002C2CE0000100112233 /* ViewModelProjectSaveCloseTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ViewModelProjectSaveCloseTests.swift; sourceTree = "<group>"; };
-		9FAB00052CE0000100112233 /* StemWorkflowLogicTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StemWorkflowLogicTests.swift; sourceTree = "<group>"; };
-		9FAB00492CE0000100112233 /* StemWorkflowPersistenceTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StemWorkflowPersistenceTests.swift; sourceTree = "<group>"; };
-		9FAB004A2CE0000100112233 /* MediaImportLogicTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MediaImportLogicTests.swift; sourceTree = "<group>"; };
-		9FAB004B2CE0000100112233 /* StemBackendResolverTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StemBackendResolverTests.swift; sourceTree = "<group>"; };
-		9FAB003C2CE0000100112233 /* StemJobWorkflowTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StemJobWorkflowTests.swift; sourceTree = "<group>"; };
-		9FAB00532CE0000100112233 /* StemJobInputTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StemJobInputTests.swift; sourceTree = "<group>"; };
-		9FAB00392CE0000100112233 /* ProjectArtifactStoreTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProjectArtifactStoreTests.swift; sourceTree = "<group>"; };
-		9FAB00412CE0000100112233 /* ProjectPersistenceCoordinatorArtifactTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProjectPersistenceCoordinatorArtifactTests.swift; sourceTree = "<group>"; };
-		9FAB00562CE0000100112233 /* ProjectPersistenceCoordinatorMediaTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProjectPersistenceCoordinatorMediaTests.swift; sourceTree = "<group>"; };
-		9FAB00062CE0000100112233 /* StemHelperProcessControllerTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StemHelperProcessControllerTests.swift; sourceTree = "<group>"; };
-		9FAB00072CE0000100112233 /* TunerInputServiceTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TunerInputServiceTests.swift; sourceTree = "<group>"; };
-		9FAB00662CE0000100112233 /* TunerInputServiceErrorTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TunerInputServiceErrorTests.swift; sourceTree = "<group>"; };
-		9FAB003E2CE0000100112233 /* TunerInputServiceSignalTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TunerInputServiceSignalTests.swift; sourceTree = "<group>"; };
-		9FAB004F2CE0000100112233 /* TunerInputServiceAnalysisTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TunerInputServiceAnalysisTests.swift; sourceTree = "<group>"; };
-		9FAB003B2CE0000100112233 /* TunerInputServiceNoteHoldTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TunerInputServiceNoteHoldTests.swift; sourceTree = "<group>"; };
 		9FAB002D2CE0000100112233 /* ControlLogicTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ControlLogicTests.swift; sourceTree = "<group>"; };
-		9FAB00632CE0000100112233 /* JammValueSliderLogicTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = JammValueSliderLogicTests.swift; sourceTree = "<group>"; };
 		9FAB002E2CE0000100112233 /* RecentProjectsStoreTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RecentProjectsStoreTests.swift; sourceTree = "<group>"; };
 		9FAB002F2CE0000100112233 /* ColorPaletteTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ColorPaletteTests.swift; sourceTree = "<group>"; };
 		9FAB00302CE0000100112233 /* ClickSoundSettingsTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ClickSoundSettingsTests.swift; sourceTree = "<group>"; };
@@ -536,50 +503,60 @@
 		9FAB00342CE0000100112233 /* TunerInputDeviceResolverTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TunerInputDeviceResolverTests.swift; sourceTree = "<group>"; };
 		9FAB00352CE0000100112233 /* TunerInputLogicTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TunerInputLogicTests.swift; sourceTree = "<group>"; };
 		9FAB00362CE0000100112233 /* TunerInputServiceTestDoubles.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TunerInputServiceTestDoubles.swift; sourceTree = "<group>"; };
-		9FAB00082CE0000100112233 /* ClickRenderStateTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ClickRenderStateTests.swift; sourceTree = "<group>"; };
-		9FAB000A2CE0000100112233 /* TempoGridCalculatorTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TempoGridCalculatorTests.swift; sourceTree = "<group>"; };
-		9FAB000B2CE0000100112233 /* BeatGridAndTempoMapTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BeatGridAndTempoMapTests.swift; sourceTree = "<group>"; };
-		9FBD00022F00000100112233 /* TransportPositionDisplayTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TransportPositionDisplayTests.swift; sourceTree = "<group>"; };
-		9FAB000C2CE0000100112233 /* NotationPrimitivesTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NotationPrimitivesTests.swift; sourceTree = "<group>"; };
-		9FAB000D2CE0000100112233 /* NotationMusicXMLTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NotationMusicXMLTests.swift; sourceTree = "<group>"; };
-		9FC100012F30000100112233 /* NotationTieTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NotationTieTests.swift; sourceTree = "<group>"; };
-		9FAB00402CE0000100112233 /* NotationMusicXMLChordParserTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NotationMusicXMLChordParserTests.swift; sourceTree = "<group>"; };
-		9FAB00472CE0000100112233 /* NotationMusicXMLRestExportTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NotationMusicXMLRestExportTests.swift; sourceTree = "<group>"; };
-		9FAB00522CE0000100112233 /* NotationMusicXMLErrorTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NotationMusicXMLErrorTests.swift; sourceTree = "<group>"; };
-		9FAB000E2CE0000100112233 /* NotationKeySignatureTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NotationKeySignatureTests.swift; sourceTree = "<group>"; };
-		9FAB000F2CE0000100112233 /* NotationAttributeDisplayTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NotationAttributeDisplayTests.swift; sourceTree = "<group>"; };
-		9FAB00102CE0000100112233 /* NotationRegionLabelTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NotationRegionLabelTests.swift; sourceTree = "<group>"; };
-		9FAB00112CE0000100112233 /* NotationVisibleMeasureFitterTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NotationVisibleMeasureFitterTests.swift; sourceTree = "<group>"; };
-		9FAB00122CE0000100112233 /* NotationScoreStateTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NotationScoreStateTests.swift; sourceTree = "<group>"; };
-		9FAB00132CE0000100112233 /* NotationHarmonyPlacementTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NotationHarmonyPlacementTests.swift; sourceTree = "<group>"; };
-		9FAB00142CE0000100112233 /* NotationMeasureTimingTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NotationMeasureTimingTests.swift; sourceTree = "<group>"; };
-		9FAB00152CE0000100112233 /* NotationViewportTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NotationViewportTests.swift; sourceTree = "<group>"; };
-		9FAB00462CE0000100112233 /* NotationViewportTempoMapTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NotationViewportTempoMapTests.swift; sourceTree = "<group>"; };
-		9FAB00162CE0000100112233 /* NotationMeasureGeometryTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NotationMeasureGeometryTests.swift; sourceTree = "<group>"; };
-		9FAB00432CE0000100112233 /* NotationAttributeGeometryTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NotationAttributeGeometryTests.swift; sourceTree = "<group>"; };
-		9FAB00612CE0000100112233 /* NotationAttributeStaffInsetTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NotationAttributeStaffInsetTests.swift; sourceTree = "<group>"; };
+		9FAB00372CE0000100112233 /* TimelineViewportLogicTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TimelineViewportLogicTests.swift; sourceTree = "<group>"; };
+		9FAB00382CE0000100112233 /* AppHotkeyTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppHotkeyTests.swift; sourceTree = "<group>"; };
+		9FAB00392CE0000100112233 /* ProjectArtifactStoreTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProjectArtifactStoreTests.swift; sourceTree = "<group>"; };
+		9FAB003A2CE0000100112233 /* AppHotkeyEventFilterTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppHotkeyEventFilterTests.swift; sourceTree = "<group>"; };
+		9FAB003B2CE0000100112233 /* TunerInputServiceNoteHoldTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TunerInputServiceNoteHoldTests.swift; sourceTree = "<group>"; };
+		9FAB003C2CE0000100112233 /* StemJobWorkflowTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StemJobWorkflowTests.swift; sourceTree = "<group>"; };
+		9FAB003D2CE0000100112233 /* ViewModelNotationClipboardTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ViewModelNotationClipboardTests.swift; sourceTree = "<group>"; };
+		9FAB003E2CE0000100112233 /* TunerInputServiceSignalTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TunerInputServiceSignalTests.swift; sourceTree = "<group>"; };
 		9FAB003F2CE0000100112233 /* NotationFallbackGeometryTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NotationFallbackGeometryTests.swift; sourceTree = "<group>"; };
-		9FAB00172CE0000100112233 /* NotationSelectionOverlayLayoutTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NotationSelectionOverlayLayoutTests.swift; sourceTree = "<group>"; };
-		9FAB00182CE0000100112233 /* NotationSlashBeatLayoutTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NotationSlashBeatLayoutTests.swift; sourceTree = "<group>"; };
-		9FAB00192CE0000100112233 /* NotationHarmonyLabelLayoutTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NotationHarmonyLabelLayoutTests.swift; sourceTree = "<group>"; };
-		9FAB001A2CE0000100112233 /* NotationAnchorLayoutTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NotationAnchorLayoutTests.swift; sourceTree = "<group>"; };
-		9FAB001B2CE0000100112233 /* NotationRestLayoutTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NotationRestLayoutTests.swift; sourceTree = "<group>"; };
-		9FAB001C2CE0000100112233 /* NotationSystemMeasureNumberLayoutTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NotationSystemMeasureNumberLayoutTests.swift; sourceTree = "<group>"; };
-		9FAB001D2CE0000100112233 /* NotationRegionLabelLayoutTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NotationRegionLabelLayoutTests.swift; sourceTree = "<group>"; };
-		9FAB001E2CE0000100112233 /* NotationTrackLayoutItemsTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NotationTrackLayoutItemsTests.swift; sourceTree = "<group>"; };
-		9FBE00052F70000100112233 /* NotationBeamGroupingTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NotationBeamGroupingTests.swift; sourceTree = "<group>"; };
-		9FBE00062F70000100112233 /* NotationBeamStemDirectionTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NotationBeamStemDirectionTests.swift; sourceTree = "<group>"; };
-		9FBE00072F70000100112233 /* NotationBeamGeometryTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NotationBeamGeometryTests.swift; sourceTree = "<group>"; };
-		9FAD00122F40000100112233 /* MIDIPianoRollTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MIDIPianoRollTests.swift; sourceTree = "<group>"; };
+		9FAB00402CE0000100112233 /* NotationMusicXMLChordParserTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NotationMusicXMLChordParserTests.swift; sourceTree = "<group>"; };
+		9FAB00412CE0000100112233 /* ProjectPersistenceCoordinatorArtifactTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProjectPersistenceCoordinatorArtifactTests.swift; sourceTree = "<group>"; };
+		9FAB00422CE0000100112233 /* TimecodedNoteColorTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TimecodedNoteColorTests.swift; sourceTree = "<group>"; };
+		9FAB00432CE0000100112233 /* NotationAttributeGeometryTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NotationAttributeGeometryTests.swift; sourceTree = "<group>"; };
+		9FAB00442CE0000100112233 /* ViewModelTimelineRangePersistenceTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ViewModelTimelineRangePersistenceTests.swift; sourceTree = "<group>"; };
+		9FAB00452CE0000100112233 /* AppHotkeyNotationEventFilterTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppHotkeyNotationEventFilterTests.swift; sourceTree = "<group>"; };
+		9FAB00462CE0000100112233 /* NotationViewportTempoMapTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NotationViewportTempoMapTests.swift; sourceTree = "<group>"; };
+		9FAB00472CE0000100112233 /* NotationMusicXMLRestExportTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NotationMusicXMLRestExportTests.swift; sourceTree = "<group>"; };
+		9FAB00482CE0000100112233 /* ViewModelRegionActivationTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ViewModelRegionActivationTests.swift; sourceTree = "<group>"; };
+		9FAB00492CE0000100112233 /* StemWorkflowPersistenceTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StemWorkflowPersistenceTests.swift; sourceTree = "<group>"; };
+		9FAB004A2CE0000100112233 /* MediaImportLogicTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MediaImportLogicTests.swift; sourceTree = "<group>"; };
+		9FAB004B2CE0000100112233 /* StemBackendResolverTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StemBackendResolverTests.swift; sourceTree = "<group>"; };
+		9FAB004C2CE0000100112233 /* ViewModelNotationPasteTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ViewModelNotationPasteTests.swift; sourceTree = "<group>"; };
+		9FAB004D2CE0000100112233 /* AppHotkeyNotationMappingTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppHotkeyNotationMappingTests.swift; sourceTree = "<group>"; };
+		9FAB004E2CE0000100112233 /* ViewModelNotationExportTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ViewModelNotationExportTests.swift; sourceTree = "<group>"; };
+		9FAB004F2CE0000100112233 /* TunerInputServiceAnalysisTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TunerInputServiceAnalysisTests.swift; sourceTree = "<group>"; };
+		9FAB00502CE0000100112233 /* ViewModelVideoWindowProjectRestoreTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ViewModelVideoWindowProjectRestoreTests.swift; sourceTree = "<group>"; };
+		9FAB00512CE0000100112233 /* ViewModelNoteEditingTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ViewModelNoteEditingTests.swift; sourceTree = "<group>"; };
+		9FAB00522CE0000100112233 /* NotationMusicXMLErrorTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NotationMusicXMLErrorTests.swift; sourceTree = "<group>"; };
+		9FAB00532CE0000100112233 /* StemJobInputTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StemJobInputTests.swift; sourceTree = "<group>"; };
+		9FAB00542CE0000100112233 /* ViewModelPlaybackTimelineTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ViewModelPlaybackTimelineTests.swift; sourceTree = "<group>"; };
+		9FAB00552CE0000100112233 /* ProjectSaveDestinationTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProjectSaveDestinationTests.swift; sourceTree = "<group>"; };
+		9FAB00562CE0000100112233 /* ProjectPersistenceCoordinatorMediaTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProjectPersistenceCoordinatorMediaTests.swift; sourceTree = "<group>"; };
+		9FAB00572CE0000100112233 /* ViewModelStemSeparationCancellationTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ViewModelStemSeparationCancellationTests.swift; sourceTree = "<group>"; };
+		9FAB00602CE0000100112233 /* AppHotkeyNotationDurationEventFilterTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppHotkeyNotationDurationEventFilterTests.swift; sourceTree = "<group>"; };
+		9FAB00612CE0000100112233 /* NotationAttributeStaffInsetTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NotationAttributeStaffInsetTests.swift; sourceTree = "<group>"; };
+		9FAB00622CE0000100112233 /* ViewModelProjectPlaybackMarkerTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ViewModelProjectPlaybackMarkerTests.swift; sourceTree = "<group>"; };
+		9FAB00632CE0000100112233 /* JammValueSliderLogicTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = JammValueSliderLogicTests.swift; sourceTree = "<group>"; };
+		9FAB00642CE0000100112233 /* ViewModelProjectSavedKeyRestoreTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ViewModelProjectSavedKeyRestoreTests.swift; sourceTree = "<group>"; };
+		9FAB00652CE0000100112233 /* ViewModelNotationDurationSelectionTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ViewModelNotationDurationSelectionTests.swift; sourceTree = "<group>"; };
+		9FAB00662CE0000100112233 /* TunerInputServiceErrorTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TunerInputServiceErrorTests.swift; sourceTree = "<group>"; };
+		9FAB00672CE0000100112233 /* ViewModelNotationRangePasteTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ViewModelNotationRangePasteTests.swift; sourceTree = "<group>"; };
+		9FAB00682CE0000100112233 /* ProjectStateNormalizerTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProjectStateNormalizerTests.swift; sourceTree = "<group>"; };
 		9FAC00012CF0000100112233 /* ProjectEditableState.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProjectEditableState.swift; sourceTree = "<group>"; };
+		9FAD00012F40000100112233 /* MIDIPianoRollView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MIDIPianoRollView.swift; sourceTree = "<group>"; };
+		9FAD00022F40000100112233 /* NotationNoteEditPlanner.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NotationNoteEditPlanner.swift; sourceTree = "<group>"; };
+		9FAD00122F40000100112233 /* MIDIPianoRollTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MIDIPianoRollTests.swift; sourceTree = "<group>"; };
 		9FAE00012D01000100112233 /* VideoAudioExtractionService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = VideoAudioExtractionService.swift; sourceTree = "<group>"; };
+		9FAE00012F10000100112233 /* NotationNotePlacementResolver.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NotationNotePlacementResolver.swift; sourceTree = "<group>"; };
 		9FAE00022D01000100112233 /* VideoFollowerController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = VideoFollowerController.swift; sourceTree = "<group>"; };
+		9FAE00022F10000100112233 /* NotationNoteAuditioner.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NotationNoteAuditioner.swift; sourceTree = "<group>"; };
 		9FAF00012D02000100112233 /* JammLabAppDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = JammLabAppDelegate.swift; sourceTree = "<group>"; };
 		9FAF00022D02000100112233 /* WindowCloseGuard.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WindowCloseGuard.swift; sourceTree = "<group>"; };
 		9FB001002D06000100112233 /* AudioDeviceService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AudioDeviceService.swift; sourceTree = "<group>"; };
 		9FB201012D30000100112233 /* AudioPlayerViewModel+Project.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "AudioPlayerViewModel+Project.swift"; sourceTree = "<group>"; };
-		9FDE00042F60000100112233 /* AudioPlayerViewModel+Analysis.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "AudioPlayerViewModel+Analysis.swift"; sourceTree = "<group>"; };
-		9FDE00052F60000100112233 /* AudioPlayerViewModel+Peakform.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "AudioPlayerViewModel+Peakform.swift"; sourceTree = "<group>"; };
 		9FB201022D30000100112233 /* AudioPlayerViewModel+Playback.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "AudioPlayerViewModel+Playback.swift"; sourceTree = "<group>"; };
 		9FB201032D30000100112233 /* AudioPlayerViewModel+Stems.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "AudioPlayerViewModel+Stems.swift"; sourceTree = "<group>"; };
 		9FB201042D30000100112233 /* AudioPlayerViewModel+Timeline.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "AudioPlayerViewModel+Timeline.swift"; sourceTree = "<group>"; };
@@ -594,74 +571,97 @@
 		9FB204042D32000100112233 /* PeakformBinaryCache.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PeakformBinaryCache.swift; sourceTree = "<group>"; };
 		9FB205002D33000100112233 /* AppKitControlHelpers.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppKitControlHelpers.swift; sourceTree = "<group>"; };
 		9FBA00012D40000100112233 /* PitchDetection.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PitchDetection.swift; sourceTree = "<group>"; };
-		9FCB00012D80000100112233 /* AudioSampleConverter.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AudioSampleConverter.swift; sourceTree = "<group>"; };
 		9FBA00022D40000100112233 /* TrackPitchAnalyzer.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TrackPitchAnalyzer.swift; sourceTree = "<group>"; };
 		9FBA00032D40000100112233 /* TunerInputService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TunerInputService.swift; sourceTree = "<group>"; };
 		9FBA00042D40000100112233 /* TunerView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TunerView.swift; sourceTree = "<group>"; };
 		9FBA00052D40000100112233 /* PitchDetectionTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PitchDetectionTests.swift; sourceTree = "<group>"; };
 		9FBA00062D40000100112233 /* AudioSampleConverterTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AudioSampleConverterTests.swift; sourceTree = "<group>"; };
-		9FCE00012F20000100112233 /* MultiTrackAudioPlayerConversionTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MultiTrackAudioPlayerConversionTests.swift; sourceTree = "<group>"; };
-		9FCE00022F20000100112233 /* NotationDurationEditor.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NotationDurationEditor.swift; sourceTree = "<group>"; };
-		9FCE00032F20000100112233 /* NotationDurationEditorTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NotationDurationEditorTests.swift; sourceTree = "<group>"; };
+		9FBD00012F00000100112233 /* TransportPositionDisplay.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TransportPositionDisplay.swift; sourceTree = "<group>"; };
+		9FBD00022F00000100112233 /* TransportPositionDisplayTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TransportPositionDisplayTests.swift; sourceTree = "<group>"; };
+		9FBE00012F70000100112233 /* NotationBeamLayout.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NotationBeamLayout.swift; sourceTree = "<group>"; };
+		9FBE00032F70000100112233 /* NotationBeamGrouping.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NotationBeamGrouping.swift; sourceTree = "<group>"; };
+		9FBE00042F70000100112233 /* NotationBeamGeometry.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NotationBeamGeometry.swift; sourceTree = "<group>"; };
+		9FBE00052F70000100112233 /* NotationBeamGroupingTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NotationBeamGroupingTests.swift; sourceTree = "<group>"; };
+		9FBE00062F70000100112233 /* NotationBeamStemDirectionTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NotationBeamStemDirectionTests.swift; sourceTree = "<group>"; };
+		9FBE00072F70000100112233 /* NotationBeamGeometryTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NotationBeamGeometryTests.swift; sourceTree = "<group>"; };
+		9FC000012F30000100112233 /* NotationTieService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NotationTieService.swift; sourceTree = "<group>"; };
 		9FC100012D10000100112233 /* Base.xcconfig */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; path = Base.xcconfig; sourceTree = "<group>"; };
+		9FC100012F30000100112233 /* NotationTieTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NotationTieTests.swift; sourceTree = "<group>"; };
 		9FC100022D10000100112233 /* Debug.xcconfig */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; path = Debug.xcconfig; sourceTree = "<group>"; };
 		9FC100032D10000100112233 /* Release.xcconfig */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; path = Release.xcconfig; sourceTree = "<group>"; };
 		9FC100042D10000100112233 /* CI.xcconfig */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; path = CI.xcconfig; sourceTree = "<group>"; };
 		9FC100052D10000100112233 /* Signing-Local.xcconfig.example */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; path = "Signing-Local.xcconfig.example"; sourceTree = "<group>"; };
 		9FC100062D10000100112233 /* README.md */ = {isa = PBXFileReference; lastKnownFileType = net.daringfireball.markdown; path = README.md; sourceTree = "<group>"; };
+		9FCB00012D80000100112233 /* AudioSampleConverter.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AudioSampleConverter.swift; sourceTree = "<group>"; };
+		9FCB00022D80000100112233 /* CompactValuePicker.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CompactValuePicker.swift; sourceTree = "<group>"; };
+		9FCB00032D80000100112233 /* AppLetterToggleButton.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppLetterToggleButton.swift; sourceTree = "<group>"; };
+		9FCB00042D80000100112233 /* JammModeToggleButton.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = JammModeToggleButton.swift; sourceTree = "<group>"; };
+		9FCB00052D80000100112233 /* AppPopoverDismissModifier.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppPopoverDismissModifier.swift; sourceTree = "<group>"; };
+		9FCB00062D80000100112233 /* NotationMeasureLayout.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NotationMeasureLayout.swift; sourceTree = "<group>"; };
+		9FCB00072D80000100112233 /* NotationHarmonyInlineTextField.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NotationHarmonyInlineTextField.swift; sourceTree = "<group>"; };
+		9FCB00082D80000100112233 /* TransportButton.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TransportButton.swift; sourceTree = "<group>"; };
+		9FCB00092D80000100112233 /* ClickToolbarButton.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ClickToolbarButton.swift; sourceTree = "<group>"; };
+		9FCB000A2D80000100112233 /* BeatOneToolbarButton.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BeatOneToolbarButton.swift; sourceTree = "<group>"; };
+		9FCB000B2D80000100112233 /* StemSeparationToolbarButton.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StemSeparationToolbarButton.swift; sourceTree = "<group>"; };
+		9FCD00012D50000100112233 /* PerformanceBenchmarkTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PerformanceBenchmarkTests.swift; sourceTree = "<group>"; };
+		9FCD00022D50000100112233 /* JammLabPerformanceTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = JammLabPerformanceTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		9FCE00012F20000100112233 /* MultiTrackAudioPlayerConversionTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MultiTrackAudioPlayerConversionTests.swift; sourceTree = "<group>"; };
+		9FCE00022F20000100112233 /* NotationDurationEditor.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NotationDurationEditor.swift; sourceTree = "<group>"; };
+		9FCE00032F20000100112233 /* NotationDurationEditorTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NotationDurationEditorTests.swift; sourceTree = "<group>"; };
 		9FD001002D20000100112233 /* ControlHelpText.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ControlHelpText.swift; sourceTree = "<group>"; };
-		9F7000012F80000100112233 /* StemTranscriptionModels.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StemTranscriptionModels.swift; sourceTree = "<group>"; };
-		9F7000022F80000100112233 /* StemTranscriptionService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StemTranscriptionService.swift; sourceTree = "<group>"; };
-		9F7000032F80000100112233 /* StemTranscriptionNotationMapper.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StemTranscriptionNotationMapper.swift; sourceTree = "<group>"; };
-		9F7000042F80000100112233 /* StemTranscriptionMIDIExporter.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StemTranscriptionMIDIExporter.swift; sourceTree = "<group>"; };
-		9F7000052F80000100112233 /* AudioPlayerViewModel+StemTranscription.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "AudioPlayerViewModel+StemTranscription.swift"; sourceTree = "<group>"; };
-		9F7000102F80000100112233 /* BasicPitchTranscriptionEngine.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = BasicPitchTranscriptionEngine.cpp; sourceTree = "<group>"; };
-		9F7000182F80000100112233 /* BasicPitchTranscriptionEngine.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = BasicPitchTranscriptionEngine.h; sourceTree = "<group>"; };
-		9F7000112F80000100112233 /* BasicPitch.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = BasicPitch.cpp; sourceTree = "<group>"; };
-		9F7000192F80000100112233 /* BasicPitch.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = BasicPitch.h; sourceTree = "<group>"; };
-		9F7000122F80000100112233 /* BasicPitchCNN.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = BasicPitchCNN.cpp; sourceTree = "<group>"; };
-		9F70001A2F80000100112233 /* BasicPitchCNN.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = BasicPitchCNN.h; sourceTree = "<group>"; };
-		9F7000132F80000100112233 /* Features.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = Features.cpp; sourceTree = "<group>"; };
-		9F70001B2F80000100112233 /* Features.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = Features.h; sourceTree = "<group>"; };
-		9F7000142F80000100112233 /* Notes.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = Notes.cpp; sourceTree = "<group>"; };
-		9F70001C2F80000100112233 /* Notes.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = Notes.h; sourceTree = "<group>"; };
-		9F70001D2F80000100112233 /* BasicPitchConstants.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = BasicPitchConstants.h; sourceTree = "<group>"; };
-		9F70001E2F80000100112233 /* Utils.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = Utils.h; sourceTree = "<group>"; };
-		9F7000152F80000100112233 /* JMBasicPitchBridge.mm */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.objcpp; path = JMBasicPitchBridge.mm; sourceTree = "<group>"; };
-		9F70001F2F80000100112233 /* JMBasicPitchBridge.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = JMBasicPitchBridge.h; sourceTree = "<group>"; };
-		9F7000162F80000100112233 /* libonnxruntime.a */ = {isa = PBXFileReference; lastKnownFileType = archive.ar; path = ThirdParty/onnxruntime/lib/libonnxruntime.a; sourceTree = "<group>"; };
-		9F7000172F80000100112233 /* BasicPitchModel */ = {isa = PBXFileReference; lastKnownFileType = folder; path = BasicPitchModel; sourceTree = "<group>"; };
-		9F7000202F80000100112233 /* JammLab-Bridging-Header.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = "JammLab-Bridging-Header.h"; sourceTree = "<group>"; };
-		9F7000212F80000100112233 /* ThirdPartyNotices */ = {isa = PBXFileReference; lastKnownFileType = folder; path = ThirdPartyNotices; sourceTree = "<group>"; };
-		9F7000222F80000100112233 /* StemTranscriptionTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StemTranscriptionTests.swift; sourceTree = "<group>"; };
-		9F7000232F80000100112233 /* BasicPitchNativeTests.mm */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.objcpp; path = BasicPitchNativeTests.mm; sourceTree = "<group>"; };
-		9F7000242F80000100112233 /* StemTranscriptionPerformanceTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StemTranscriptionPerformanceTests.swift; sourceTree = "<group>"; };
-		DDAAF28B9EED9B755D6295CC /* MusicStructure.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MusicStructure.swift; sourceTree = "<group>"; };
-		4AAB9583B09B4BA62C0C765D /* MusicStructureValidation.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MusicStructureValidation.swift; sourceTree = "<group>"; };
-		69D51DC26DA9ECF6F2AE3D50 /* StructureAnalysisResultImporter.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StructureAnalysisResultImporter.swift; sourceTree = "<group>"; };
+		9FD100002E00000100112233 /* NotationTrackLayoutItems.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NotationTrackLayoutItems.swift; sourceTree = "<group>"; };
+		9FDD00012D60000100112233 /* TimelineContextMenus.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TimelineContextMenus.swift; sourceTree = "<group>"; };
+		9FDD00022D60000100112233 /* TimelineScrollCaptureView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TimelineScrollCaptureView.swift; sourceTree = "<group>"; };
+		9FDD00032D60000100112233 /* RegionInteractionOverlay.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RegionInteractionOverlay.swift; sourceTree = "<group>"; };
+		9FDD00042D60000100112233 /* NoteColorPresentation.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NoteColorPresentation.swift; sourceTree = "<group>"; };
+		9FDD00052D60000100112233 /* SettingsSections.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsSections.swift; sourceTree = "<group>"; };
+		9FDD00062D60000100112233 /* SettingsContentViews.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsContentViews.swift; sourceTree = "<group>"; };
+		9FDE00012F60000100112233 /* ViewModelBackgroundWorkCancellationTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ViewModelBackgroundWorkCancellationTests.swift; sourceTree = "<group>"; };
+		9FDE00022F60000100112233 /* MIDIPianoRollLayout.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MIDIPianoRollLayout.swift; sourceTree = "<group>"; };
+		9FDE00032F60000100112233 /* AppControlButton.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppControlButton.swift; sourceTree = "<group>"; };
+		9FDE00042F60000100112233 /* AudioPlayerViewModel+Analysis.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "AudioPlayerViewModel+Analysis.swift"; sourceTree = "<group>"; };
+		9FDE00052F60000100112233 /* AudioPlayerViewModel+Peakform.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "AudioPlayerViewModel+Peakform.swift"; sourceTree = "<group>"; };
+		9FEA00012D70000100112233 /* NotationScoreModels.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NotationScoreModels.swift; sourceTree = "<group>"; };
+		9FEA00022D70000100112233 /* NotationViewportState.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NotationViewportState.swift; sourceTree = "<group>"; };
+		9FEA00032D70000100112233 /* NotationViewportFactory.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NotationViewportFactory.swift; sourceTree = "<group>"; };
+		9FEA00042D70000100112233 /* NotationTrackView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NotationTrackView.swift; sourceTree = "<group>"; };
+		9FEA00052D70000100112233 /* NotationVisibleMeasureFitter.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NotationVisibleMeasureFitter.swift; sourceTree = "<group>"; };
+		9FEA00062D70000100112233 /* ProjectKeySelection.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProjectKeySelection.swift; sourceTree = "<group>"; };
+		9FEC00012D71000100112233 /* NotationWindowView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NotationWindowView.swift; sourceTree = "<group>"; };
+		9FEC00022D71000100112233 /* NotationWindowScoreLayout.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NotationWindowScoreLayout.swift; sourceTree = "<group>"; };
+		9FEE00012D90000100112233 /* NotationExportService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NotationExportService.swift; sourceTree = "<group>"; };
+		9FEE00022D90000100112233 /* AudioPlayerViewModel+NotationExport.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "AudioPlayerViewModel+NotationExport.swift"; sourceTree = "<group>"; };
+		A13A00013000000100112233 /* MusicXMLChordParser.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MusicXMLChordParser.swift; sourceTree = "<group>"; };
+		A14A00013000000100112233 /* AudioRenderAtomics.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; path = AudioRenderAtomics.c; sourceTree = "<group>"; };
+		A14A00023000000100112233 /* AudioRenderAtomics.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = AudioRenderAtomics.h; sourceTree = "<group>"; };
+		A14B00013000000100112233 /* AudioPlaybackPreparation.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AudioPlaybackPreparation.swift; sourceTree = "<group>"; };
+		A14B00023000000100112233 /* AudioPreparationCard.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AudioPreparationCard.swift; sourceTree = "<group>"; };
+		A14C00013000000100112233 /* StemHelperProcessSupport.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StemHelperProcessSupport.swift; sourceTree = "<group>"; };
+		A14D00013000000100112233 /* NotationTrackRenderScene.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NotationTrackRenderScene.swift; sourceTree = "<group>"; };
+		A14D00023000000100112233 /* NotationEditingPlanners.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NotationEditingPlanners.swift; sourceTree = "<group>"; };
+		A14D00033000000100112233 /* NotationWindowToolbar.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NotationWindowToolbar.swift; sourceTree = "<group>"; };
+		A14D00043000000100112233 /* AudioPlayerViewModel+NotationParts.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "AudioPlayerViewModel+NotationParts.swift"; sourceTree = "<group>"; };
+		A14D00053000000100112233 /* NotationTrackInteractionModels.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NotationTrackInteractionModels.swift; sourceTree = "<group>"; };
+		A15A00013000000100112233 /* AppUpdateModels.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppUpdateModels.swift; sourceTree = "<group>"; };
+		A15A00023000000100112233 /* GitHubLatestReleaseClient.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GitHubLatestReleaseClient.swift; sourceTree = "<group>"; };
+		A15A00033000000100112233 /* AppUpdateCoordinator.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppUpdateCoordinator.swift; sourceTree = "<group>"; };
+		A15A00043000000100112233 /* UpdateAvailableView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UpdateAvailableView.swift; sourceTree = "<group>"; };
+		A15A00053000000100112233 /* AppUpdateCheckerTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppUpdateCheckerTests.swift; sourceTree = "<group>"; };
+		A15A00063000000100112233 /* JammLab.Release.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = JammLab.Release.entitlements; sourceTree = "<group>"; };
+		A1AB161C6BCA44B2B887C52D /* StructureRegionEditor.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StructureRegionEditor.swift; sourceTree = "<group>"; };
 		ABD65A4E872F93BFFE1BC19C /* StructureAudioIdentity.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StructureAudioIdentity.swift; sourceTree = "<group>"; };
-		FA0579D5931FEF80BDFFFE6B /* AudioPlayerViewModel+MusicStructure.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "AudioPlayerViewModel+MusicStructure.swift"; sourceTree = "<group>"; };
-		F57BBC00D46FF68B4248E5CA /* MusicStructureDomainTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MusicStructureDomainTests.swift; sourceTree = "<group>"; };
-		31D47F6FE8C57033F9156CDA /* StructureAnalysisImporterTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StructureAnalysisImporterTests.swift; sourceTree = "<group>"; };
-		F355F57AC35464A88D064666 /* MusicStructurePersistenceTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MusicStructurePersistenceTests.swift; sourceTree = "<group>"; };
-		66BE3DD38C05B2F8BF94FC14 /* ViewModelMusicStructureTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ViewModelMusicStructureTests.swift; sourceTree = "<group>"; };
-		1B4EB0DA44EB4A2185CC1737 /* Fixtures */ = {isa = PBXFileReference; lastKnownFileType = folder; path = Fixtures; sourceTree = "<group>"; };
-		813C8337653A893676283C91 /* MusicStructureRegions.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MusicStructureRegions.swift; sourceTree = "<group>"; };
-		F673D54102048B6511D84BEA /* StructureAnalysisDocumentService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StructureAnalysisDocumentService.swift; sourceTree = "<group>"; };
-		3FD1E9CCB929C38A9221EB08 /* MusicStructureRegionsTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MusicStructureRegionsTests.swift; sourceTree = "<group>"; };
 		BDFC58B1618FC2E3BF38A5B2 /* ViewModelStructureRegionsTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ViewModelStructureRegionsTests.swift; sourceTree = "<group>"; };
-		8941F072A89642AABFD45D0D /* StructureAnalysisService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "StructureAnalysisService.swift"; sourceTree = "<group>"; };
 		D1C59DB231BD4AA2ACA661E3 /* AudioPlayerViewModel+StructureAnalysis.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "AudioPlayerViewModel+StructureAnalysis.swift"; sourceTree = "<group>"; };
-		EC857AA50F7949FBB182BF48 /* StructureAnalysisWorkerTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "StructureAnalysisWorkerTests.swift"; sourceTree = "<group>"; };
-		1C31F82C72AC440BBD702E3C /* MusicStructureBoundaryRefinement.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "MusicStructureBoundaryRefinement.swift"; sourceTree = "<group>"; };
-		FBB1D64D43EB4170823B4A84 /* MusicStructureBoundaryRefinementTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "MusicStructureBoundaryRefinementTests.swift"; sourceTree = "<group>"; };
+		D43E1864FE2E4896A3F001C0 /* StructureRhythmTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StructureRhythmTests.swift; sourceTree = "<group>"; };
+		DDAAF28B9EED9B755D6295CC /* MusicStructure.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MusicStructure.swift; sourceTree = "<group>"; };
+		EC857AA50F7949FBB182BF48 /* StructureAnalysisWorkerTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StructureAnalysisWorkerTests.swift; sourceTree = "<group>"; };
+		F355F57AC35464A88D064666 /* MusicStructurePersistenceTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MusicStructurePersistenceTests.swift; sourceTree = "<group>"; };
+		F57BBC00D46FF68B4248E5CA /* MusicStructureDomainTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MusicStructureDomainTests.swift; sourceTree = "<group>"; };
+		F673D54102048B6511D84BEA /* StructureAnalysisDocumentService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StructureAnalysisDocumentService.swift; sourceTree = "<group>"; };
+		FA0579D5931FEF80BDFFFE6B /* AudioPlayerViewModel+MusicStructure.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "AudioPlayerViewModel+MusicStructure.swift"; sourceTree = "<group>"; };
+		FB2FA8B91FF941AAA271C7D7 /* StructureGroupingTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StructureGroupingTests.swift; sourceTree = "<group>"; };
+		FBB1D64D43EB4170823B4A84 /* MusicStructureBoundaryRefinementTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MusicStructureBoundaryRefinementTests.swift; sourceTree = "<group>"; };
 		FD0C925884A4402F9708AC02 /* AudioPlayerViewModel+StructureRhythm.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "AudioPlayerViewModel+StructureRhythm.swift"; sourceTree = "<group>"; };
-		D43E1864FE2E4896A3F001C0 /* StructureRhythmTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "StructureRhythmTests.swift"; sourceTree = "<group>"; };
-		FB2FA8B91FF941AAA271C7D7 /* StructureGroupingTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "StructureGroupingTests.swift"; sourceTree = "<group>"; };
-		2F0E283405294DFE97DC293D /* MusicStructureEditing.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "MusicStructureEditing.swift"; sourceTree = "<group>"; };
-		06DD01DE546649F3A783A6B9 /* AudioPlayerViewModel+StructureEditing.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "AudioPlayerViewModel+StructureEditing.swift"; sourceTree = "<group>"; };
-		A1AB161C6BCA44B2B887C52D /* StructureRegionEditor.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "StructureRegionEditor.swift"; sourceTree = "<group>"; };
-		462FEA219A98430EB452B7D2 /* MusicStructureEditingTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "MusicStructureEditingTests.swift"; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -669,18 +669,11 @@
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				9F7001162F80000100112233 /* libonnxruntime.a in Frameworks */,
+				9F7001162F80000100112233 /* ThirdParty/onnxruntime/lib/libonnxruntime.a in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
 		9F8B02012C10000100112233 /* Frameworks */ = {
-			isa = PBXFrameworksBuildPhase;
-			buildActionMask = 2147483647;
-			files = (
-			);
-			runOnlyForDeploymentPostprocessing = 0;
-		};
-		9FCD02012D50000100112233 /* Frameworks */ = {
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
@@ -694,9 +687,75 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
+		9FCD02012D50000100112233 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 /* End PBXFrameworksBuildPhase section */
 
 /* Begin PBXGroup section */
+		9F2700062EA0000100112233 /* Resources */ = {
+			isa = PBXGroup;
+			children = (
+				9F2700072EA0000100112233 /* Fonts */,
+				9F7000172F80000100112233 /* BasicPitchModel */,
+				9F7000212F80000100112233 /* ThirdPartyNotices */,
+			);
+			path = Resources;
+			sourceTree = "<group>";
+		};
+		9F2700072EA0000100112233 /* Fonts */ = {
+			isa = PBXGroup;
+			children = (
+				9F2700022EA0000100112233 /* Leland.otf */,
+				9F2700032EA0000100112233 /* Leland-LICENSE.txt */,
+				9F2700042EA0000100112233 /* Leland-OFL-FAQ.txt */,
+				9F2700052EA0000100112233 /* Leland-README.md */,
+			);
+			path = Fonts;
+			sourceTree = "<group>";
+		};
+		9F7003002F80000100112233 /* Transcription */ = {
+			isa = PBXGroup;
+			children = (
+				9F7003012F80000100112233 /* Native */,
+			);
+			path = Transcription;
+			sourceTree = "<group>";
+		};
+		9F7003012F80000100112233 /* Native */ = {
+			isa = PBXGroup;
+			children = (
+				9F7000102F80000100112233 /* BasicPitchTranscriptionEngine.cpp */,
+				9F7000182F80000100112233 /* BasicPitchTranscriptionEngine.h */,
+				9F7000152F80000100112233 /* JMBasicPitchBridge.mm */,
+				9F70001F2F80000100112233 /* JMBasicPitchBridge.h */,
+				9F7003022F80000100112233 /* Engine */,
+				9F7000162F80000100112233 /* ThirdParty/onnxruntime/lib/libonnxruntime.a */,
+			);
+			path = Native;
+			sourceTree = "<group>";
+		};
+		9F7003022F80000100112233 /* Engine */ = {
+			isa = PBXGroup;
+			children = (
+				9F7000112F80000100112233 /* BasicPitch.cpp */,
+				9F7000192F80000100112233 /* BasicPitch.h */,
+				9F7000122F80000100112233 /* BasicPitchCNN.cpp */,
+				9F70001A2F80000100112233 /* BasicPitchCNN.h */,
+				9F70001D2F80000100112233 /* BasicPitchConstants.h */,
+				9F7000132F80000100112233 /* Features.cpp */,
+				9F70001B2F80000100112233 /* Features.h */,
+				9F7000142F80000100112233 /* Notes.cpp */,
+				9F70001C2F80000100112233 /* Notes.h */,
+				9F70001E2F80000100112233 /* Utils.h */,
+			);
+			path = Engine;
+			sourceTree = "<group>";
+		};
 		9F8A03012C00000100112233 = {
 			isa = PBXGroup;
 			children = (
@@ -821,27 +880,6 @@
 			path = Services;
 			sourceTree = "<group>";
 		};
-		9F2700062EA0000100112233 /* Resources */ = {
-			isa = PBXGroup;
-			children = (
-				9F2700072EA0000100112233 /* Fonts */,
-				9F7000172F80000100112233 /* BasicPitchModel */,
-				9F7000212F80000100112233 /* ThirdPartyNotices */,
-			);
-			path = Resources;
-			sourceTree = "<group>";
-		};
-		9F2700072EA0000100112233 /* Fonts */ = {
-			isa = PBXGroup;
-			children = (
-				9F2700022EA0000100112233 /* Leland.otf */,
-				9F2700032EA0000100112233 /* Leland-LICENSE.txt */,
-				9F2700042EA0000100112233 /* Leland-OFL-FAQ.txt */,
-				9F2700052EA0000100112233 /* Leland-README.md */,
-			);
-			path = Fonts;
-			sourceTree = "<group>";
-		};
 		9F8A03052C00000100112233 /* ViewModels */ = {
 			isa = PBXGroup;
 			children = (
@@ -867,44 +905,6 @@
 				9FB201072D30000100112233 /* AudioPlayerViewModel+UndoDirty.swift */,
 			);
 			path = ViewModels;
-			sourceTree = "<group>";
-		};
-		9F7003002F80000100112233 /* Transcription */ = {
-			isa = PBXGroup;
-			children = (
-				9F7003012F80000100112233 /* Native */,
-			);
-			path = Transcription;
-			sourceTree = "<group>";
-		};
-		9F7003012F80000100112233 /* Native */ = {
-			isa = PBXGroup;
-			children = (
-				9F7000102F80000100112233 /* BasicPitchTranscriptionEngine.cpp */,
-				9F7000182F80000100112233 /* BasicPitchTranscriptionEngine.h */,
-				9F7000152F80000100112233 /* JMBasicPitchBridge.mm */,
-				9F70001F2F80000100112233 /* JMBasicPitchBridge.h */,
-				9F7003022F80000100112233 /* Engine */,
-				9F7000162F80000100112233 /* libonnxruntime.a */,
-			);
-			path = Native;
-			sourceTree = "<group>";
-		};
-		9F7003022F80000100112233 /* Engine */ = {
-			isa = PBXGroup;
-			children = (
-				9F7000112F80000100112233 /* BasicPitch.cpp */,
-				9F7000192F80000100112233 /* BasicPitch.h */,
-				9F7000122F80000100112233 /* BasicPitchCNN.cpp */,
-				9F70001A2F80000100112233 /* BasicPitchCNN.h */,
-				9F70001D2F80000100112233 /* BasicPitchConstants.h */,
-				9F7000132F80000100112233 /* Features.cpp */,
-				9F70001B2F80000100112233 /* Features.h */,
-				9F7000142F80000100112233 /* Notes.cpp */,
-				9F70001C2F80000100112233 /* Notes.h */,
-				9F70001E2F80000100112233 /* Utils.h */,
-			);
-			path = Engine;
 			sourceTree = "<group>";
 		};
 		9F8A03062C00000100112233 /* Views */ = {
@@ -1087,15 +1087,6 @@
 			path = JammLabTests;
 			sourceTree = "<group>";
 		};
-		9FCD03012D50000100112233 /* JammLabPerformanceTests */ = {
-			isa = PBXGroup;
-			children = (
-				9FCD00012D50000100112233 /* PerformanceBenchmarkTests.swift */,
-				9F7000242F80000100112233 /* StemTranscriptionPerformanceTests.swift */,
-			);
-			path = JammLabPerformanceTests;
-			sourceTree = "<group>";
-		};
 		9F8C03012C20000100112233 /* DesignSystem */ = {
 			isa = PBXGroup;
 			children = (
@@ -1162,6 +1153,15 @@
 			path = Configurations;
 			sourceTree = "<group>";
 		};
+		9FCD03012D50000100112233 /* JammLabPerformanceTests */ = {
+			isa = PBXGroup;
+			children = (
+				9FCD00012D50000100112233 /* PerformanceBenchmarkTests.swift */,
+				9F7000242F80000100112233 /* StemTranscriptionPerformanceTests.swift */,
+			);
+			path = JammLabPerformanceTests;
+			sourceTree = "<group>";
+		};
 /* End PBXGroup section */
 
 /* Begin PBXNativeTarget section */
@@ -1204,6 +1204,22 @@
 			productReference = 9F8B00062C10000100112233 /* JammLabTests.xctest */;
 			productType = "com.apple.product-type.bundle.unit-test";
 		};
+		9F8E04012C40000100112233 /* JammLabStemHelper */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 9F8E07012C40000100112233 /* Build configuration list for PBXNativeTarget "JammLabStemHelper" */;
+			buildPhases = (
+				9F8E02022C40000100112233 /* Sources */,
+				9F8E02012C40000100112233 /* Frameworks */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = JammLabStemHelper;
+			productName = JammLabStemHelper;
+			productReference = 9F8E00022C40000100112233 /* JammLabStemHelper */;
+			productType = "com.apple.product-type.tool";
+		};
 		9FCD04012D50000100112233 /* JammLabPerformanceTests */ = {
 			isa = PBXNativeTarget;
 			buildConfigurationList = 9FCD07012D50000100112233 /* Build configuration list for PBXNativeTarget "JammLabPerformanceTests" */;
@@ -1222,22 +1238,6 @@
 			productReference = 9FCD00022D50000100112233 /* JammLabPerformanceTests.xctest */;
 			productType = "com.apple.product-type.bundle.unit-test";
 		};
-		9F8E04012C40000100112233 /* JammLabStemHelper */ = {
-			isa = PBXNativeTarget;
-			buildConfigurationList = 9F8E07012C40000100112233 /* Build configuration list for PBXNativeTarget "JammLabStemHelper" */;
-			buildPhases = (
-				9F8E02022C40000100112233 /* Sources */,
-				9F8E02012C40000100112233 /* Frameworks */,
-			);
-			buildRules = (
-			);
-			dependencies = (
-			);
-			name = JammLabStemHelper;
-			productName = JammLabStemHelper;
-			productReference = 9F8E00022C40000100112233 /* JammLabStemHelper */;
-			productType = "com.apple.product-type.tool";
-		};
 /* End PBXNativeTarget section */
 
 /* Begin PBXProject section */
@@ -1246,7 +1246,7 @@
 			attributes = {
 				BuildIndependentTargetsInParallel = 1;
 				LastSwiftUpdateCheck = 2650;
-				LastUpgradeCheck = 2650;
+				LastUpgradeCheck = 2720;
 				TargetAttributes = {
 					9F8A04012C00000100112233 = {
 						CreatedOnToolsVersion = 26.5;
@@ -1255,12 +1255,12 @@
 						CreatedOnToolsVersion = 26.5;
 						TestTargetID = 9F8A04012C00000100112233;
 					};
+					9F8E04012C40000100112233 = {
+						CreatedOnToolsVersion = 26.5;
+					};
 					9FCD04012D50000100112233 = {
 						CreatedOnToolsVersion = 26.5;
 						TestTargetID = 9F8A04012C00000100112233;
-					};
-					9F8E04012C40000100112233 = {
-						CreatedOnToolsVersion = 26.5;
 					};
 				};
 			};
@@ -1318,6 +1318,21 @@
 /* End PBXResourcesBuildPhase section */
 
 /* Begin PBXShellScriptBuildPhase section */
+		10F0D86A3A12499CB5C37923 /* Embed Structure Helper */ = {
+			isa = PBXShellScriptBuildPhase;
+			alwaysOutOfDate = 1;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			inputPaths = (
+			);
+			name = "Embed Structure Helper";
+			outputPaths = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+			shellPath = /bin/bash;
+			shellScript = "\"$SRCROOT/scripts/embed_structure_helper.sh\"\n";
+		};
 		9F9502012CB0000100112233 /* Embed Separator Helper */ = {
 			isa = PBXShellScriptBuildPhase;
 			buildActionMask = 2147483647;
@@ -1339,18 +1354,6 @@
 			shellPath = /bin/bash;
 			shellScript = "\"$SRCROOT/scripts/embed_separator_helper.sh\"\n";
 		};
-		10F0D86A3A12499CB5C37923 /* Embed Structure Helper */ = {
-            isa = PBXShellScriptBuildPhase;
-            buildActionMask = 2147483647;
-            alwaysOutOfDate = 1;
-            files = ();
-            inputPaths = ();
-            outputPaths = ();
-            name = "Embed Structure Helper";
-            runOnlyForDeploymentPostprocessing = 0;
-            shellPath = /bin/bash;
-            shellScript = "\"$SRCROOT/scripts/embed_structure_helper.sh\"\n";
-        };
 /* End PBXShellScriptBuildPhase section */
 
 /* Begin PBXSourcesBuildPhase section */
@@ -1648,16 +1651,6 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
-		9FCD02032D50000100112233 /* Sources */ = {
-			isa = PBXSourcesBuildPhase;
-			buildActionMask = 2147483647;
-			files = (
-				9FCD01012D50000100112233 /* PerformanceBenchmarkTests.swift in Sources */,
-				9F7001242F80000100112233 /* StemTranscriptionPerformanceTests.swift in Sources */,
-				9FCD01022D50000100112233 /* TestSupport.swift in Sources */,
-			);
-			runOnlyForDeploymentPostprocessing = 0;
-		};
 		9F8E02022C40000100112233 /* Sources */ = {
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
@@ -1671,6 +1664,16 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
+		9FCD02032D50000100112233 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				9FCD01012D50000100112233 /* PerformanceBenchmarkTests.swift in Sources */,
+				9F7001242F80000100112233 /* StemTranscriptionPerformanceTests.swift in Sources */,
+				9FCD01022D50000100112233 /* TestSupport.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 /* End PBXSourcesBuildPhase section */
 
 /* Begin PBXTargetDependency section */
@@ -1679,15 +1682,15 @@
 			target = 9F8A04012C00000100112233 /* JammLab */;
 			targetProxy = 9F8B08012C10000100112233 /* PBXContainerItemProxy */;
 		};
-		9FCD08022D50000100112233 /* PBXTargetDependency */ = {
-			isa = PBXTargetDependency;
-			target = 9F8A04012C00000100112233 /* JammLab */;
-			targetProxy = 9FCD08012D50000100112233 /* PBXContainerItemProxy */;
-		};
 		9F9203022C80000100112233 /* PBXTargetDependency */ = {
 			isa = PBXTargetDependency;
 			target = 9F8E04012C40000100112233 /* JammLabStemHelper */;
 			targetProxy = 9F9203012C80000100112233 /* PBXContainerItemProxy */;
+		};
+		9FCD08022D50000100112233 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 9F8A04012C00000100112233 /* JammLab */;
+			targetProxy = 9FCD08012D50000100112233 /* PBXContainerItemProxy */;
 		};
 /* End PBXTargetDependency section */
 
@@ -1725,7 +1728,9 @@
 				CLANG_WARN_UNREACHABLE_CODE = YES;
 				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
 				COPY_PHASE_STRIP = NO;
+				DEAD_CODE_STRIPPING = YES;
 				DEBUG_INFORMATION_FORMAT = dwarf;
+				DEVELOPMENT_TEAM = L7X42BE58F;
 				ENABLE_STRICT_OBJC_MSGSEND = YES;
 				GCC_DYNAMIC_NO_PIC = NO;
 				GCC_NO_COMMON_BLOCKS = YES;
@@ -1742,6 +1747,7 @@
 				GCC_WARN_UNUSED_VARIABLE = YES;
 				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
 				MTL_FAST_MATH = YES;
+				STRING_CATALOG_GENERATE_SYMBOLS = YES;
 			};
 			name = Debug;
 		};
@@ -1778,7 +1784,9 @@
 				CLANG_WARN_UNREACHABLE_CODE = YES;
 				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
 				COPY_PHASE_STRIP = NO;
+				DEAD_CODE_STRIPPING = YES;
 				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				DEVELOPMENT_TEAM = L7X42BE58F;
 				ENABLE_NS_ASSERTIONS = NO;
 				ENABLE_STRICT_OBJC_MSGSEND = YES;
 				GCC_NO_COMMON_BLOCKS = YES;
@@ -1790,6 +1798,7 @@
 				GCC_WARN_UNUSED_VARIABLE = YES;
 				MTL_ENABLE_DEBUG_INFO = NO;
 				MTL_FAST_MATH = YES;
+				STRING_CATALOG_GENERATE_SYMBOLS = YES;
 				SWIFT_COMPILATION_MODE = wholemodule;
 			};
 			name = Release;
@@ -1803,24 +1812,10 @@
 				AUTOMATION_APPLE_EVENTS = NO;
 				CODE_SIGN_ENTITLEMENTS = JammLab/JammLab.entitlements;
 				CODE_SIGN_STYLE = Automatic;
-				GCC_PREPROCESSOR_DEFINITIONS = (
-					"$(inherited)",
-					"RTNEURAL_USE_STL=1",
-					"RTNEURAL_USE_EIGEN=0",
-					"RTNEURAL_USE_XSIMD=0",
-					"RTNEURAL_NO_DEBUG=1",
-					"RTNEURAL_DEFAULT_ALIGNMENT=16",
-				);
-				HEADER_SEARCH_PATHS = (
-					"$(inherited)",
-					"$(SRCROOT)/JammLab/Transcription/Native",
-					"$(SRCROOT)/JammLab/Transcription/Native/ThirdParty",
-					"$(SRCROOT)/JammLab/Transcription/Native/ThirdParty/onnxruntime/include",
-				);
 				COMBINE_HIDPI_IMAGES = YES;
 				CURRENT_PROJECT_VERSION = 1;
+				DEAD_CODE_STRIPPING = YES;
 				DEVELOPMENT_ASSET_PATHS = "";
-				DEVELOPMENT_TEAM = L7X42BE58F;
 				ENABLE_APP_SANDBOX = YES;
 				ENABLE_HARDENED_RUNTIME = YES;
 				ENABLE_INCOMING_NETWORK_CONNECTIONS = NO;
@@ -1836,7 +1831,21 @@
 				ENABLE_RESOURCE_ACCESS_PRINTING = NO;
 				ENABLE_RESOURCE_ACCESS_USB = NO;
 				ENABLE_USER_SCRIPT_SANDBOXING = NO;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"$(inherited)",
+					"RTNEURAL_USE_STL=1",
+					"RTNEURAL_USE_EIGEN=0",
+					"RTNEURAL_USE_XSIMD=0",
+					"RTNEURAL_NO_DEBUG=1",
+					"RTNEURAL_DEFAULT_ALIGNMENT=16",
+				);
 				GENERATE_INFOPLIST_FILE = YES;
+				HEADER_SEARCH_PATHS = (
+					"$(inherited)",
+					"$(SRCROOT)/JammLab/Transcription/Native",
+					"$(SRCROOT)/JammLab/Transcription/Native/ThirdParty",
+					"$(SRCROOT)/JammLab/Transcription/Native/ThirdParty/onnxruntime/include",
+				);
 				INFOPLIST_KEY_CFBundleDisplayName = JammLab;
 				INFOPLIST_KEY_CFBundleIconFile = AppIcon;
 				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.music";
@@ -1872,24 +1881,10 @@
 				AUTOMATION_APPLE_EVENTS = NO;
 				CODE_SIGN_ENTITLEMENTS = JammLab/JammLab.Release.entitlements;
 				CODE_SIGN_STYLE = Automatic;
-				GCC_PREPROCESSOR_DEFINITIONS = (
-					"$(inherited)",
-					"RTNEURAL_USE_STL=1",
-					"RTNEURAL_USE_EIGEN=0",
-					"RTNEURAL_USE_XSIMD=0",
-					"RTNEURAL_NO_DEBUG=1",
-					"RTNEURAL_DEFAULT_ALIGNMENT=16",
-				);
-				HEADER_SEARCH_PATHS = (
-					"$(inherited)",
-					"$(SRCROOT)/JammLab/Transcription/Native",
-					"$(SRCROOT)/JammLab/Transcription/Native/ThirdParty",
-					"$(SRCROOT)/JammLab/Transcription/Native/ThirdParty/onnxruntime/include",
-				);
 				COMBINE_HIDPI_IMAGES = YES;
 				CURRENT_PROJECT_VERSION = 1;
+				DEAD_CODE_STRIPPING = YES;
 				DEVELOPMENT_ASSET_PATHS = "";
-				DEVELOPMENT_TEAM = L7X42BE58F;
 				ENABLE_APP_SANDBOX = YES;
 				ENABLE_HARDENED_RUNTIME = YES;
 				ENABLE_INCOMING_NETWORK_CONNECTIONS = NO;
@@ -1904,7 +1899,21 @@
 				ENABLE_RESOURCE_ACCESS_PRINTING = NO;
 				ENABLE_RESOURCE_ACCESS_USB = NO;
 				ENABLE_USER_SCRIPT_SANDBOXING = NO;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"$(inherited)",
+					"RTNEURAL_USE_STL=1",
+					"RTNEURAL_USE_EIGEN=0",
+					"RTNEURAL_USE_XSIMD=0",
+					"RTNEURAL_NO_DEBUG=1",
+					"RTNEURAL_DEFAULT_ALIGNMENT=16",
+				);
 				GENERATE_INFOPLIST_FILE = YES;
+				HEADER_SEARCH_PATHS = (
+					"$(inherited)",
+					"$(SRCROOT)/JammLab/Transcription/Native",
+					"$(SRCROOT)/JammLab/Transcription/Native/ThirdParty",
+					"$(SRCROOT)/JammLab/Transcription/Native/ThirdParty/onnxruntime/include",
+				);
 				INFOPLIST_KEY_CFBundleDisplayName = JammLab;
 				INFOPLIST_KEY_CFBundleIconFile = AppIcon;
 				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.music";
@@ -1935,12 +1944,11 @@
 			isa = XCBuildConfiguration;
 			baseConfigurationReference = 9FC100022D10000100112233 /* Debug.xcconfig */;
 			buildSettings = {
-				ALWAYS_EMBED_SWIFT_STANDARD_LIBRARIES = YES;
 				BUNDLE_LOADER = "$(TEST_HOST)";
 				"CODE_SIGN_IDENTITY[sdk=macosx*]" = "Apple Development";
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
-				DEVELOPMENT_TEAM = L7X42BE58F;
+				DEAD_CODE_STRIPPING = YES;
 				GENERATE_INFOPLIST_FILE = YES;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
@@ -1958,12 +1966,11 @@
 			isa = XCBuildConfiguration;
 			baseConfigurationReference = 9FC100032D10000100112233 /* Release.xcconfig */;
 			buildSettings = {
-				ALWAYS_EMBED_SWIFT_STANDARD_LIBRARIES = YES;
 				BUNDLE_LOADER = "$(TEST_HOST)";
 				"CODE_SIGN_IDENTITY[sdk=macosx*]" = "Apple Development";
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
-				DEVELOPMENT_TEAM = L7X42BE58F;
+				DEAD_CODE_STRIPPING = YES;
 				GENERATE_INFOPLIST_FILE = YES;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
@@ -1977,59 +1984,13 @@
 			};
 			name = Release;
 		};
-		9FCD06012D50000100112233 /* Debug */ = {
-			isa = XCBuildConfiguration;
-			baseConfigurationReference = 9FC100022D10000100112233 /* Debug.xcconfig */;
-			buildSettings = {
-				ALWAYS_EMBED_SWIFT_STANDARD_LIBRARIES = YES;
-				BUNDLE_LOADER = "$(TEST_HOST)";
-				"CODE_SIGN_IDENTITY[sdk=macosx*]" = "Apple Development";
-				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 1;
-				DEVELOPMENT_TEAM = L7X42BE58F;
-				GENERATE_INFOPLIST_FILE = YES;
-				LD_RUNPATH_SEARCH_PATHS = (
-					"$(inherited)",
-					"@executable_path/../Frameworks",
-					"@loader_path/../Frameworks",
-				);
-				MARKETING_VERSION = 1.0;
-				PRODUCT_BUNDLE_IDENTIFIER = com.cyberflow.JammLabPerformanceTests;
-				SWIFT_EMIT_LOC_STRINGS = NO;
-				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/JammLab.app/Contents/MacOS/JammLab";
-			};
-			name = Debug;
-		};
-		9FCD06022D50000100112233 /* Release */ = {
-			isa = XCBuildConfiguration;
-			baseConfigurationReference = 9FC100032D10000100112233 /* Release.xcconfig */;
-			buildSettings = {
-				ALWAYS_EMBED_SWIFT_STANDARD_LIBRARIES = YES;
-				BUNDLE_LOADER = "$(TEST_HOST)";
-				"CODE_SIGN_IDENTITY[sdk=macosx*]" = "Apple Development";
-				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 1;
-				DEVELOPMENT_TEAM = L7X42BE58F;
-				GENERATE_INFOPLIST_FILE = YES;
-				LD_RUNPATH_SEARCH_PATHS = (
-					"$(inherited)",
-					"@executable_path/../Frameworks",
-					"@loader_path/../Frameworks",
-				);
-				MARKETING_VERSION = 1.0;
-				PRODUCT_BUNDLE_IDENTIFIER = com.cyberflow.JammLabPerformanceTests;
-				SWIFT_EMIT_LOC_STRINGS = NO;
-				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/JammLab.app/Contents/MacOS/JammLab";
-			};
-			name = Release;
-		};
 		9F8E06012C40000100112233 /* Debug */ = {
 			isa = XCBuildConfiguration;
 			baseConfigurationReference = 9FC100022D10000100112233 /* Debug.xcconfig */;
 			buildSettings = {
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
-				DEVELOPMENT_TEAM = L7X42BE58F;
+				DEAD_CODE_STRIPPING = YES;
 				ENABLE_HARDENED_RUNTIME = NO;
 				GENERATE_INFOPLIST_FILE = YES;
 				LD_RUNPATH_SEARCH_PATHS = (
@@ -2048,7 +2009,7 @@
 			buildSettings = {
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
-				DEVELOPMENT_TEAM = L7X42BE58F;
+				DEAD_CODE_STRIPPING = YES;
 				ENABLE_HARDENED_RUNTIME = NO;
 				GENERATE_INFOPLIST_FILE = YES;
 				LD_RUNPATH_SEARCH_PATHS = (
@@ -2058,6 +2019,50 @@
 				MARKETING_VERSION = 1.0;
 				PRODUCT_BUNDLE_IDENTIFIER = com.cyberflow.JammLabStemHelper;
 				SWIFT_EMIT_LOC_STRINGS = NO;
+			};
+			name = Release;
+		};
+		9FCD06012D50000100112233 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = 9FC100022D10000100112233 /* Debug.xcconfig */;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				"CODE_SIGN_IDENTITY[sdk=macosx*]" = "Apple Development";
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEAD_CODE_STRIPPING = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+					"@loader_path/../Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.cyberflow.JammLabPerformanceTests;
+				SWIFT_EMIT_LOC_STRINGS = NO;
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/JammLab.app/Contents/MacOS/JammLab";
+			};
+			name = Debug;
+		};
+		9FCD06022D50000100112233 /* Release */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = 9FC100032D10000100112233 /* Release.xcconfig */;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				"CODE_SIGN_IDENTITY[sdk=macosx*]" = "Apple Development";
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEAD_CODE_STRIPPING = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+					"@loader_path/../Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.cyberflow.JammLabPerformanceTests;
+				SWIFT_EMIT_LOC_STRINGS = NO;
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/JammLab.app/Contents/MacOS/JammLab";
 			};
 			name = Release;
 		};
@@ -2091,20 +2096,20 @@
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;
 		};
-		9FCD07012D50000100112233 /* Build configuration list for PBXNativeTarget "JammLabPerformanceTests" */ = {
-			isa = XCConfigurationList;
-			buildConfigurations = (
-				9FCD06012D50000100112233 /* Debug */,
-				9FCD06022D50000100112233 /* Release */,
-			);
-			defaultConfigurationIsVisible = 0;
-			defaultConfigurationName = Release;
-		};
 		9F8E07012C40000100112233 /* Build configuration list for PBXNativeTarget "JammLabStemHelper" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (
 				9F8E06012C40000100112233 /* Debug */,
 				9F8E06022C40000100112233 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		9FCD07012D50000100112233 /* Build configuration list for PBXNativeTarget "JammLabPerformanceTests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				9FCD06012D50000100112233 /* Debug */,
+				9FCD06022D50000100112233 /* Release */,
 			);
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;

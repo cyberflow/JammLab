@@ -24,7 +24,29 @@ extension AudioPlayerViewModel {
         shouldAcceptAnalyzedTempo = false
     }
 
+    func setTempoDragEditing(_ editing: Bool) {
+        if editing {
+            tempoDragStartState = (tempoBPM, beatGridSettings.bpm)
+            return
+        }
+        guard let start = tempoDragStartState else { return }
+        tempoDragStartState = nil
+        let finalTempo = tempoBPM
+        tempoBPM = start.tempo
+        beatGridSettings.bpm = start.gridBPM
+        if let finalTempo, finalTempo != (start.tempo ?? AppDefaults.defaultTempoBPM) {
+            setTempoBPM(finalTempo)
+        } else {
+            applyTempoMapToPlaybackEngine()
+        }
+    }
+
     func setTempoBPM(_ bpm: Double) {
+        if tempoDragStartState != nil {
+            synchronizeTempoBPM(bpm)
+            applyTempoMapToPlaybackEngine()
+            return
+        }
         performUndoableEdit("Change Tempo") {
             synchronizeTempoBPM(bpm)
             beatGridSettings.lastChangedAt = Date()

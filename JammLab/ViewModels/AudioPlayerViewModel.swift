@@ -38,6 +38,7 @@ final class AudioPlayerViewModel: ObservableObject {
     @Published var duration: TimeInterval = 0
     @Published var playbackRate: Float = AppSliderDefaults.playbackRate
     @Published var pitchShiftSemitones: Float = AppSliderDefaults.pitchShiftSemitones
+    var tempoDragStartState: (tempo: Double?, gridBPM: Double?)?
     @Published var tempoBPM: Double? = AppDefaults.defaultTempoBPM
     @Published var beatGridSettings = BeatGridSettings(bpm: AppDefaults.defaultTempoBPM)
     @Published var notes: [TimecodedNote] = []

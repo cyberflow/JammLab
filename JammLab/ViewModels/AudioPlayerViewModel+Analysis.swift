@@ -2,7 +2,8 @@ import Foundation
 
 extension AudioPlayerViewModel {
     var canAcceptApproximateRhythm: Bool {
-        beatGridSettings.alignmentSource != .manual
+        tempoDragStartState == nil
+            && beatGridSettings.alignmentSource != .manual
             && !notes.contains(where: \.isTempoTimeSignatureMarker)
             && (beatGridSettings.rhythmSource == .approximateAnalysis
                 || (beatGridSettings.rhythmSource == nil && beatGridSettings.bpm == nil))
