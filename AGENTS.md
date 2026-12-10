@@ -38,6 +38,7 @@ The project is an offline-first MVP. Keep the app local-only: no server, no paid
 - Read-only analysis, discussion, review, and planning tasks do not require a branch.
 - If work is already happening on a suitable non-`main` branch for the same logical task, continue there instead of creating another branch.
 - Final reports for file-changing tasks should include the current branch, changed files, verification performed, and a proposed English Conventional Commit message.
+- Leave changes in the work tree. Only the user adds files to the Git index and creates commits. Do not perform git add, git commit, or equivalent actions through other tools or request permission for them. You can suggest the commit text in the final report.
 
 ## Changelog
 

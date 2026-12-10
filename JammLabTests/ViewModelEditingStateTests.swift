@@ -3,6 +3,60 @@ import XCTest
 
 final class ViewModelEditingStateTests: XCTestCase {
     @MainActor
+    func testTempoFieldFollowsPlayheadAndEditsOriginatingMarkerAcrossMeterChanges() async throws {
+        let audioURL = try temporaryAudioFile(duration: 20)
+        let directory = audioURL.deletingLastPathComponent()
+        defer { try? FileManager.default.removeItem(at: directory) }
+        let model = AudioPlayerViewModel(
+            analyzer: MockAnalyzer(), peakformProvider: MockPeakformProvider(),
+            playbackEngine: MockPlaybackEngine(),
+            recentProjectsStore: RecentProjectsStore(defaults: try temporaryUserDefaults()),
+            isSandboxed: { false }
+        )
+        try model.loadImportedAudio(ImportedAudioFile(url: audioURL, displayName: "tempo.caf", duration: 20))
+        model.setTempoBPM(100)
+        model.addTempoTimeSignatureMarker(at: 4, bpm: 120, beatsPerBar: 4)
+        model.addTempoTimeSignatureMarker(at: 8, bpm: 120, beatsPerBar: 3)
+        model.addTempoTimeSignatureMarker(at: 12, bpm: 90, beatsPerBar: 3)
+        let undo = UndoManager()
+        undo.groupsByEvent = false
+        model.undoManager = undo
+
+        for (time, bpm) in [(3.99, 100.0), (4, 120), (12, 90), (9, 120)] {
+            model.currentTime = time
+            XCTAssertEqual(model.indicatedTempo, bpm)
+        }
+        let original = model.notes
+        model.setTempoEditing(true)
+        model.currentTime = 13
+        model.setTempoBPM(125)
+        XCTAssertEqual(model.tempoMap.settings(at: 9).bpm, 125)
+        undo.beginUndoGrouping()
+        model.setTempoEditing(false)
+        undo.endUndoGrouping()
+
+        XCTAssertEqual(model.indicatedTempo, 90)
+        XCTAssertEqual(model.tempoBPM, 100)
+        XCTAssertEqual(model.notes[0].tempoTimeSignaturePayload?.bpm, 125)
+        XCTAssertEqual(model.notes.dropFirst(), original.dropFirst())
+        model.undoLastEdit()
+        XCTAssertEqual(model.notes, original)
+        model.redoLastEdit()
+        model.currentTime = 4
+        XCTAssertEqual(model.indicatedTempo, 125)
+
+        let projectURL = directory.appendingPathComponent("tempo.jammlab")
+        let saved = await model.saveProject(to: projectURL)
+        XCTAssertTrue(saved)
+        await model.openProject(at: projectURL)
+        XCTAssertEqual(model.tempoBPM, 100)
+        model.currentTime = 9
+        XCTAssertEqual(model.indicatedTempo, 125)
+        model.currentTime = 12
+        XCTAssertEqual(model.indicatedTempo, 90)
+    }
+
+    @MainActor
     func testImportedAudioStartsCleanAndPersistedEditMarksProjectModified() throws {
         let audioURL = try temporaryAudioFile()
         defer { try? FileManager.default.removeItem(at: audioURL) }
@@ -98,13 +152,13 @@ final class ViewModelEditingStateTests: XCTestCase {
         model.undoManager = undo
 
         for target in [120.0, 100.0] {
-            model.setTempoDragEditing(true)
+            model.setTempoEditing(true)
             model.setTempoBPM(90)
             XCTAssertEqual(model.beatGridSettings.bpm, 90)
             XCTAssertEqual(engine.clickSettings.bpm, 90)
             model.setTempoBPM(target)
             undo.beginUndoGrouping()
-            model.setTempoDragEditing(false)
+            model.setTempoEditing(false)
             undo.endUndoGrouping()
         }
         model.undoLastEdit()
@@ -114,10 +168,10 @@ final class ViewModelEditingStateTests: XCTestCase {
         XCTAssertFalse(undo.canUndo)
 
         let original = model.editableState
-        model.setTempoDragEditing(true)
+        model.setTempoEditing(true)
         model.setTempoBPM(90)
         model.setTempoBPM(60)
-        model.setTempoDragEditing(false)
+        model.setTempoEditing(false)
         XCTAssertEqual(model.editableState, original)
         XCTAssertFalse(model.isProjectModified)
         model.redoLastEdit()

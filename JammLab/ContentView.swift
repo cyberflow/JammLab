@@ -188,7 +188,7 @@ struct ContentView: View {
 
     private var topToolbar: some View {
         TopToolbarView(
-            tempoValue: viewModel.tempoBPM ?? AppDefaults.defaultTempoBPM,
+            tempoValue: viewModel.indicatedTempo,
             isTempoEditable: viewModel.importedFile != nil,
             timeSignature: viewModel.beatGridSettings.timeSignature,
             keySelection: viewModel.projectKeySelection,
@@ -202,7 +202,7 @@ struct ContentView: View {
             playbackMode: viewModel.playbackMode,
             canUseStemsPlayback: viewModel.canUseStemsPlayback,
             stemSeparationState: viewModel.stemSeparationState,
-            onTempoDragEditingChanged: viewModel.setTempoDragEditing,
+            onTempoEditingChanged: viewModel.setTempoEditing,
             onTempoChanged: { viewModel.setTempoBPM($0) },
             onTimeSignatureChanged: { viewModel.setTimeSignature(beatsPerBar: $0, beatUnit: $1) },
             onKeySelectionChanged: { viewModel.setProjectKeySelection($0) },

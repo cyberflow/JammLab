@@ -66,7 +66,7 @@ enum AbletonNumberFieldLogic {
 }
 
 struct AbletonNumberField: NSViewRepresentable {
-    var onDragEditingChanged: ((Bool) -> Void)?
+    var onNumberEditingChanged: ((Bool) -> Void)?
     let value: Binding<Double>
     let configuration: AbletonNumberFieldConfiguration
     let accessibilityLabel: String
@@ -80,9 +80,9 @@ struct AbletonNumberField: NSViewRepresentable {
         sensitivity: Double = AppTheme.AbletonNumberField.defaultSensitivity,
         precision: Int,
         accessibilityLabel: String,
-        onDragEditingChanged: ((Bool) -> Void)? = nil
+        onNumberEditingChanged: ((Bool) -> Void)? = nil
     ) {
-        self.onDragEditingChanged = onDragEditingChanged
+        self.onNumberEditingChanged = onNumberEditingChanged
         self.value = value
         self.configuration = AbletonNumberFieldConfiguration(
             minValue: minValue,
@@ -108,7 +108,7 @@ struct AbletonNumberField: NSViewRepresentable {
         nsView.onValueChanged = { [weak coordinator = context.coordinator] newValue in
             coordinator?.setValue(newValue)
         }
-        nsView.onDragEditingChanged = onDragEditingChanged
+        nsView.onNumberEditingChanged = onNumberEditingChanged
         nsView.configure(
             value: value.wrappedValue,
             configuration: configuration,
@@ -136,7 +136,7 @@ struct AbletonNumberField: NSViewRepresentable {
 }
 
 final class AbletonNumberFieldNSView: NSView {
-    var onDragEditingChanged: ((Bool) -> Void)?
+    var onNumberEditingChanged: ((Bool) -> Void)?
     var onValueChanged: ((Double) -> Void)?
 
     private var value: Double = 0
@@ -151,7 +151,6 @@ final class AbletonNumberFieldNSView: NSView {
     private var isFieldEnabled = true
     private var displayText = ""
     private var inputBuffer: String?
-    private var valueBeforeEditing: Double = 0
     private var selected = false
     private var hovered = false
     private var dragStartPoint = CGPoint.zero
@@ -196,8 +195,8 @@ final class AbletonNumberFieldNSView: NSView {
         setAccessibilityRole(.textField)
 
         if !isEditing {
-            self.value = AbletonNumberFieldLogic.snapToStep(value, configuration: configuration)
-            displayText = AbletonNumberFieldLogic.format(value, configuration: configuration)
+            self.value = value
+            displayText = NumericControlLogic.format(value, precision: configuration.precision)
         }
 
         needsDisplay = true
@@ -270,11 +269,10 @@ final class AbletonNumberFieldNSView: NSView {
         guard isFieldEnabled else { return }
 
         window?.makeFirstResponder(self)
+        if isEditing { cancelInput() }
         selected = true
         inputBuffer = nil
-        valueBeforeEditing = value
         dragStartPoint = event.locationInWindow
-        dragStartValue = value
         isDraggingValue = false
 
         if event.clickCount == 2 {
@@ -296,8 +294,9 @@ final class AbletonNumberFieldNSView: NSView {
         }
 
         if !isDraggingValue {
+            dragStartValue = value
             isDraggingValue = true
-            onDragEditingChanged?(true)
+            onNumberEditingChanged?(true)
         }
         inputBuffer = nil
         let rawValue = dragStartValue + deltaY * configuration.sensitivity * configuration.step
@@ -314,11 +313,14 @@ final class AbletonNumberFieldNSView: NSView {
     private func finishDrag() {
         guard isDraggingValue else { return }
         isDraggingValue = false
-        onDragEditingChanged?(false)
+        onNumberEditingChanged?(false)
     }
 
     override func viewWillMove(toWindow newWindow: NSWindow?) {
-        if newWindow == nil { finishDrag() }
+        if newWindow == nil {
+            if isEditing { cancelInput() }
+            finishDrag()
+        }
         super.viewWillMove(toWindow: newWindow)
     }
 
@@ -383,8 +385,8 @@ final class AbletonNumberFieldNSView: NSView {
 
     private func beginInputIfNeeded() {
         if inputBuffer == nil {
-            valueBeforeEditing = value
             inputBuffer = ""
+            onNumberEditingChanged?(true)
         }
     }
 
@@ -413,24 +415,21 @@ final class AbletonNumberFieldNSView: NSView {
     private func commitInput() {
         guard let inputBuffer else { return }
 
-        // Invalid input rolls back to the last valid value. This matches the
-        // app's existing tempo flow, which restores valid state instead of
-        // accepting partial or malformed numeric text.
         if let parsedValue = AbletonNumberFieldLogic.parse(inputBuffer, configuration: configuration) {
             setValue(parsedValue)
-        } else {
-            setValue(valueBeforeEditing)
         }
 
         self.inputBuffer = nil
-        displayText = AbletonNumberFieldLogic.format(value, configuration: configuration)
+        onNumberEditingChanged?(false)
+        displayText = NumericControlLogic.format(value, precision: configuration.precision)
         needsDisplay = true
     }
 
     private func cancelInput() {
+        guard isEditing else { return }
         inputBuffer = nil
-        setValue(valueBeforeEditing)
-        displayText = AbletonNumberFieldLogic.format(value, configuration: configuration)
+        onNumberEditingChanged?(false)
+        displayText = NumericControlLogic.format(value, precision: configuration.precision)
         needsDisplay = true
     }
 
