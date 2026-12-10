@@ -10,7 +10,7 @@ final class ControlLogicTests: XCTestCase {
             defaultValue: 120, step: 1, sensitivity: 1, precision: 0),
             colors: .default, isEnabled: true, accessibilityLabel: "Tempo")
         var events: [String] = []
-        field.onDragEditingChanged = { events.append($0 ? "begin" : "end") }
+        field.onNumberEditingChanged = { events.append($0 ? "begin" : "end") }
         field.onValueChanged = { events.append(String(Int($0))) }
         func mouse(_ type: NSEvent.EventType, _ y: CGFloat) throws -> NSEvent {
             try XCTUnwrap(NSEvent.mouseEvent(with: type, location: CGPoint(x: 0, y: y),
@@ -22,10 +22,37 @@ final class ControlLogicTests: XCTestCase {
         field.mouseUp(with: try mouse(.leftMouseUp, 1))
         XCTAssertTrue(events.isEmpty)
         field.mouseDown(with: try mouse(.leftMouseDown, 0))
+        field.configure(value: 100, configuration: .init(minValue: 40, maxValue: 240,
+            defaultValue: 120, step: 1, sensitivity: 1, precision: 0),
+            colors: .default, isEnabled: true, accessibilityLabel: "Tempo")
         field.mouseDragged(with: try mouse(.leftMouseDragged, 30))
         field.mouseDragged(with: try mouse(.leftMouseDragged, 60))
         field.mouseUp(with: try mouse(.leftMouseUp, 60))
-        XCTAssertEqual(events, ["begin", "90", "120", "end"])
+        XCTAssertEqual(events, ["begin", "130", "160", "end"])
+    }
+
+    @MainActor
+    func testNumberFieldEndsKeyboardEditsWithoutWritingCancelledOrInvalidInput() throws {
+        let field = AbletonNumberFieldNSView()
+        field.configure(value: 300, configuration: .init(minValue: 40, maxValue: 240,
+            defaultValue: 120, step: 1, precision: 1),
+            colors: .default, isEnabled: true, accessibilityLabel: "Tempo")
+        var events: [String] = []
+        field.onNumberEditingChanged = { events.append($0 ? "begin" : "end") }
+        field.onValueChanged = { events.append(String(Int($0))) }
+        func key(_ text: String, _ code: UInt16) throws {
+            field.keyDown(with: try XCTUnwrap(NSEvent.keyEvent(with: .keyDown,
+                location: .zero, modifierFlags: [], timestamp: 0, windowNumber: 0,
+                context: nil, characters: text, charactersIgnoringModifiers: text,
+                isARepeat: false, keyCode: code)))
+        }
+        try key("8", 28)
+        try key("", 53)
+        try key(".", 47)
+        try key("", 36)
+        try key("85", 28)
+        XCTAssertTrue(field.resignFirstResponder())
+        XCTAssertEqual(events, ["begin", "end", "begin", "end", "begin", "85", "end"])
     }
 
     func testAbletonNumberFieldLogicClampsAndResetsDefault() {

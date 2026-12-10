@@ -41,8 +41,8 @@ extension AudioPlayerViewModel {
         let clampedLoop = loopRegion.clamped(to: duration, minimumLength: activeRangeMinimumLength)
 
         var committedGrid = beatGridSettings
-        if let start = tempoDragStartState { committedGrid.bpm = start.gridBPM }
-        let committedTempo = tempoDragStartState.map(\.tempo) ?? tempoBPM
+        if let start = tempoEdit { committedGrid.bpm = start.gridBPM }
+        let committedTempo = tempoEdit.map(\.tempo) ?? tempoBPM
         return ProjectPersistedEditableState(
             musicStructureState: musicStructureState,
             notes: ProjectStateNormalizer.normalizedNotes(notes, duration: duration),
@@ -201,7 +201,7 @@ extension AudioPlayerViewModel {
     }
 
     func clearUndoHistory() {
-        tempoDragStartState = nil
+        tempoEdit = nil
         undoManager?.removeAllActions(withTarget: self)
         refreshUndoAvailability()
     }

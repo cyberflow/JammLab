@@ -8,6 +8,8 @@ development artifact builds use `vMAJOR.MINOR.PATCH-dev.N`.
 
 ## Unreleased
 
+- The tempo field follows the playhead. Editing BPM updates the tempo marker governing the current passage, or the starting tempo before the first change.
+
 - Dragging the tempo field now creates one undo step when you release the mouse.
 
 - Edit music-section functions and groups through regions, create manual sections, and split or merge adjacent sections with Undo/Redo while preserving the original analysis.

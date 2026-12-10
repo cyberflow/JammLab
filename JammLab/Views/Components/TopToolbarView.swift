@@ -15,7 +15,7 @@ struct TopToolbarView: View {
     let playbackMode: PlaybackMode
     let canUseStemsPlayback: Bool
     let stemSeparationState: StemSeparationViewState
-    let onTempoDragEditingChanged: (Bool) -> Void
+    let onTempoEditingChanged: (Bool) -> Void
     let onTempoChanged: (Double) -> Void
     let onTimeSignatureChanged: (Int, Int) -> Void
     let onKeySelectionChanged: (ProjectKeySelection) -> Void
@@ -69,7 +69,7 @@ struct TopToolbarView: View {
                 sensitivity: 25,
                 precision: 2,
                 accessibilityLabel: "Tempo",
-                onDragEditingChanged: onTempoDragEditingChanged
+                onNumberEditingChanged: onTempoEditingChanged
             )
                 .frame(
                     width: AppTheme.ControlSize.toolbarTempoFieldWidth,

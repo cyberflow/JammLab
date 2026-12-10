@@ -178,6 +178,7 @@ struct TempoMapSegment: Equatable {
     var startTime: TimeInterval
     var endTime: TimeInterval
     var settings: BeatGridSettings
+    var tempoMarkerID: TimecodedNote.ID?
     var firstBarNumber: Int = 1
 
     func contains(_ time: TimeInterval) -> Bool {
@@ -194,9 +195,9 @@ struct TempoMap: Equatable {
 
         let base = baseSettings.clamped(to: duration)
         let tempoMarkers = markers
-            .compactMap { note -> (TimeInterval, TempoTimeSignatureMarkerPayload)? in
+            .compactMap { note -> (TimeInterval, TimecodedNote.ID, TempoTimeSignatureMarkerPayload)? in
                 guard let payload = note.tempoTimeSignaturePayload else { return nil }
-                return (max(0, min(note.time, duration)), payload)
+                return (max(0, min(note.time, duration)), note.id, payload)
             }
             .sorted { lhs, rhs in
                 lhs.0 < rhs.0
@@ -207,12 +208,14 @@ struct TempoMap: Equatable {
         var currentStart: TimeInterval = 0
         var currentFirstBarNumber = 1
 
-        for (time, payload) in tempoMarkers {
+        var tempoMarkerID: TimecodedNote.ID?
+        for (time, markerID, payload) in tempoMarkers {
             if time > currentStart {
                 resolvedSegments.append(TempoMapSegment(
                     startTime: currentStart,
                     endTime: time,
                     settings: currentSettings,
+                    tempoMarkerID: tempoMarkerID,
                     firstBarNumber: currentFirstBarNumber
                 ))
             }
@@ -221,6 +224,7 @@ struct TempoMap: Equatable {
                 ? 1
                 : Self.nextBarNumber(after: time, settings: currentSettings, firstBarNumber: currentFirstBarNumber)
             if let bpm = payload.bpm {
+                tempoMarkerID = markerID
                 currentSettings.bpm = bpm
             }
             if let beatsPerBar = payload.beatsPerBar {
@@ -237,6 +241,7 @@ struct TempoMap: Equatable {
             startTime: currentStart,
             endTime: self.duration,
             settings: currentSettings,
+            tempoMarkerID: tempoMarkerID,
             firstBarNumber: currentFirstBarNumber
         ))
 

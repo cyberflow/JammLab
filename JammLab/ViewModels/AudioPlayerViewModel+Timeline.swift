@@ -2,7 +2,19 @@ import Foundation
 
 extension AudioPlayerViewModel {
     var tempoMap: TempoMap {
-        TempoMap(baseSettings: beatGridSettings, markers: notes, duration: duration)
+        var markers = notes
+        if let edit = tempoEdit, let id = edit.markerID, let bpm = edit.previewBPM,
+           let index = markers.firstIndex(where: { $0.id == id }) {
+            markers[index].metadata?[TempoTimeSignatureMarkerPayload.bpmKey] = String(bpm)
+        }
+        return TempoMap(baseSettings: beatGridSettings, markers: markers, duration: duration)
+    }
+
+    var indicatedTempo: Double {
+        if let edit = tempoEdit {
+            return edit.previewBPM ?? AppDefaults.defaultTempoBPM
+        }
+        return tempoMap.settings(at: currentTime).bpm ?? AppDefaults.defaultTempoBPM
     }
 
     var transportPositionText: String {
@@ -24,29 +36,59 @@ extension AudioPlayerViewModel {
         shouldAcceptAnalyzedTempo = false
     }
 
-    func setTempoDragEditing(_ editing: Bool) {
+    func setTempoEditing(_ editing: Bool) {
         if editing {
-            tempoDragStartState = (tempoBPM, beatGridSettings.bpm)
+            let segment = tempoMap.segment(at: currentTime)
+            tempoEdit = TempoEdit(tempo: tempoBPM, gridBPM: beatGridSettings.bpm,
+                                           markerID: segment?.tempoMarkerID, previewBPM: segment?.settings.bpm)
             return
         }
-        guard let start = tempoDragStartState else { return }
-        tempoDragStartState = nil
+        guard let start = tempoEdit else { return }
+        tempoEdit = nil
+        if let id = start.markerID {
+            if let bpm = start.previewBPM { commitMarkerTempo(bpm, id: id) }
+            return
+        }
         let finalTempo = tempoBPM
         tempoBPM = start.tempo
         beatGridSettings.bpm = start.gridBPM
         if let finalTempo, finalTempo != (start.tempo ?? AppDefaults.defaultTempoBPM) {
-            setTempoBPM(finalTempo)
+            commitBaseTempo(finalTempo)
         } else {
             applyTempoMapToPlaybackEngine()
         }
     }
 
     func setTempoBPM(_ bpm: Double) {
-        if tempoDragStartState != nil {
-            synchronizeTempoBPM(bpm)
+        if let edit = tempoEdit {
+            tempoEdit?.previewBPM = ProjectStateNormalizer.normalizedTempo(bpm)
+            if edit.markerID == nil { synchronizeTempoBPM(bpm) }
             applyTempoMapToPlaybackEngine()
             return
         }
+        if let id = tempoMap.segment(at: currentTime)?.tempoMarkerID {
+            commitMarkerTempo(bpm, id: id)
+            return
+        }
+        commitBaseTempo(bpm)
+    }
+
+    private func commitMarkerTempo(_ bpm: Double, id: TimecodedNote.ID) {
+        guard let index = notes.firstIndex(where: { $0.id == id }),
+              var payload = notes[index].tempoTimeSignaturePayload,
+              let normalized = ProjectStateNormalizer.normalizedTempo(bpm),
+              normalized != payload.bpm else { return }
+        performUndoableEdit("Change Tempo") {
+            payload.bpm = normalized
+            notes[index].metadata?[TempoTimeSignatureMarkerPayload.bpmKey] = payload.metadata[TempoTimeSignatureMarkerPayload.bpmKey]
+            notes[index].title = payload.title
+            markBeatGridManual()
+            clearNotationMeasureSelection()
+            applyNotationAffectingTempoMapChange()
+        }
+    }
+
+    private func commitBaseTempo(_ bpm: Double) {
         performUndoableEdit("Change Tempo") {
             synchronizeTempoBPM(bpm)
             beatGridSettings.lastChangedAt = Date()
