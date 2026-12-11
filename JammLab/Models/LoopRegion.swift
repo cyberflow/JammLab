@@ -67,3 +67,26 @@ struct LoopRegion: Equatable {
         max(0, min(minimumLength, max(0, trackDuration)))
     }
 }
+
+enum LoopHandleEdge {
+    case start
+    case end
+}
+
+/// Captured once at mouse-down so moving the handle never changes the drag origin.
+struct RegionEdgeDrag {
+    let edge: LoopHandleEdge
+    let original: LoopRegion
+    let limits: ClosedRange<TimeInterval>
+    let gridTimes: [TimeInterval]
+
+    func range(delta: TimeInterval) -> LoopRegion {
+        guard delta != 0 else { return original }
+        let target = (edge == .start ? original.start : original.end) + delta
+        let time = gridTimes.min { abs($0 - target) < abs($1 - target) }
+            ?? min(max(target, limits.lowerBound), limits.upperBound)
+        return edge == .start
+            ? LoopRegion(start: time, end: original.end)
+            : LoopRegion(start: original.start, end: time)
+    }
+}

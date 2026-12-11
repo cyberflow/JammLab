@@ -3,6 +3,43 @@ import XCTest
 
 final class ViewModelRegionLoopTests: XCTestCase {
     @MainActor
+    func testRegionEdgePreviewAndCommitUseVisibleGridAndKeepOppositeEdge() throws {
+        let vm = AudioPlayerViewModel(analyzer: MockAnalyzer(), peakformProvider: MockPeakformProvider(), playbackEngine: MockPlaybackEngine())
+        let audioURL = try temporaryAudioFile(duration: 8)
+        defer { try? FileManager.default.removeItem(at: audioURL) }
+        try vm.loadImportedAudio(ImportedAudioFile(url: audioURL, displayName: "edges.wav", duration: 8))
+        let region = TimecodedNote(kind: .region, time: 1.125, duration: 3.125, title: "Region")
+        vm.notes = [region]
+        vm.isSnapEnabled = true
+        vm.beatGridSettings = BeatGridSettings(bpm: 120)
+        let undo = UndoManager()
+        undo.groupsByEvent = false
+        vm.undoManager = undo
+        let drag = try XCTUnwrap(vm.regionEdgeDrag(id: region.id, edge: .end, gridTimes: [0, 2, 4, 6, 8]))
+        XCTAssertEqual(drag.range(delta: 0).end, 4.25)
+        XCTAssertEqual(drag.range(delta: -10).end, 2)
+        let range = drag.range(delta: 0.4)
+        XCTAssertEqual(range, LoopRegion(start: 1.125, end: 4))
+        XCTAssertEqual(vm.notes, [region])
+        XCTAssertFalse(undo.canUndo)
+        undo.beginUndoGrouping()
+        vm.commitRegionEdge(id: region.id, drag: drag, range: range)
+        undo.endUndoGrouping()
+        XCTAssertEqual(vm.notes.first?.time, region.time)
+        XCTAssertEqual(vm.notes.first?.regionEndTime, 4)
+
+        vm.undoLastEdit()
+        XCTAssertEqual(vm.notes, [region])
+        XCTAssertFalse(undo.canUndo)
+        vm.redoLastEdit()
+        vm.isSnapEnabled = false
+        let free = try XCTUnwrap(vm.regionEdgeDrag(id: region.id, edge: .start, gridTimes: []))
+        XCTAssertEqual(free.range(delta: 0.125), LoopRegion(start: 1.25, end: 4))
+        XCTAssertEqual(free.range(delta: 10), LoopRegion(start: 3.5, end: 4))
+        XCTAssertEqual(free.range(delta: -10), LoopRegion(start: 0, end: 4))
+    }
+
+    @MainActor
     func testSelectionOnlyRegionFocusDoesNotMarkProjectModified() async throws {
         let audioURL = try temporaryAudioFile(duration: 2)
         let projectURL = temporaryDirectory().appendingPathComponent("selection.jammlab")

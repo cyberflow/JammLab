@@ -7,6 +7,9 @@ struct RegionInteractionOverlay: View {
     let width: CGFloat
     let isSelected: Bool
     let allowsBodyDrag: Bool
+    let beginEdgeDrag: (LoopHandleEdge) -> RegionEdgeDrag?
+    let previewEdge: (TimecodedNote.ID, LoopRegion?) -> Void
+    let commitEdge: (TimecodedNote.ID, RegionEdgeDrag, LoopRegion) -> Void
     let onSelect: (TimecodedNote.ID) -> Void
     let onActivateRegionAsLoop: (TimecodedNote.ID) -> Void
     let onFocus: (TimecodedNote.ID) -> Void
@@ -17,6 +20,9 @@ struct RegionInteractionOverlay: View {
     let onRangeChanged: (TimecodedNote.ID, TimeInterval, TimeInterval) -> Void
 
     @State private var dragBaseRange: LoopRegion?
+
+    @State private var edgeDrag: RegionEdgeDrag?
+    @GestureState private var draggingEdge = false
 
     var body: some View {
         GeometryReader { proxy in
@@ -44,6 +50,10 @@ struct RegionInteractionOverlay: View {
                 .offset(x: frame.minX, y: frame.minY)
             }
         }
+        .onChange(of: draggingEdge) { _, active in
+            if !active { clearEdgeDrag() }
+        }
+        .onDisappear { clearEdgeDrag() }
     }
 
     private func edgeHandle(_ edge: LoopHandleEdge) -> some View {
@@ -104,27 +114,28 @@ struct RegionInteractionOverlay: View {
     }
 
     private func edgeDragGesture(_ edge: LoopHandleEdge) -> some Gesture {
-        DragGesture(minimumDistance: 0)
+        DragGesture(minimumDistance: 0, coordinateSpace: .global)
+            .updating($draggingEdge) { _, active, _ in active = true }
             .onChanged { value in
-                onFocus(note.id)
-
-                let baseRange = dragBaseRange ?? currentRange
-                dragBaseRange = baseRange
-                let delta = timeDelta(for: value.translation.width)
-                let updatedRange: LoopRegion
-
-                switch edge {
-                case .start:
-                    updatedRange = baseRange.movingStart(to: baseRange.start + delta, trackDuration: duration, minimumLength: note.regionMinimumLength(default: LoopRegion.minimumLength))
-                case .end:
-                    updatedRange = baseRange.movingEnd(to: baseRange.end + delta, trackDuration: duration, minimumLength: note.regionMinimumLength(default: LoopRegion.minimumLength))
+                if edgeDrag == nil {
+                    edgeDrag = beginEdgeDrag(edge)
+                    onFocus(note.id)
                 }
+                guard let edgeDrag else { return }
+                previewEdge(note.id, edgeDrag.range(delta: timeDelta(for: value.translation.width)))
+            }
+            .onEnded { value in
+                if let edgeDrag {
+                    let range = edgeDrag.range(delta: timeDelta(for: value.translation.width))
+                    if range != edgeDrag.original { commitEdge(note.id, edgeDrag, range) }
+                }
+                clearEdgeDrag()
+            }
+    }
 
-                onRangeChanged(note.id, updatedRange.start, updatedRange.end)
-            }
-            .onEnded { _ in
-                dragBaseRange = nil
-            }
+    private func clearEdgeDrag() {
+        edgeDrag = nil
+        previewEdge(note.id, nil)
     }
 
     private var currentRange: LoopRegion {
@@ -132,12 +143,12 @@ struct RegionInteractionOverlay: View {
     }
 
     private func regionFrame(height: CGFloat) -> CGRect? {
-        let range = currentRange
+        let range = LoopRegion(start: note.time, end: note.regionEndTime)
         let viewport = TimelineViewport(duration: duration, visibleRange: visibleRange)
-        guard let visibleRange = viewport.intersection(start: range.start, end: range.end) else { return nil }
+        guard edgeDrag != nil || viewport.intersection(start: range.start, end: range.end) != nil else { return nil }
 
-        let startX = viewport.xPosition(for: visibleRange.lowerBound, width: width)
-        let endX = viewport.xPosition(for: visibleRange.upperBound, width: width)
+        let startX = viewport.xPosition(for: range.start, width: width)
+        let endX = viewport.xPosition(for: range.end, width: width)
         return CGRect(x: startX, y: 0, width: max(endX - startX, AppTheme.Timeline.regionMinPixelWidth), height: height)
     }
 

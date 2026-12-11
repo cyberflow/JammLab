@@ -6,6 +6,10 @@ struct RegionTrackView: View {
     let notes: [TimecodedNote]
     let selectedRegionID: TimecodedNote.ID?
     let configuration: BeatGridConfiguration
+    let isSnapEnabled: Bool
+    let beginEdgeDrag: (TimecodedNote.ID, LoopHandleEdge, [TimeInterval]) -> RegionEdgeDrag?
+    let previewEdge: (TimecodedNote.ID, LoopRegion?) -> Void
+    let commitEdge: (TimecodedNote.ID, RegionEdgeDrag, LoopRegion) -> Void
     let onSelectRegion: (TimecodedNote.ID) -> Void
     let onActivateRegionAsLoop: (TimecodedNote.ID) -> Void
     let onFocusRegion: (TimecodedNote.ID) -> Void
@@ -74,6 +78,15 @@ struct RegionTrackView: View {
                     width: width,
                     isSelected: selectedRegionID == region.id,
                     allowsBodyDrag: true,
+                    beginEdgeDrag: { edge in
+                        let markers = isSnapEnabled ? TempoGridCalculator().grid(
+                            tempoMap: configuration.tempoMap, viewport: viewport, width: width,
+                            minimumLabelSpacing: AppTheme.Timeline.rulerMinimumLabelSpacing
+                        ).markers : []
+                        return beginEdgeDrag(region.id, edge, markers.map(\.time))
+                    },
+                    previewEdge: previewEdge,
+                    commitEdge: commitEdge,
                     onSelect: onSelectRegion,
                     onActivateRegionAsLoop: onActivateRegionAsLoop,
                     onFocus: onFocusRegion,
@@ -323,11 +336,6 @@ struct TempoTrackView: View {
     private var viewport: TimelineViewport {
         configuration.viewport(duration: duration)
     }
-}
-
-enum LoopHandleEdge {
-    case start
-    case end
 }
 
 private struct LoopBracketOverlay: View {

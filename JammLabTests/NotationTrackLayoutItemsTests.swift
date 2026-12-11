@@ -801,6 +801,8 @@ private func timelineViewActions(
         selectRegion: { _ in },
         activateRegionAsLoop: { _ in },
         focusRegion: { _ in },
+        beginRegionEdgeDrag: { _, _, _ in nil },
+        commitRegionEdge: { _, _, _ in },
         regionRangeChanged: { _, _, _ in },
         loopStartChanged: { _ in },
         loopEndChanged: { _ in },

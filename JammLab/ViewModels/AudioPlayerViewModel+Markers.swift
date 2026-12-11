@@ -128,6 +128,42 @@ extension AudioPlayerViewModel {
         selectedRegionID = id
     }
 
+    func regionEdgeDrag(id: TimecodedNote.ID, edge: LoopHandleEdge, gridTimes: [TimeInterval]) -> RegionEdgeDrag? {
+        guard let note = notes.first(where: { $0.id == id && $0.isRegion }) else { return nil }
+        var range = LoopRegion(start: note.time, end: note.regionEndTime)
+        var lower = 0.0
+        var upper = duration
+        if let sectionID = note.structureSectionID,
+           let sections = musicStructureState?.effectiveStructure?.sections,
+           let index = sections.firstIndex(where: { $0.id == sectionID }) {
+            range = LoopRegion(start: sections[index].startTime, end: sections[index].endTime)
+            if index > 0 { lower = sections[index - 1].endTime }
+            if index + 1 < sections.count { upper = sections[index + 1].startTime }
+        }
+        let minimum = min(range.duration, note.regionMinimumLength(default: activeRangeMinimumLength))
+        switch edge {
+        case .start: upper = min(range.end.nextDown, range.end - minimum)
+        case .end: lower = max(range.start.nextUp, range.start + minimum)
+        }
+        guard lower <= upper else { return nil }
+        let limits = lower...upper
+        return RegionEdgeDrag(edge: edge, original: range, limits: limits, gridTimes: gridTimes.filter(limits.contains))
+    }
+
+    func commitRegionEdge(id: TimecodedNote.ID, drag: RegionEdgeDrag, range: LoopRegion) {
+        guard let current = regionEdgeDrag(id: id, edge: drag.edge, gridTimes: []),
+              current.original == drag.original, range != current.original else { return }
+        let time = drag.edge == .start ? range.start : range.end
+        guard current.limits.contains(time),
+              let index = notes.firstIndex(where: { $0.id == id }) else { return }
+        let updated = drag.edge == .start
+            ? LoopRegion(start: time, end: current.original.end)
+            : LoopRegion(start: current.original.start, end: time)
+        performUndoableEdit("Edit Region") {
+            applyRegionRange(updated, at: index)
+        }
+    }
+
     func updateRegionRange(id: TimecodedNote.ID, start: TimeInterval, end: TimeInterval) {
         performUndoableEdit("Edit Region") {
             guard let index = notes.firstIndex(where: { $0.id == id && $0.isRegion }) else { return }
@@ -151,17 +187,22 @@ extension AudioPlayerViewModel {
             let updatedRange = LoopRegion(start: snappedStart, end: snappedEnd)
                 .clamped(to: duration, minimumLength: notes[index].regionMinimumLength(default: activeRangeMinimumLength))
             guard currentStart != updatedRange.start || currentEnd != updatedRange.end else { return }
-            guard prepareLinkedStructureEdit(noteID: id, edit: .range(start: updatedRange.start, end: updatedRange.end)) else { return }
-            notes[index].kind = .region
-            notes[index].time = updatedRange.start
-            notes[index].duration = updatedRange.duration
-            notes.sort { $0.time < $1.time }
+            applyRegionRange(updatedRange, at: index)
+        }
+    }
 
-            // Region editing is intentionally independent from the current loop range.
-            if activeLoopRegionID == id {
-                activeLoopRegionID = nil
-                applyLoopConfiguration()
-            }
+    private func applyRegionRange(_ updatedRange: LoopRegion, at index: Int) {
+        let id = notes[index].id
+        guard prepareLinkedStructureEdit(noteID: id, edit: .range(start: updatedRange.start, end: updatedRange.end)) else { return }
+        notes[index].kind = .region
+        notes[index].time = updatedRange.start
+        notes[index].duration = updatedRange.duration
+        notes.sort { $0.time < $1.time }
+
+        // Region editing is intentionally independent from the current loop range.
+        if activeLoopRegionID == id {
+            activeLoopRegionID = nil
+            applyLoopConfiguration()
         }
     }
 

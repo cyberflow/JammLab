@@ -25,13 +25,17 @@ struct PeakformTimelineView: View {
                 duration: duration,
                 loopStart: loopStart,
                 loopEnd: loopEnd,
-                notes: notes,
-                selectedRegionID: selectedRegionID,
                 tempoMap: tempoMap,
                 visibleStartTime: visibleStartTime,
                 visibleEndTime: visibleEndTime,
                 waveformColor: resolvedWaveformColor
             )
+
+            RegionEdgeCanvas(
+                notes: notes, selectedRegionID: selectedRegionID,
+                viewport: TimelineViewport(duration: duration, visibleRange: visibleStartTime...visibleEndTime)
+            )
+            .allowsHitTesting(false)
 
             PlaybackOverlayView(
                 duration: duration,
@@ -88,8 +92,6 @@ private struct PeakformStaticCanvasView: View {
     let duration: TimeInterval
     let loopStart: TimeInterval
     let loopEnd: TimeInterval
-    let notes: [TimecodedNote]
-    let selectedRegionID: TimecodedNote.ID?
     let tempoMap: TempoMap
     let visibleStartTime: TimeInterval
     let visibleEndTime: TimeInterval
@@ -107,7 +109,6 @@ private struct PeakformStaticCanvasView: View {
                     colors: appColors,
                     waveformColor: waveformColor
                 )
-                drawRegionEdgeLines(in: &context, size: size)
                 drawBeatGrid(in: &context, size: size)
                 drawLoopRegion(in: &context, size: size)
         }
@@ -129,30 +130,6 @@ private struct PeakformStaticCanvasView: View {
     private func drawLoopRegion(in context: inout GraphicsContext, size: CGSize) {
         if let rect = rect(for: loopStart, end: loopEnd, size: size) {
             context.fill(Path(rect), with: .color(AppTheme.Timeline.loopIndicatorColor.opacity(AppTheme.Timeline.waveformLoopRegionOpacity)))
-        }
-    }
-
-    private func drawRegionEdgeLines(in context: inout GraphicsContext, size: CGSize) {
-        let visibleRegions = notes
-            .filter(\.isRegion)
-            .sorted { $0.time < $1.time }
-
-        for region in visibleRegions {
-            let isSelected = selectedRegionID == region.id
-            drawVerticalLine(
-                time: region.time,
-                color: region.resolvedSwiftUIColor.opacity(isSelected ? AppTheme.Timeline.selectedRegionEdgeOpacity : AppTheme.Timeline.unselectedRegionEdgeOpacity),
-                lineWidth: isSelected ? AppTheme.Stroke.medium : AppTheme.Stroke.thin,
-                in: &context,
-                size: size
-            )
-            drawVerticalLine(
-                time: region.regionEndTime,
-                color: region.resolvedSwiftUIColor.opacity(isSelected ? AppTheme.Timeline.selectedRegionEdgeOpacity : AppTheme.Timeline.unselectedRegionEdgeOpacity),
-                lineWidth: isSelected ? AppTheme.Stroke.medium : AppTheme.Stroke.thin,
-                in: &context,
-                size: size
-            )
         }
     }
 
@@ -198,6 +175,54 @@ private struct PeakformStaticCanvasView: View {
         }
     }
 
+    private func rect(for start: TimeInterval, end: TimeInterval, size: CGSize) -> CGRect? {
+        guard let range = viewport.intersection(start: start, end: end) else { return nil }
+
+        let startX = viewport.xPosition(for: range.lowerBound, width: size.width)
+        let endX = viewport.xPosition(for: range.upperBound, width: size.width)
+        return CGRect(x: startX, y: 0, width: max(endX - startX, AppTheme.Timeline.minRectWidth), height: size.height)
+    }
+
+    private var viewport: TimelineViewport {
+        TimelineViewport(duration: duration, visibleRange: visibleStartTime...visibleEndTime)
+    }
+}
+
+private struct RegionEdgeCanvas: View {
+    let notes: [TimecodedNote]
+    let selectedRegionID: TimecodedNote.ID?
+    let viewport: TimelineViewport
+
+    var body: some View {
+        Canvas { context, size in
+            drawRegionEdgeLines(in: &context, size: size)
+        }
+    }
+
+    private func drawRegionEdgeLines(in context: inout GraphicsContext, size: CGSize) {
+        let visibleRegions = notes
+            .filter(\.isRegion)
+            .sorted { $0.time < $1.time }
+
+        for region in visibleRegions {
+            let isSelected = selectedRegionID == region.id
+            drawVerticalLine(
+                time: region.time,
+                color: region.resolvedSwiftUIColor.opacity(isSelected ? AppTheme.Timeline.selectedRegionEdgeOpacity : AppTheme.Timeline.unselectedRegionEdgeOpacity),
+                lineWidth: isSelected ? AppTheme.Stroke.medium : AppTheme.Stroke.thin,
+                in: &context,
+                size: size
+            )
+            drawVerticalLine(
+                time: region.regionEndTime,
+                color: region.resolvedSwiftUIColor.opacity(isSelected ? AppTheme.Timeline.selectedRegionEdgeOpacity : AppTheme.Timeline.unselectedRegionEdgeOpacity),
+                lineWidth: isSelected ? AppTheme.Stroke.medium : AppTheme.Stroke.thin,
+                in: &context,
+                size: size
+            )
+        }
+    }
+
     private func drawVerticalLine(
         time: TimeInterval,
         color: Color,
@@ -212,18 +237,6 @@ private struct PeakformStaticCanvasView: View {
         path.move(to: CGPoint(x: x, y: 0))
         path.addLine(to: CGPoint(x: x, y: size.height))
         context.stroke(path, with: .color(color), lineWidth: lineWidth)
-    }
-
-    private func rect(for start: TimeInterval, end: TimeInterval, size: CGSize) -> CGRect? {
-        guard let range = viewport.intersection(start: start, end: end) else { return nil }
-
-        let startX = viewport.xPosition(for: range.lowerBound, width: size.width)
-        let endX = viewport.xPosition(for: range.upperBound, width: size.width)
-        return CGRect(x: startX, y: 0, width: max(endX - startX, AppTheme.Timeline.minRectWidth), height: size.height)
-    }
-
-    private var viewport: TimelineViewport {
-        TimelineViewport(duration: duration, visibleRange: visibleStartTime...visibleEndTime)
     }
 }
 
