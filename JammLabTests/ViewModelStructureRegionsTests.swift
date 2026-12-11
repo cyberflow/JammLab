@@ -98,6 +98,32 @@ final class ViewModelStructureRegionsTests: XCTestCase {
     }
 
     @MainActor
+    func testLinkedEdgeWithoutAdmissibleGridLineUsesFreeDragWithinNeighborBounds() async throws {
+        let (vm, url) = try makeViewModel()
+        defer { try? FileManager.default.removeItem(at: url) }
+        let data = try structureResultData(duration: 10, sections: [
+            ["start": 0, "end": 2.12, "label": "intro", "raw_label": "intro"],
+            ["start": 2.12, "end": 4.27, "label": "verse", "raw_label": "verse"],
+            ["start": 4.82, "end": 10, "label": "chorus", "raw_label": "chorus"]
+        ])
+        _ = try await vm.importMusicStructure(from: data)
+        let note = vm.notes[1]
+        vm.activateRegionAsLoop(id: note.id)
+        let loop = vm.loopRegion
+        vm.isSnapEnabled = true
+        let drag = try XCTUnwrap(vm.regionEdgeDrag(id: note.id, edge: .end, gridTimes: [0, 8]))
+        XCTAssertEqual(drag.range(delta: 0.1).end, 4.37, accuracy: 1e-10)
+        let preview = drag.range(delta: 2)
+        XCTAssertEqual(preview, LoopRegion(start: 2.12, end: 4.82))
+        vm.commitRegionEdge(id: note.id, drag: drag, range: preview)
+        let section = try XCTUnwrap(vm.musicStructureState?.editedStructure?.sections[1])
+        XCTAssertEqual(section.startTime, preview.start)
+        XCTAssertEqual(section.endTime, preview.end)
+        XCTAssertEqual(vm.loopRegion, loop)
+        XCTAssertNil(vm.errorMessage)
+    }
+
+    @MainActor
     func testUnchangedLinkedRangeDoesNotSnapOrCreateEditFromRoundTripDrift() async throws {
         let (vm, url) = try makeViewModel()
         defer { try? FileManager.default.removeItem(at: url) }

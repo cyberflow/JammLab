@@ -24,6 +24,7 @@ struct TimelineViewState: Equatable {
     var playbackDisplayState: PlaybackDisplayState
     var loopStart: TimeInterval
     var loopEnd: TimeInterval
+    var isSnapEnabled: Bool
     var notes: [TimecodedNote]
     var selectedHarmonySymbolID: HarmonySymbol.ID?
     var selectedNotationMeasures: [NotationMeasureSelection]
@@ -77,6 +78,8 @@ struct TimelineViewActions {
     var selectRegion: (TimecodedNote.ID) -> Void
     var activateRegionAsLoop: (TimecodedNote.ID) -> Void
     var focusRegion: (TimecodedNote.ID) -> Void
+    var beginRegionEdgeDrag: (TimecodedNote.ID, LoopHandleEdge, [TimeInterval]) -> RegionEdgeDrag?
+    var commitRegionEdge: (TimecodedNote.ID, RegionEdgeDrag, LoopRegion) -> Void
     var regionRangeChanged: (TimecodedNote.ID, TimeInterval, TimeInterval) -> Void
     var loopStartChanged: (TimeInterval) -> Void
     var loopEndChanged: (TimeInterval) -> Void
@@ -179,6 +182,24 @@ struct WaveformTimelineView: View {
     let state: TimelineViewState
     let actions: TimelineViewActions
     let stemActions: StemTrackActions
+
+    @State private var preview: (id: TimecodedNote.ID, range: LoopRegion)?
+
+    private var displayedNotes: [TimecodedNote] {
+        guard let preview, let index = state.notes.firstIndex(where: { $0.id == preview.id }) else { return state.notes }
+        var notes = state.notes
+        notes[index].time = preview.range.start
+        notes[index].duration = preview.range.duration
+        return notes
+    }
+
+    private func previewEdge(id: TimecodedNote.ID, range: LoopRegion?) {
+        if let range {
+            preview = (id, range)
+        } else if preview?.id == id {
+            preview = nil
+        }
+    }
 
     private let trackControlWidth: CGFloat = AppTheme.Timeline.trackControlWidth
     @Environment(\.appColors) private var appColors
@@ -289,9 +310,13 @@ struct WaveformTimelineView: View {
             timelineTrackRow(height: AppTheme.Timeline.regionTrackHeight) {
                 RegionTrackView(
                     duration: timelineDuration,
-                    notes: state.notes,
+                    notes: displayedNotes,
                     selectedRegionID: state.selectedRegionID,
                     configuration: state.beatGrid,
+                    isSnapEnabled: state.isSnapEnabled,
+                    beginEdgeDrag: actions.beginRegionEdgeDrag,
+                    previewEdge: previewEdge,
+                    commitEdge: actions.commitRegionEdge,
                     onSelectRegion: actions.selectRegion,
                     onActivateRegionAsLoop: actions.activateRegionAsLoop,
                     onFocusRegion: actions.focusRegion,
@@ -592,7 +617,7 @@ struct WaveformTimelineView: View {
                     playbackDisplayState: state.playbackDisplayState,
                     loopStart: state.loopStart,
                     loopEnd: state.loopEnd,
-                    notes: state.notes,
+                    notes: displayedNotes,
                     selectedRegionID: state.selectedRegionID,
                     tempoMap: state.beatGrid.tempoMap,
                     visibleStartTime: visibleRange.lowerBound,

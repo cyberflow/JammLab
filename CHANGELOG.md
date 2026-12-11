@@ -8,6 +8,8 @@ development artifact builds use `vMAJOR.MINOR.PATCH-dev.N`.
 
 ## Unreleased
 
+- Dragging a region edge follows the pointer smoothly, snaps to visible ruler lines when Snap is on, and takes one Undo to restore.
+
 - The tempo field follows the playhead. Editing BPM updates the tempo marker governing the current passage, or the starting tempo before the first change.
 
 - Dragging the tempo field now creates one undo step when you release the mouse.
